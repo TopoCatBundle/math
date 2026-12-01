@@ -1,0 +1,590 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{microtype,booktabs,tikz}
+\usepackage{embedfile}
+\usepackage[pdfencoding=auto,psdextra,hidelinks]{hyperref}
+\hypersetup{pdftitle={Failure of total-variation super-resolution above the 1/m separation threshold},
+  pdfsubject={Low-frequency Fourier measurements of point sources on the circle},
+  pdfkeywords={super-resolution, total variation, minimum separation, trigonometric interpolation}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\normtv}[1]{\lVert #1\rVert_{\TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf{1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\begin{document}
+\embedfile[filespec={\detokenize{verify_counterexample.py}},mimetype=text/x-python,
+  desc={Exact rational interval verifier}]{verify_counterexample.py}
+\begin{center}
+{\LARGE\bfseries Failure of total-variation super-resolution\\[3pt]
+above the \(\boldsymbol{1/m}\) separation threshold\par}
+\end{center}
+\begin{abstract}
+We construct signed point sources on the unit circle for which total-variation
+minimization fails even though their minimum separation exceeds the reciprocal
+Fourier cutoff. For every integer \(r\ge80\), the construction has \(70r\)
+sources, cutoff \(m=71r-1\), and separation \(\Delta=8/(567r)\).
+It satisfies \(m\Delta\ge1+1/630\). An explicit competing measure has the
+same \(2m+1\) Fourier coefficients and strictly smaller total variation.
+The construction starts with two enlarged gaps in a 70-point configuration.
+Periodic replication preserves its obstruction while raising the normalized
+separation to a limit of \(568/567\). We verify the finite inequalities by
+rational intervals and give a second, purely analytic construction.
+For sufficiently small independent perturbations of a uniform grid, we also
+prove a continuous dual-certificate bound valid for all complex amplitudes.
+\end{abstract}
+
+\section{The uniform separation question}
+
+Let \(\T=\mathbb R/\mathbb Z\) carry the distance
+\(d_{\T}(t,t')=\min_{n\in\mathbb Z}|t-t'-n|\). For a finite complex Borel
+measure \(\nu\), let
+\[
+ \widehat\nu(k)=\int_{\T}e^{-2\pi ikt}\,d\nu(t),\qquad
+ A_m\nu=(\widehat\nu(k))_{k=-m}^{m}.
+\]
+Given a point-source signal \(\mu=\sum_{j=0}^{s-1}a_j\delta_{t_j}\), with
+distinct sites \(T=\{t_j\}\) and nonzero complex amplitudes, consider
+\begin{equation}\label{eq:TV}
+ \min_{\nu}\ \normtv{\nu}\qquad\text{subject to } A_m\nu=A_m\mu .
+\end{equation}
+The minimization is over all finite complex measures on \(\T\).
+The separation \(\Delta(T)\) is the least circular distance between two sites,
+with value \(+\infty\) for a singleton. Exact recovery means that \(\mu\) is
+the unique minimizer of \eqref{eq:TV}.
+
+Write \(\mathcal U(c)\) for the following uniform assertion: there exists
+\(m_0(c)\) such that for every integer \(m\ge m_0(c)\), every support with
+\(\Delta(T)\ge c/m\), and every choice of its complex amplitudes, exact
+recovery holds. Cand\`es and Fernandez-Granda established the sufficient
+condition \(\Delta\ge2/m\) for \(m\ge128\)
+\cite[Theorem~1.2]{CFG}. Fernandez-Granda proved \(\Delta\ge1.26/m\)
+suffices for \(m\ge1000\) \cite[Theorem~2.2]{FG}. On the converse side,
+Ferreira Da Costa and Dai gave failures with \(\Delta\ge1/m-\delta/m^2\)
+for every fixed \(\delta>2\) and all sufficiently large \(m\)
+\cite[Theorem~1]{FDD}. Their proposed transition at \(1/m\) is formulated
+in \cite[Conjecture~1.1 and \S3.1]{thesis}. Its asymptotic sufficiency
+direction asks whether \(\mathcal U(1+\varepsilon)\) holds for every fixed
+\(\varepsilon>0\).
+
+\begin{theorem}\label{thm:main}
+For every \(r\ge80\) there are real signed measures \(\mu_r,\nu_r\) with
+\[
+ m=71r-1,\qquad |\supp\mu_r|=70r,\qquad
+ m\Delta(\supp\mu_r)=1+\frac{1}{567}-\frac{8}{567r}\ \ge\ 1+\frac1{630},
+\]
+such that \(A_m\nu_r=A_m\mu_r\) and \(\normtv{\nu_r}<\normtv{\mu_r}\).
+For each \(c<568/567\), examples with \(m\Delta\ge c\) exist at every
+sufficiently large integer cutoff.
+\end{theorem}
+
+In particular, if \(C_*=\inf\{c>0:\mathcal U(c)\}\), then
+\begin{equation}\label{eq:range}
+                      \frac{568}{567}\le C_*\le1.26 .
+\end{equation}
+The upper bound follows from \cite{FG}. Our examples approach \(568/567\)
+from below, leaving the sufficiency of that endpoint open. The failure
+already occurs for amplitudes of equal magnitude and phases in \(\{+1,-1\}\).
+
+\section{A 70-point configuration and its periodic copies}\label{sec:lift}
+
+With \(\ind_E\) denoting the indicator of \(E\), define the sites and
+amplitudes at cutoff \(b=70\) by
+\begin{equation}\label{eq:seed}
+ t_j=\frac{8j+\ind_{\{j\ge1\}}+6\cdot\ind_{\{j\ge36\}}}{567}
+ \quad(0\le j<70),\qquad
+ \mu=\sum_{j=0}^{69}u_j\delta_{t_j},\qquad
+ u_j=\begin{cases}-1,&j=1,\\1,&j\ne1.\end{cases}
+\end{equation}
+In units of \(1/567\), the circular gaps are \(8\) at 68 locations, \(9\)
+between \(t_0\) and \(t_1\), and \(14\) between \(t_{35}\) and \(t_{36}\).
+The last point is \(559/567\). Denote the negative site by \(a=t_1=1/63\)
+and the midpoint of the widest gap by \(x=288/567=32/63\).
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=0.19cm,y=0.9cm,font=\small]
+  \draw[gray] (-9.8,0)--(19.0,0);
+  \foreach \p/\v in {-8/-8,0/0,9/9,17/17}{
+    \draw (\p,-0.07)--(\p,0.07);
+    \node[below] at (\p,-0.05) {\(\v\)};
+  }
+  \foreach \p in {-8,0,17} {\fill (\p,0) circle[radius=1.7pt];}
+  \fill (9,0.11)--(9.52,0)--(9,-0.11)--(8.48,0)--cycle;
+  \node[above] at (9,0.11) {\(a\)};
+  \begin{scope}[xshift=8.0cm]
+    \draw[gray] (-9.8,0)--(23.8,0);
+    \foreach \p/\v in {-8/273,0/281,7/288,14/295,22/303}{
+      \node[below] at (\p,-0.05) {\(\v\)};
+    }
+    \foreach \p in {-8,0,14,22} {\fill (\p,0) circle[radius=1.7pt];}
+    \draw[fill=white] (7,0) circle[radius=2.2pt];
+    \node[above] at (7,0.11) {\(x\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two enlarged gaps in \eqref{eq:seed}, shown at the same scale
+with coordinates \(567t\). The diamond is the negative source and the open
+circle is the evaluation point. The coordinate \(-8\) represents \(t_{69}\)
+across the period boundary.}
+\label{fig:gaps}
+\end{figure}
+
+The base separation is \(\Delta_0=8/567\). Although \(b\Delta_0=560/567\),
+the product \((b+1)\Delta_0=568/567\) exceeds one. The distinction comes
+from the integer frequencies retained after replication.
+
+\begin{lemma}[Periodic replication]\label{lem:lift}
+For \(r\ge1\), define \(L_r\) on discrete measures by linearity and
+\[
+ L_r\delta_t=r^{-1}\sum_{\ell=0}^{r-1}\delta_{(t+\ell)/r}.
+\]
+This operation preserves total variation. If \(A_b\nu=A_b\mu\), then
+\(A_m L_r\nu=A_m L_r\mu\) for every \(m<(b+1)r\).
+A base support of at least two sites and separation \(\Delta_0\) has
+separation \(\Delta_0/r\) after replication.
+\end{lemma}
+\begin{proof}
+Different sites have disjoint inverse images under \(t\mapsto rt\bmod1\).
+Their masses split equally, and their circular gaps repeat at scale \(1/r\).
+The sum over the \(r\)-th roots of unity gives
+\[
+ \widehat{L_r\mu}(k)=
+ \begin{cases}\widehat\mu(k/r),&r\mid k,\\0,&r\nmid k.\end{cases}
+\]
+For \(|k|\le m<(b+1)r\), every retained multiple \(k=rj\) satisfies
+\(|j|\le b\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:primal} below gives a discrete competitor \(\nu\)
+for \eqref{eq:seed} with strictly smaller TV and the same moments through
+degree \(70\). Set \(\mu_r=L_r\mu,\ \nu_r=L_r\nu\) and \(m=71r-1\).
+Lemma~\ref{lem:lift} yields the two assertions on data and norms. Multiplying
+\(\Delta_0/r\) by \(71r-1\) gives the stated separation; it first reaches
+\(1+1/630\) at \(r=80\). For an arbitrary integer \(m\), take
+\(r=\lfloor m/71\rfloor+1\). Now \(m<71r\) and \(m/r\to71\), so
+\(m\Delta_0/r\to568/567\). For example, every \(m\ge403209\) satisfies
+\(r\ge5680\) and
+\(m\Delta_0/r\ge(568/567)(1-1/r)\ge1+1/630\).
+\end{proof}
+
+\section{An explicit competitor of smaller total variation}\label{sec:primal}
+
+We construct a signed measure in the kernel of \(A_{70}\) by adding one
+nearby site to each point of \(T\), together with two points in the
+remaining gaps. The alternating signs of its coefficients make the TV
+comparison depend on just three weights.
+
+Set \(h=1/56700\), let \(z=533/567\), and define
+\begin{equation}\label{eq:partners}
+ v_j=\begin{cases}
+ t_j-h,&j=1\ \text{or}\ 36\le j\le65,\\
+ t_j+h,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Order \(Y=T\cup\{v_0,\ldots,v_{69}\}\cup\{x,z\}\) as
+\(0\le y_0<\cdots<y_{141}<1\). For \(y\in Y\) put
+\begin{equation}\label{eq:cofactors}
+ w(y)=\prod_{v\in Y\setminus\{y\}}|2\sin\pi(y-v)|^{-1},\qquad
+ c(y_i)=(-1)^{i+1}\frac{w(y_i)}{w(x)},\qquad
+ \sigma=\sum_{y\in Y}c(y)\delta_y .
+\end{equation}
+
+\begin{proposition}\label{prop:primal}
+With \(\lambda=[2(1+\max_{t\in T}|c(t)|)]^{-1}\), the measure
+\(\nu=\mu+\lambda\sigma\) satisfies \(A_{70}\nu=A_{70}\mu\) and
+\(\normtv{\nu}<70-0.08\lambda\).
+\end{proposition}
+\begin{proof}
+Write \(\zeta_y=e^{2\pi iy}\) and \(P(Z)=\prod_{y\in Y}(Z-\zeta_y)\).
+Lagrange interpolation of \(Z^d\) at the 142 nodes and comparison of the
+coefficient of \(Z^{141}\) give
+\(\sum_{y\in Y}\zeta_y^d/P'(\zeta_y)=0\) for \(0\le d\le140\).
+In the product defining \(P'(\zeta_y)\) use
+\(\zeta_y-\zeta_v=2i e^{\pi i(y+v)}\sin\pi(y-v)\).
+The exponent in that product is \(\pi i(140y+\sum_{v\in Y}v)\), and exactly
+\(141-i\) sine factors are negative at \(y_i\). Thus
+\(\zeta_y^{70}/P'(\zeta_y)\) is a fixed nonzero constant times \(c(y)\).
+Taking \(d=70-k\) proves \(\widehat\sigma(k)=0\) for every \(|k|\le70\).
+
+The choice of \(\lambda\) keeps every sign on \(T\) unchanged. In the ordering
+above, \(x=y_{72}\), \(z=y_{133}\), \(c(a)>0\), and the negative coefficients
+off \(T\) occur precisely at \(x\) and \(v_1\). These comparisons are between
+integers after multiplication by \(56700\). Since \(c(x)=-1\) and
+\(\sum_{y\in Y}c(y)=0\), the norm difference is
+\begin{align}
+ \frac{\normtv{\nu}-\normtv{\mu}}{\lambda}
+ &= \sum_{j=0}^{69}u_jc(t_j)+\sum_{y\in Y\setminus T}|c(y)| \notag\\
+ &=2\left(1-\frac{w(a)-w(v_1)}{w(x)}\right).\label{eq:descent}
+\end{align}
+The lower endpoint for the weight difference in Table~\ref{tab:intervals}
+exceeds \(26/25\). Equation~\eqref{eq:descent} then gives the strict
+inequality claimed. All 142 atoms are admissible in \eqref{eq:TV}, which
+places no separation constraint on the competing measure.
+\end{proof}
+
+\section{Why a single reversed sign prevents optimality}\label{sec:obstruction}
+
+Let \(\cT_b\) be the complex trigonometric polynomials with frequencies
+\(-b,\ldots,b\). For a real signed source, optimality in \eqref{eq:TV}
+requires a real-valued \(q\in\cT_b\) with
+\begin{equation}\label{eq:necessary}
+ |q(t)|\le1\quad(t\in\T),\qquad q(t_j)=\operatorname{sgn}(a_j).
+\end{equation}
+Indeed, a minimizer among complex measures also minimizes over real measures.
+Give the range of the real moment map (constant, cosine and sine moments)
+the quotient norm \(\|y\|_*=\inf_{A_b\eta=y}\normtv{\eta}\).
+Each moment is bounded by TV, so this is a norm. A norming real linear
+functional \(\ell\) at \(A_b\mu\) gives \(q(t)=\ell(A_b\delta_t)\).
+It has \(\|q\|_\infty\le1\), and equality in
+\(\sum_j a_j q(t_j)=\normtv{\mu}\) forces the prescribed signs.
+
+Ferreira Da Costa and Dai \cite[Sec.~IV, eqs.~(8)--(10)]{FDD} factor out
+the squared sine product at the prescribed double zeros and compute its
+logarithmic derivative. Their symmetric example makes that derivative
+vanish. For the asymmetric gaps in Figure~\ref{fig:gaps}, it contributes
+the linear term of a nonnegative quadratic form, as follows.
+
+\begin{lemma}\label{lda:obstruction}
+Suppose \(T\) has \(b\) points and only the site \(a\) has negative amplitude.
+Define
+\begin{align}
+ F(t)&=\prod_{v\in T\setminus\{a\}}
+       \left(\frac{\sin\pi(t-v)}{\sin\pi(a-v)}\right)^2,
+ &\gamma&=\sum_{v\in T\setminus\{a\}}\cot\pi(a-v),\label{eq:fgamma}\\
+ H_a(t)&=F(t)\,[\cos\pi(t-a)-\gamma\sin\pi(t-a)]^2.\label{eq:height}
+\end{align}
+If \(q\) satisfies \eqref{eq:necessary}, then \((1-q(t))/2\ge H_a(t)\)
+on \(\T\). In particular, \(H_a(x)>1\) at any single point rules out
+optimality.
+\end{lemma}
+\begin{proof}
+The polynomial \(p=(1-q)/2\) lies in \([0,1]\), equals one at \(a\), and
+has a zero of order at least two at each of the other \(b-1\) sites.
+With \(Z=e^{2\pi it}\), \(Z^{b-1}F(t)\) is proportional to
+\(\prod_{v\ne a}(Z-e^{2\pi iv})^2\) with product over \(v\in T\).
+It divides \(Z^b p(t)\), an algebraic polynomial of degree at most \(2b\).
+Hence \(p=FR\) for a real trigonometric polynomial \(R\) of degree at most
+one. Continuity extends \(R\ge0\) from the complement of the zeros of \(F\)
+to the whole circle.
+
+We have \(F(a)=1,\ F'(a)=2\pi\gamma,\ p'(a)=0\), giving \(R(a)=1\) and
+\(R'(a)=-2\pi\gamma\). With \(\theta=\pi(t-a)\), these two equations give
+\[
+ R(t)=\cos^2\theta-2\gamma\sin\theta\cos\theta+C\sin^2\theta
+\]
+for some \(C\in\mathbb R\). Every direction in \(\mathbb R^2\) occurs up to
+sign as \((\cos\theta,\sin\theta)\) over one period. Nonnegativity therefore
+implies \(C\ge\gamma^2\). Completing the square gives the result.
+\end{proof}
+
+In \eqref{eq:seed}, the 69 positive sites use 138 of the available 140 zeros,
+counting multiplicity after multiplication by \(Z^{70}\). The value and
+the slope required at \(a\) then constrain the last factor. At the midpoint
+of the 14-unit gap, Table~\ref{tab:intervals} gives \(H_a(x)>11/10\).
+This proves failure independently of the competitor in
+Section~\ref{sec:primal}. For the replicated signal, averaging a supposed
+certificate as \(r^{-1}\sum_{\ell=0}^{r-1}q_r((t+\ell)/r)\) preserves the
+signs and the uniform bound, and leaves degree at most \(\lfloor m/r\rfloor\)
+on the base circle. This would give the excluded base certificate.
+
+\section{Exact verification of the finite inequalities}\label{sec:verify}
+
+\begin{table}[htb]
+\centering
+\caption{Rational enclosures for the base configuration \eqref{eq:seed}.
+The last row is rounded after subtracting the two weight intervals at
+working precision.}
+\label{tab:intervals}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower endpoint & Upper endpoint\\
+\midrule
+\(\gamma\) & \(-4.2378897607\) & \(-4.2378897606\)\\
+\(F(x)\) & \(0.0607814790\) & \(0.0607814791\)\\
+\(\cos\pi(x-a)-\gamma\sin\pi(x-a)\) & \(4.2615032399\) & \(4.2615032400\)\\
+\(H_a(x)\) & \(1.1038165716\) & \(1.1038165717\)\\
+\addlinespace[3pt]
+\(w(a)/w(x)\) & \(4480.69853119\) & \(4480.69853120\)\\
+\(w(v_1)/w(x)\) & \(4479.65059399\) & \(4479.65059400\)\\
+\((w(a)-w(v_1))/w(x)\) & \(1.04793719\) & \(1.04793720\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All sites, including \(x\), are rational. The verifier bounds \(\pi\) using
+Machin's identity \(16\arctan(1/5)-4\arctan(1/239)=\pi\) and two
+consecutive partial sums of each alternating series (32 and 33 terms).
+For each sine or cosine it encloses the argument, takes its rational midpoint
+\(v\), and evaluates the Taylor polynomial through degree 46 by rational
+arithmetic. Since \(|v|\le4\), the error at \(v\) is at most \(4^{47}/47!\).
+Adding the radius of the input interval covers uncertainty in the argument,
+because the two derivatives have modulus at most one. Interval operations
+round outward to multiples of \(10^{-35}\) and division checks that the
+denominator interval excludes zero. Table~\ref{tab:intervals} rounds only
+its displayed endpoints to fewer places. Equality of the competitor's
+moments follows algebraically from interpolation and needs no numerical
+tolerance.
+
+The verifier accompanies the source and is also embedded in the PDF. With
+Python 3.9 or later, run
+\begin{center}\texttt{python verify\_counterexample.py}\end{center}
+\noindent
+The script uses only the standard library. It reproduces the table and
+checks the sorted signs and circular gaps. A second configuration in the file
+has \(b=40\), \(d=2001/82000\), \(E=1-40d\), and
+\[
+ t_j=jd+\tfrac{E}{6}\bigl(\ind_{\{j\ge1\}}+5\cdot\ind_{\{j\ge21\}}\bigr)
+ \qquad(0\le j<40).
+\]
+For \(a=t_1\) and \(x=(t_{20}+t_{21})/2\), the verifier gives
+\(1.1250862029\le H_a(x)\le1.1250862030\). This example yields a failure
+at \(m=41r-1\) with \(m\Delta\ge1+1/4000\) for every \(r\ge98\).
+
+\section{Uniform recovery on perturbations of a regular grid}
+\label{sec:near-grid}
+
+In \eqref{eq:seed}, the least and greatest values of \(70t_j-j\) are
+\(-175/567\) and \(238/567\). Centering this range at \(1/18\) shows that a
+common rotation puts every site within \(59/162\) of one grid spacing
+from its corresponding regular node. Replication preserves this relative
+displacement. What size of perturbation guarantees recovery for arbitrary
+phases? The next theorem gives a sufficient radius that is uniform in the
+number of sites at fixed \(L/s\).
+
+\begin{theorem}\label{thm:near-grid}
+Let \(s\ge2\), let \(1\le L\le s\) be an integer, and put \(\rho=L/s\).
+Suppose \(m\ge s-1+L\). After a common rotation, let the support
+\(T=\{t_0,\ldots,t_{s-1}\}\subset\T\) have the form
+\[
+ t_j=j/s+\eta_j\pmod 1,\qquad
+ \max_j|\eta_j|\le \frac{\rho^2}{4000\pi s}.
+\]
+For every choice of phases \(|u_j|=1\), there is a \(Q\in\cT_m\) such that
+\begin{equation}\label{eq:near-grid-gap}
+ Q(t_j)=u_j,\qquad
+ |Q(t)|\le1-\frac{\rho}{50}
+       \bigl(2\pi s\,d_{\T}(t,T)\bigr)^2\qquad(t\in\T).
+\end{equation}
+Thus every complex measure supported on \(T\) is uniquely recovered by
+total-variation minimization.
+\end{theorem}
+
+\begin{proof}
+Use the coordinate \(X=2\pi st\), of period \(2\pi s\), and write
+\(X_j=2\pi j\). All derivatives in the proof are with respect to \(X\).
+Define
+\begin{align*}
+ F_j(X)&=s^{-2}\left|\sum_{k=0}^{s-1} e^{ik(X-X_j)/s}\right|^2,\\
+ A_j(X)&=F_j(X)\cos^2\!\left(\frac{\rho(X-X_j)}{2}\right),&
+ B_j(X)&=F_j(X)\frac{\sin(\rho(X-X_j))}{\rho}.
+\end{align*}
+These functions have degree at most \(s-1+L\) in the original variable.
+The nonnegative functions \(F_j\) sum to one by discrete Fourier
+orthogonality. Each \(F_j\) takes its maximum value \(1\) at \(X_j\)
+and has a double zero at every other grid point. Hence
+\[
+ (A_j(X_k),A_j'(X_k))=(\delta_{jk},0),\qquad
+ (B_j(X_k),B_j'(X_k))=(0,\delta_{jk}).
+\]
+The value basis has the exact sum
+\begin{equation}\label{eq:near-grid-partition}
+ \sum_j A_j(X)=1-\rho\sin^2(X/2).
+\end{equation}
+The Fourier coefficient of \(F_j\) at frequency \(k/s\), relative to
+\(X-X_j\), is \((s-|k|)/s^2\) for \(|k|<s\). Summing over the nodes gives
+\[
+ \sum_j F_j(X)e^{iL(X-X_j)/s}=(1-\rho)+\rho e^{iX},
+\]
+since only the frequencies with \(k+L\in\{0,s\}\) survive. The constant
+term vanishes when \(L=s\). Taking real parts and applying the double-angle
+formula yields \eqref{eq:near-grid-partition}.
+
+Let \(S(v,w)=\sum_j(v_j A_j+w_j B_j)\), and equip the value and
+derivative data with their joint maximum norm. Then
+\(\|S\|_{\ell^\infty\to L^\infty}\le K:=1+1/\rho\). In particular
+\(q_0=S(u,0)\) satisfies \(|q_0(X)|\le1-\rho\sin^2(X/2)\).
+Write \(Y_j=X_j+e_j\) for the perturbed nodes, where
+\(|e_j|\le h:=\rho^2/2000\), and let \(E\) sample values and first
+derivatives there. The largest angular frequency in the range of \(S\)
+is \(D=(s-1+L)/s\le2\). Bernstein's inequality for trigonometric
+polynomials \cite[Theorem~1.1]{QZ} gives \(\|f'\|_\infty\le D\|f\|_\infty\) and
+\(\|f''\|_\infty\le D^2\|f\|_\infty\). Since sampling at the
+unperturbed nodes is a left inverse of \(S\),
+\[
+ \|ES-I\|\le4hK\le 8h/\rho<1/2,\qquad
+ \|(ES)^{-1}\|\le2.
+\]
+The polynomial \(q=S(ES)^{-1}(u,0)\) therefore satisfies
+\(q(Y_j)=u_j\) and \(q'(Y_j)=0\). Applying the same displacement
+estimate to \(q_0\), whose supremum norm is at most one, yields
+\[
+ \|(u,0)-Eq_0\|\le4h,\qquad
+ \|q-q_0\|_\infty
+ \le K\|(ES)^{-1}\|\cdot\|(u,0)-Eq_0\|\le16h/\rho .
+\]
+
+Fix \(X\), choose a nearest \(Y_j\), and let \(d\) be the shortest
+signed displacement from \(Y_j\) to \(X\). The largest gap between
+successive perturbed nodes is at most \(2\pi+2h\), so
+\(|d|\le\pi+h\le4\pi/3\). The translate \(p_j(X)=q_0(X-e_j)\) agrees
+with \(q\) at \(Y_j\) in both value and first derivative. It satisfies
+\(\|q-p_j\|_\infty\le16h/\rho+2h\le18h/\rho\).
+A second application of Bernstein's inequality, followed by Taylor's
+formula at \(Y_j\), now gives
+\[
+ |q(X)-p_j(X)|\le36h\,d^2/\rho.
+\]
+By \eqref{eq:near-grid-partition}, \(|p_j(X)|\le1-\rho\sin^2(d/2)\).
+Concavity of sine on \([0,2\pi/3]\) gives
+\(\sin(|d|/2)\ge3\sqrt{3}\,|d|/(8\pi)\ge |d|/5\).
+Substitution of \(h=\rho^2/2000\) yields
+\[
+ |q(X)|\le 1-\left(\frac1{25}-\frac{36}{2000}\right)\rho d^2
+ \le 1-\rho d^2/50 .
+\]
+Returning to \(t\) proves \eqref{eq:near-grid-gap}.
+For amplitudes \(a_j\ne0\), choose \(u_j=a_j/|a_j|\).
+Pairing \(\overline Q\) with any feasible measure gives
+\(\sum_j|a_j|\) and hence a lower bound on its total variation.
+Equality in this bound forces the measure to be supported on \(T\)
+by \eqref{eq:near-grid-gap}. The Fourier columns on \(T\) are
+linearly independent by the Vandermonde determinant, so the amplitudes
+are also unique. Zero amplitudes, if present, allow an arbitrary
+choice of phase at those nodes.
+\end{proof}
+
+For example, \(s=10n,\ L=n,\ m=11n\) allows independent displacements
+of size \(1/(400000\pi s)\) and gives \(1.09<m\Delta(T)\le1.1\).
+
+\appendix
+\section{A counterexample from elementary inequalities}
+\label{sec:analytic-example}
+
+The following construction gives a smaller separation constant with
+no numerical evaluations. Two enlarged gaps play different roles.
+The gap adjacent to the negative atom makes the cotangent sum in
+Lemma~\ref{lda:obstruction} large, while the other gap supplies a
+point where the zero product in that lemma decays slowly enough.
+
+\begin{theorem}\label{thm:analytic-example}
+Let \(n=8192\). For each \(r\ge16\) there is a real signed measure
+that fails to minimize total variation at bandwidth \(m=(2n+1)r-1\)
+and satisfies \(m\Delta\ge1+1/262158\).
+\end{theorem}
+
+\begin{proof}
+Set \(b=2n,\ A=1/8,\ B=3/4\), and \(d=(2n+A+B)^{-1}=8/(16n+7)\).
+Choose a negative unit atom at \(a=0\) and positive unit atoms at
+\[
+ (j+A)d\quad(1\le j\le n),\qquad
+ -jd\pmod 1\quad(1\le j\le n-1).
+\]
+The gaps have length \(d\) except for one of length \((1+A)d\) and
+one of length \((1+B)d\). The midpoint of the latter is
+\[
+ x=\bigl(n+A+(1+B)/2\bigr)d=\tfrac12+(1+A)d/2
+ \ \in (1/2,3/4).
+\]
+With \(F,\gamma,H_a\) as in Lemma~\ref{lda:obstruction}, pairing the
+nodes on opposite sides of \(0\) gives
+\[
+ \gamma=\sum_{j=1}^{n-1}
+  \bigl[\cot(\pi jd)-\cot(\pi(j+A)d)\bigr]-\cot(\pi(n+A)d).
+\]
+Each bracket is positive. The first equals
+\(\sin(\pi A d)/[\sin(\pi d)\sin(\pi(1+A)d)]\), which is at least
+\(2A/[\pi^2(1+A)d]>2n/45\), since
+\(\sin(\pi A d)\ge2A d\), \(1/d>2n\), and \(\pi^2<10\).
+The last cotangent lies in \([0,1]\) because
+\(1/4\le(n+A)d<1/2\). Therefore \(\gamma>2n/45-1\ge n/30\).
+Since \(\cos(\pi x)<0\) and \(\sin(\pi x)\ge1/2\), this gives
+\begin{equation}\label{eq:analytic-cotangent}
+ \bigl|\cos(\pi x)-\gamma\sin(\pi x)\bigr|\ge n/60 .
+\end{equation}
+
+Put \(C=(B-1)/2=-1/8\). For the positive nodes \((j+A)d\), reversing
+the order of the numerator factors in \(\sqrt{F(x)}\) gives
+\(\sin(\pi(j+C)d)\), \(1\le j\le n\). For the nodes \(-jd\), using
+\(\sin(\pi v)=\sin(\pi(1-v))\) gives the same factors for
+\(1\le j\le n-1\). Consequently
+\[
+ \sqrt{F(x)}=
+ \frac{\sin(\pi(n+C)d)}{\sin(\pi(n+A)d)}
+ \prod_{j=1}^{n-1}
+ \frac{\sin^2(\pi(j+C)d)}
+      {\sin(\pi(j+A)d)\sin(\pi jd)}.
+\]
+The prefactor is at least \(1/2\) because \(1/6\le(n+C)d<1/2\).
+Since \(\sin v/v\) is decreasing on \((0,\pi/2]\), the \(j\)th factor
+is at least \((1-1/(8j))^2/(1+1/(8j))\).
+Using \(\log(1-v)\ge-v-v^2\) and \(\log(1+v)\le v\) for
+\(0\le v\le1/2\), together with
+\(\sum_{j=1}^{n-1}1/j\le1+\log n\) and \(\sum_{j=1}^{n-1}1/j^2\le2\),
+we obtain
+\[
+ \sqrt{F(x)}\ge
+ \tfrac12\exp\!\left[-\tfrac38(1+\log n)-\tfrac1{16}\right]
+ >\tfrac14 n^{-3/8}.
+\]
+The strict inequality uses \(7/16<1/2<\log2\).
+Combining this estimate with \eqref{eq:analytic-cotangent} gives
+\(\sqrt{H_a(x)}>n^{5/8}/240>256/240>1\), since \(n=2^{13}\).
+Lemma~\ref{lda:obstruction} thus precludes optimality at bandwidth \(b\).
+At \(m=(2n+1)r-1\), a certificate for the replicated measure would average
+to a base certificate by the roots-of-unity calculation in
+Lemma~\ref{lem:lift}. The replicated measure therefore fails to minimize
+total variation, and its separation satisfies
+\[
+ m\Delta=(2n+1-1/r)d
+   =1+\frac{1-8/r}{16n+7}
+   \ge1+\frac{1}{2(16n+7)}
+   =1+\frac1{262158}.
+\]
+\end{proof}
+
+\begin{thebibliography}{5}
+\bibitem{CFG}
+E.~J. Cand\`es and C.~Fernandez-Granda.
+Towards a mathematical theory of super-resolution.
+\emph{Communications on Pure and Applied Mathematics} \textbf{67} (2014),
+906--956. \href{https://doi.org/10.1002/cpa.21455}{doi:10.1002/cpa.21455}.
+
+\bibitem{FG}
+C.~Fernandez-Granda.
+Super-resolution of point sources via convex programming.
+\emph{Information and Inference: A Journal of the IMA} \textbf{5} (2016),
+251--303. \href{https://doi.org/10.1093/imaiai/iaw005}{doi:10.1093/imaiai/iaw005}.
+
+\bibitem{FDD}
+M.~Ferreira Da Costa and W.~Dai.
+A tight converse to the spectral resolution limit via convex programming.
+In \emph{2018 IEEE International Symposium on Information Theory (ISIT)},
+901--905, 2018.
+\href{https://doi.org/10.1109/ISIT.2018.8437490}{doi:10.1109/ISIT.2018.8437490}.
+
+\bibitem{thesis}
+M.~Ferreira Da Costa.
+\emph{A Total Variation Approach to Sampling and Sparse Reconstruction from
+Fourier Measurements}. Ph.D. thesis, Imperial College London, 2018.
+\href{https://doi.org/10.25560/65670}{doi:10.25560/65670}.
+
+\bibitem{QZ}
+H.~Queff\'elec and R.~Zarouf.
+On Bernstein's inequality for polynomials.
+\emph{Analysis and Mathematical Physics} \textbf{9} (2019), 1181--1207.
+\href{https://doi.org/10.1007/s13324-019-00294-x}{doi:10.1007/s13324-019-00294-x}.
+\end{thebibliography}
+\end{document}

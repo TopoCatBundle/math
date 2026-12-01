@@ -1,0 +1,814 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.08in,top=0.91in,bottom=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,
+ urlcolor=MidnightBlue,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Finite recovery from three moments in heterogeneous cyclic multireference alignment},
+ pdfsubject={Generic identifiability with unknown mixture weights}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Fp}{\mathbb F_{251}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\mraTitle}{Finite recovery from three moments in\\ heterogeneous cyclic multireference alignment}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries \mraTitle\par}
+\end{center}
+\vspace{0.35em}
+\begin{abstract}
+Given the first three population moments of a mixture of uniformly shifted
+signals, when do they determine a finite list of templates and mixing
+weights? For \(K\ge5\) templates of length \(p\), the dimension count gives
+the necessary bound \(p\ge6K-5\). We prove that it is sufficient for every
+\(5\le K\le16\) and every length above or at the bound. The proof combines
+exact Jacobian minors with an extension from an interval of Fourier
+frequencies. For arbitrarily large \(K\), we prove sufficiency on the
+critical line at \(p=2^r-1\) for odd \(r\), where the relevant incidence
+matrix splits into copies of a 28-dimensional Fano-plane matrix. Ternary
+affine planes give a second infinite family at \(p=6K-4\). For all
+\(K\ge5\), four-point supports give the uniform sufficient bound
+\(p\ge744K\). The sharp sufficient bound for unrestricted \(K\) remains open.
+\end{abstract}
+
+\section{The model and the threshold}\label{sec:model}
+Let \(G=\Z/p\Z\) index the entries of \(K\) unknown real templates
+\(x_1,\ldots,x_K\). An observation is \(Y=S^\ell x_J\), where
+\((S^\ell x)(i)=x(i-\ell)\), the shift \(\ell\) is uniform on \(G\), and
+\(\Pr(J=j)=\pi_j>0\) independently of \(\ell\). The weights sum to one
+and are unknown. We assume \(K,p\) are known and are given the complete
+raw population moments
+\begin{equation}\label{eq:moments}
+ M_d(i_1,\ldots,i_d)
+ =\frac1p\sum_{j=1}^{K}\pi_j\sum_{\ell\in G}
+             \prod_{\nu=1}^d x_j(i_\nu-\ell),\qquad 1\le d\le3 .
+\end{equation}
+Write \(\Phi_{K,p}=(M_1,M_2,M_3)\).
+Templates can be shifted independently, and template--weight pairs can be
+permuted. We say that \(\Phi_{K,p}\) gives \emph{generic finite recovery}
+if, outside a proper algebraic subset of the joint parameter space, the
+entire fiber over the observed moments has finitely many admissible real
+parameter tuples modulo these operations. The symmetry group is finite.
+Several inequivalent tuples in a fiber are consistent with this definition.
+
+There are \(D=K(p+1)-1\) parameters. By symmetry in the tensor slots and
+simultaneous translation, the three tensors have \(1\),
+\(\lfloor p/2\rfloor+1\), and
+\(p+\lceil(p-1)(p-2)/6\rceil\) coordinate orbits, respectively.
+Let \(U\) denote their sum. If \(U<D\), the constant-rank theorem at
+a real point of maximal rank gives a positive-dimensional local fiber.
+For \(K\ge5\), \(U\ge D\) is equivalent to \(p\ge6K-5\).
+Bandeira et al.\ conjectured that this count gives the exact threshold
+for generic list recovery. They also conjectured generic uniqueness
+under a strict dimension inequality and reported exact Jacobian and
+Hessian tests through \(K=15\) and the corresponding critical lengths
+\cite[Sec.~4.4.2, Conj.~4.9]{bandeira}. In a super-resolution model,
+Bendory et al.\ obtained identification results for lengths through 192
+under their condition (3.5); the class in their observation model is
+sampled uniformly \cite[Eq.~(3.2), Prop.~3.4]{bendory}. Our parameter
+space includes the \(K-1\) independent weight directions throughout.
+
+\begin{theorem}[Ranges of finite recovery]\label{thm:main}
+For the model \eqref{eq:moments} the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For \(5\le K\le16\), generic finite recovery holds if and only if
+      \(p\ge6K-5\).
+\item Let \(r\ge3\). If \(n=2^r-1\), generic finite recovery holds for
+      \(K\le\lfloor(n+5)/6\rfloor\) at \(p=n\) and at every positive
+      integer multiple of \(n\). If \(n=3^r-1\), the same conclusion holds
+      for \(K\le(n+4)/6\).
+\item For every \(K\ge5\) and every \(p\ge744K\), the second and third
+      moments alone give generic finite recovery.
+\end{enumerate}
+\end{theorem}
+
+For odd \(r\ge5\), the binary family reaches \(p=6K-5\) at
+\(K=(2^r+4)/6\), including \((K,p)=(22,127),(86,511),(342,2047)\).
+Even \(r\) gives \(p=6K-3\) at maximal \(K\). The ternary family reaches
+\(p=6K-4\), including \((41,242)\).
+One cannot establish part (i) merely by computing each critical case:
+increasing \(p\) changes the cyclic group. We prove an extension from
+integer frequencies for part (i) and a separate subgroup extension for
+part (ii). The proof of part (iii) uses ordinary time indices and is
+independent of the finite computations.
+
+\section{Rank, weights and Fourier coordinates}\label{sec:rank}
+Eliminating \(\pi_K\) gives a polynomial map on complex affine
+\(D\)-space. If a \(D\)-row Jacobian minor is nonzero at one point,
+the corresponding \(D\) output polynomials are algebraically independent
+in characteristic zero \cite[Prop.~3.25]{bandeira}. Here is the passage
+from differential rank to finiteness of the \emph{whole} fiber. Let \(A\)
+be the algebra generated by the output polynomials and \(B\) the polynomial
+ring in the input coordinates. Their fraction fields have the same
+transcendence degree, so each input coordinate is algebraic over
+\(\operatorname{Frac}(A)\). Clear the finitely many denominators in their
+monic equations. Where their product in \(A\) is nonzero, every coordinate
+of every preimage satisfies a fixed monic univariate equation. There are
+finitely many preimages. This open condition pulls back to a nonempty
+Zariski open set of inputs. The real positive-weight domain is Zariski
+dense, which gives the stated real generic conclusion. The same reasoning
+applies to any subset of the output coordinates with full rank.
+
+It is useful to give each component its own free weight \(w_j\) and to
+adjoin the zeroth output \(s=\sum_j w_j\). For \(s\ne0\) the change of
+variables \(\pi_j=w_j/s\) gives the augmented map
+\((s,\pi,x)\mapsto(s,s\Phi_{K,p}(\pi,x))\). Its rank is one greater than
+the normalized rank. Group the augmented columns by component. Deleting
+all columns for one component leaves exactly the augmented Jacobian of the
+remaining components. Thus generic full rank descends to every smaller
+positive component count at fixed length.
+
+Put \(z_{j,a}=\sum_{i\in G}x_j(i)\exp(-2\pi\mathrm{i}ai/p)\). Applying
+the Fourier transform in each output slot and using the uniform shift, the
+augmented map has the following possibly nonzero coordinates, indexed by
+unordered multisets:
+\begin{equation}\label{eq:fourier}
+ F_{a_1,\ldots,a_d}=\sum_{j=1}^K w_j\prod_{\nu=1}^d z_{j,a_\nu},
+ \qquad a_1+\cdots+a_d=0\text{ in }G,\quad 0\le d\le3 .
+\end{equation}
+The zero-slot coordinate is \(s\). Fourier input and output changes are
+invertible over \(\C\), where the \(z_{j,a}\) are independent variables.
+We evaluate the integer-coefficient map \eqref{eq:fourier} in a finite
+field solely to certify a nonzero polynomial minor. No primitive
+\(p\)-th root in that finite field is required. A complex full-rank
+witness implies that a full-rank minor in the real time coordinates is a
+nonzero polynomial.
+
+\section{The sharp threshold for five to sixteen templates}\label{sec:small}
+\subsection{An explicit time-domain minor at the critical length}
+For \(K=16,\ p=91\), we have \(U=1473,\ D=1471\). The following
+certificate uses \eqref{eq:moments} directly. Here the labels are
+zero-based. For \(0\le j<16,\ 0\le i<91\), form the UTF-8 string
+\file{mra-raw-v1/} followed by the decimal integer \(j\), a slash and
+the decimal integer \(i\), with no leading zeros. Let \(x_j(i)\) be the
+residue in \(\{0,\ldots,250\}\) of the first four SHA-256 digest bytes,
+interpreted as an unsigned big-endian integer, modulo \(251\).
+Set \(\pi_j=(j+1)/136\). Order the columns by template, then position,
+followed by \(\pi_0,\ldots,\pi_{14}\) with \(\pi_{15}\) eliminated.
+For each time-index multiset, take the lexicographically least sorted
+representative among all cyclic shifts. Order these rows by degree, then
+lexicographically. On omitting the last two rows, namely the cubic
+coordinates \((0,29,61)\) and \((0,30,60)\), the determinant in the
+remaining row order is
+\[
+       \det J_{\{0,\ldots,1470\}}\equiv124\pmod {251}.
+\]
+The verifier differentiates each occurrence of an index, including
+repetitions. A weight column is the component's shift average minus that
+of the last component. Both denominators \(91\) and \(136\) are units in
+\(\Fp\), so the minor is nonzero over \(\mathbb Q\).
+
+\subsection{Extending a finite interval of frequencies}
+For integers \(L\ge1\), use the frequencies \([-L,L]\cap\Z\) and keep
+exactly the augmented expressions \eqref{eq:fourier} for which the
+frequencies sum to zero \emph{in the integers}. Denote this map by
+\(I_{K,L}\). Its differential always annihilates the infinitesimal action
+of \(z_{j,a}\mapsto t_j^a z_{j,a}\) with independent \(t_j\in\C^\times\).
+
+\begin{lemma}[Interval extension]\label{lem:interval}
+Suppose \(L\ge2K\). If deleting the \(K\) columns for the variables
+\(z_{j,1}\) from the Jacobian of \(I_{K,L}\) gives generic full column
+rank, then \(\Phi_{K,p}\) has generic full column rank for every
+\(p\ge2L+1\).
+\end{lemma}
+\begin{proof}
+At a generic point the \(K\) infinitesimal actions are independent,
+and the deleted-column hypothesis bounds the kernel dimension by \(K\).
+Thus any kernel vector restricts on the interval to
+\[
+     \dot w_j=0,\qquad \dot z_{j,a}=\lambda_j a z_{j,a}
+         \quad (-L\le a\le L).
+\]
+Represent \(G\) by the integers from \(-\lfloor(p-1)/2\rfloor\)
+through \(\lfloor p/2\rfloor\). Extend this formula in increasing order
+of \(|f|\). For a new \(f\), write \(-f=a+b\) with both summands of
+opposite sign to \(f\) and smaller absolute value. There are
+\(\lfloor|f|/2\rfloor\ge K\) unordered pairs. They also work for the
+single frequency \(p/2\) when \(p\) is even. Differentiating the
+corresponding cubics gives
+\[
+  \sum_j w_j z_{j,a}z_{j,b}
+       \bigl(\dot z_{j,f}-\lambda_j f z_{j,f}\bigr)=0 .
+\]
+Any \(K\) distinct monomials evaluated on \(K\) generic templates give
+an invertible matrix. Indeed, their evaluation vectors at all points
+span \(\C^K\) by linear independence of the monomials; one can choose
+\(K\) independent vectors. Hence the displayed system extends the formula
+to \(f\). The finitely many nonempty open conditions needed at each
+fixed \(p\) have nonempty intersection.
+
+Finally take \(m=\lfloor p/2\rfloor\) and \(a+b=p-m\) with
+\(1\le a\le b\le m\). There are \(\lfloor m/2\rfloor\) pairs at even
+length and \(\lfloor(m+1)/2\rfloor\) at odd length, in either case
+at least \(K\). The triple \((a,b,m)\) has integer sum \(p\).
+Its differential is \(p\sum_j w_j\lambda_j z_{j,a}z_{j,b}z_{j,m}\).
+The same evaluation argument forces all \(\lambda_j=0\) in
+characteristic zero. The augmented differential is injective, which
+gives the assertion on the weight simplex.
+\end{proof}
+
+\paragraph{Completion of Theorem~\ref{thm:main}(i).}
+For \(K=16\) and \(L=61\), the reduced interval Jacobian has shape
+\(1986\times1968\). Exact elimination finds a \(1968\)-row minor
+with determinant \(35\bmod 251\) in pivot order. Lemma~\ref{lem:interval}
+and deletion of components cover every \(p\ge123\). At each
+\(25\le p\le122\) the cyclic augmented Jacobian has full column rank
+at \(k(p)=\min(16,\lfloor(p+5)/6\rfloor)\) by the 98 nonzero minors
+specified in Appendix~\ref{sec:reproduce}. Deleting components covers all
+smaller admissible \(K\) in the stated range. The dimension bound gives
+the converse. \qed
+
+\section{Passing to multiples of the length}
+\label{sec:multiples}
+
+\begin{theorem}[Multiples of a certified length]\label{thm:multiples}
+Suppose \(n\ge 2K\) and the first three moments at length \(n\) have
+generically injective differential in the templates and the \(K-1\)
+independent weights. The same holds at every length \(mn\), \(m\ge1\).
+\end{theorem}
+
+\begin{proof}
+Work in complex Fourier coordinates \(z_{j,a}\), with
+\(a\in G=\mathbb Z/(mn)\mathbb Z\). Let \(H=mG\), the subgroup of order
+\(n\). The moments using only frequencies in \(H\) are the length-\(n\)
+moment map, since the zero-sum condition restricts to the group law in
+\(H\). Thus at a general point every tangent vector in the kernel
+satisfies \(\delta\pi_j=0\) and \(\delta z_{j,h}=0\) for \(h\in H\).
+It remains to determine the tangent coordinates on the other cosets.
+
+Take a nonzero coset \(C\in G/H\). For \(a\in C\), \(b\in-C\), and
+\(h=-a-b\in H\), the cubic equations give
+\begin{equation}\label{eq:coset-pair}
+  \sum_{j=1}^K \pi_j z_{j,h}
+       (z_{j,b}\,\delta z_{j,a}+z_{j,a}\,\delta z_{j,b})=0 .
+\end{equation}
+For \(C\ne-C\), scaling template \(j\) in opposite directions on these
+two cosets gives a kernel vector. We show that these \(K\) vectors span
+the generic kernel of \eqref{eq:coset-pair}. For \(C=-C\), the generic
+kernel is zero.
+
+Since \(n\ge 2K\), choose pairwise disjoint two-element sets \(A_j\)
+in \(C\), and pairwise disjoint two-element sets \(B_j\) in \(-C\).
+Use \(B_j=A_j\) if the cosets coincide. On each of these cosets
+specialize template \(j\) to the indicator of its selected pair,
+leaving the \(H\)-coordinates general and the weights nonzero.
+For \(a\) outside all selected pairs in \(C\), taking \(b\in B_j\)
+in \eqref{eq:coset-pair} gives \(\delta z_{j,a}=0\).
+The same reasoning applies on \(-C\).
+
+Now fix \(i\ne j\), write \(A_i=\{a_0,a_1\}\),
+\(B_j=\{b_0,b_1\}\), and put \(h_{uv}=-a_u-b_v\).
+The four pairings give four equations
+\[
+  \pi_j z_{j,h_{uv}}\,\delta z_{j,a_u}
+  +\pi_i z_{i,h_{uv}}\,\delta z_{i,b_v}=0,\qquad u,v\in\{0,1\}.
+\]
+Up to sign and a nonzero weight factor their determinant is
+\[
+ z_{j,h_{00}}z_{j,h_{11}}z_{i,h_{01}}z_{i,h_{10}}
+ -
+ z_{j,h_{01}}z_{j,h_{10}}z_{i,h_{00}}z_{i,h_{11}} .
+\]
+Only its first term contains \(z_{j,h_{00}}\), since
+\(h_{00}\ne h_{01},h_{10}\) and \(i\ne j\).
+All four tangent coordinates therefore vanish. For a self-inverse
+coset the pairs \(A_i,A_j\) are disjoint, so these four unordered
+frequency triples still give four distinct rows.
+
+Only the tangent variables of each template on its own selected
+positions remain. For distinct cosets, \eqref{eq:coset-pair} reduces to
+\(\delta z_{j,a}+\delta z_{j,b}=0\) for \(a\in A_j,b\in B_j\).
+For a self-inverse coset, taking \(a=b\in A_j\) gives
+\(2\pi_j z_{j,-2a}\delta z_{j,a}=0\). This specialization proves the
+claimed generic kernel dimensions by a nonzero minor. In the distinct
+cosets the \(K\) opposite scalings exist and are independent at a general
+point. Intersecting the finitely many nonempty open sets for these coset
+pairs and the length-\(n\) restriction is valid in the irreducible
+parameter space. Thus, for every \(a\in C\),
+\[
+  \delta z_{j,a}=\lambda_{j,C} z_{j,a},\qquad
+  \lambda_{j,-C}=-\lambda_{j,C},\qquad \lambda_{j,H}=0 .
+\]
+
+Finally take three nonzero cosets \(C,D,E\) with \(C+D+E=0\).
+Fix \(a\in C\) and vary \(b\in D\), setting \(c=-a-b\in E\).
+There are at least \(\lceil n/2\rceil\ge K\) distinct monomials
+\(z_a z_b z_c\), because removing one copy of \(a\) determines the
+unordered pair \(\{b,c\}\). This count permits coincident cosets and
+repeated frequencies. Any \(K\) of the distinct monomials give a
+generically invertible evaluation matrix on \(K\) templates: their
+evaluation vectors span \(\mathbb C^K\) by linear independence of
+monomials. The cubic differentials now give
+\(\lambda_{j,C}+\lambda_{j,D}+\lambda_{j,E}=0\) for every \(j\).
+If one coset equals \(H\), the same identity follows from the opposite
+scalings. Hence \(C\mapsto\lambda_{j,C}\) is a homomorphism from the
+finite group \(G/H\) to \((\mathbb C,+)\). It is zero. All tangent
+coordinates vanish, as required.
+\end{proof}
+\section{Three-point supports and finite geometry}\label{geo:sec}
+
+Write \(G=\mathbb Z/p\mathbb Z\). We first reduce the Jacobian calculation
+for sparse templates to rows of the third moment with three distinct
+indices. Rows with repeated indices then recover the weight directions.
+
+\begin{lemma}[Completion by a singleton]\label{geo:three}
+Choose three-point subsets \(B_1,\ldots,B_m\subset G\) such that each
+nonzero directed difference \(v-u\) has at most one representation by a
+triple \((j,u,v)\) with \(u,v\in B_j\). Give the points of each \(B_j\)
+nonzero amplitudes and translate them with the block. Write \(\mathcal B\)
+for the set of translated blocks, and \(A_B(u)\) for the amplitude at
+\(u\in B\). Take any collection \(\mathcal T\) of three-point subsets
+outside \(\mathcal B\). Define a matrix \(E\) with rows \(T\in\mathcal T\)
+and columns \((B,s)\), \(B\in\mathcal B,\ s\notin B\), by
+\begin{equation}\label{geo:exterior}
+ E_{T,(B,s)}=
+ \begin{cases}
+ A_B(u)A_B(v),&T=\{u,v,s\},\ \{u,v\}\subset B,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+If \(E\) has independent columns for one choice of amplitudes, generic
+finite recovery holds at length \(p\) for \(m+1\) templates with unknown
+weights, using moments of orders two and three. If all amplitudes can
+be taken equal to one, a full-rank point consists of the block indicators
+and one additional template supported at zero with value one.
+\end{lemma}
+
+\begin{proof}
+Let the weights \(w_j>0\) vary independently for the Jacobian calculation.
+Give the additional template, indexed by \(0\), value one at \(0\). Denote
+template perturbations by \(h_j\), and multiply the moment coordinates
+by \(p\). The directed-difference condition implies that every translated
+block arises uniquely as \(B_j+\ell\). For a row \(T\in\mathcal T\) all
+weight derivatives vanish. Differentiating one signal factor requires
+the other two indices to lie in the same translated block. The resulting
+row is \((Ev)_T\) with
+\[
+ v_{B_j+\ell,s}=w_jh_j(s-\ell),\qquad s\notin B_j+\ell .
+\]
+The singleton contributes zero here. Independent columns therefore
+force \(h_j(s)=0\) off \(B_j\) for \(1\le j\le m\).
+
+Fix one block with amplitudes \(a,b,c\) and weight \(w\).
+Its three-distinct-index row gives \(\delta(wabc)=0\). For an edge
+\((u,v)\) of that block, put \(a_u=x_j(u)\), \(a_v=x_j(v)\), and \(d=v-u\).
+The rows indexed by \((u,u,v),(v,v,u),(u,v)\) give
+\begin{align*}
+ 0&=\delta(wa_u^2a_v)+w_0 h_0(d),\\
+ 0&=\delta(wa_u a_v^2)+w_0 h_0(-d),\\
+ 0&=\delta(wa_u a_v)+w_0\{h_0(d)+h_0(-d)\}.
+\end{align*}
+Here \(\delta\) differentiates the block's amplitudes and weight.
+Uniqueness of the directed difference accounts for all
+contributions from the three-point templates. Eliminating the two
+singleton terms yields \(\delta\{w a_u a_v(1-a_u-a_v)\}=0\) for each of the
+three edges. Together with \(\delta(wabc)=0\), these equations form a
+four-by-four system. At \(a=b=c=1\), writing \(\eta=\delta w\), the edge
+equations read \(-\eta-2w(h_j(u)+h_j(v))=0\). Their differences make
+the three perturbations equal to \(t\). The edge and block equations
+now give \(\eta=-4wt=-3wt\), so the system is nonsingular.
+
+For any fixed positive weights these block determinants are thus nonzero
+polynomials in the amplitudes. Their product with a nonzero full
+minor of \(E\) is nonzero. The same real amplitudes can satisfy all
+conditions, and the all-ones choice works when it already gives full
+rank in~\eqref{geo:exterior}. All three-point template and weight
+perturbations then vanish. For every \(d\ne0\) the row \((0,0,d)\)
+gives \(w_0 h_0(d)=0\), including differences absent from the blocks.
+The diagonal rows of orders two and three give
+\(\delta w_0+2w_0h_0(0)=\delta w_0+3w_0h_0(0)=0\). This proves injectivity with
+independent weights, hence also on their normalized hyperplane.
+\end{proof}
+
+\subsection{Binary fields and the critical length}
+
+\begin{theorem}\label{geo:binary}
+For \(p=2^r-1,\ r\ge3\), generic finite recovery holds for every
+\(K\le\lfloor(p+5)/6\rfloor\). When \(r\) is odd, the largest \(K\)
+gives \(p=6K-5\).
+\end{theorem}
+
+\begin{proof}
+Choose a generator of \(\mathbb F_{2^r}^{\times}\) and label time
+positions by its powers. A cyclic shift now acts by scalar multiplication.
+In the underlying binary vector space take the lines
+\(\{a,b,a+b\}\) for distinct nonzero \(a,b\). Every pair of points lies
+on exactly one line, so there are \(p(p-1)/6\) lines. A line stabilizer
+acts freely on its three points, hence has order one or three. For odd
+\(r\), \(3\nmid p\), and there are \((p-1)/6\) full orbits. For even
+\(r\) the lines with a nontrivial stabilizer are precisely the cosets
+\(a\mathbb F_4^\times\). Discarding that one orbit of size \(p/3\)
+leaves \((p-3)/6\) full orbits. Choose one block from each full orbit.
+Coincident directed differences would align the corresponding ordered
+point pairs by a shift. The pair determines its line, and the chosen
+lines have trivial stabilizers. This proves the difference condition
+of Lemma~\ref{geo:three}.
+
+Initially form \(E\) using \emph{all} lines, every noncollinear triple
+as a row, and all amplitudes equal to one. Each nonzero entry couples
+a row \(T\) to a column \((B,s)\) with
+\(\operatorname{span}(T)=\operatorname{span}(B\cup\{s\})\) of
+dimension three over \(\mathbb F_2\). Thus \(E\) splits into identical
+blocks indexed by three-dimensional subspaces. Each subspace has seven
+points and seven lines. The local matrix has \(\binom73-7=28\) rows and
+\(7(7-3)=28\) columns.
+
+Within these seven points, label a column \((B,s)\) by the complement of
+\(B\cup\{s\}\). This complement is a noncollinear triple since every
+two lines in the Fano plane meet. Four points contain at most one line,
+so the column labels are distinct. A row and a column label have entry
+one precisely when the two triples are disjoint. The local matrix, up to
+column order, is therefore the adjacency matrix of the Coxeter graph.
+Its spectrum has values \(3,2,\sqrt2-1,-1,-\sqrt2-1\) with
+multiplicities \(1,8,6,7,6\), respectively
+\cite[pp.~444--445]{rowlinson}. The determinant is nonzero. An independent
+integer calculation gives \(-768\) in the order of the accompanying
+\texttt{fano\_certificate.py}.
+
+Deleting the columns of discarded lines preserves independence.
+Lemma~\ref{geo:three} adds a singleton to the chosen orbits, giving
+\(\lfloor(p+5)/6\rfloor\) templates. Retaining any smaller number of
+line orbits gives the corresponding smaller template counts.
+\end{proof}
+
+\subsection{Ternary fields one step above the threshold}
+
+\begin{theorem}\label{geo:ternary}
+For \(p=3^r-1,\ r\ge2\), generic finite recovery holds for every
+\(K\le(p+4)/6\). The maximal case has \(p=6K-4\).
+\end{theorem}
+
+\begin{proof}
+Label the positions by \(F^\times\), where \(F=\mathbb F_{3^r}\), as in
+the binary construction. Use the affine lines over \(\mathbb F_3\)
+that avoid zero. Distinct \(x,y\in F^\times\) belong to one of these
+lines exactly when \(y\ne-x\), with third point \(-x-y\).
+There are \(p(p-2)/6\) lines. A stabilizer acts freely on the three
+nonzero points of its line, so its order divides both \(3\) and \(p\).
+Every orbit is therefore full. Its representative gives
+one template. The \((p-2)/6\) representatives satisfy the unique
+directed-difference condition by the ordered-pair argument above.
+Take the noncollinear triples as rows of~\eqref{geo:exterior}.
+Each column and each incident row span the same affine plane.
+A plane avoiding zero has nine points and twelve lines, giving a
+\(72\times72\) block. In a plane containing zero, removal of zero
+leaves eight points and eight lines, giving a \(48\times40\) block.
+We prove generic full column rank for each block with the amplitude
+identifications imposed by multiplication in \(F^\times\).
+
+\emph{Planes avoiding zero.}
+After scaling we may write the plane as
+\(P=\alpha+H\) with \(H=\langle1,\beta\rangle_{\mathbb F_3}\),
+\(\beta\notin\mathbb F_3\), and \(\alpha\notin H\). Its lines are
+\[
+ L(d,c)=\{\alpha+c+td:t\in\mathbb F_3\},
+ \qquad d\in\{1,\beta,1+\beta,1-\beta\}.
+\]
+For each \(d\), choose the three representatives \(c\) of
+\(H/\mathbb F_3d\) by a fixed order on the coordinate pairs in the
+basis \(1,\beta\). A multiplicative shift taking \(L(d,c)\) to
+\(L(d',c')\) matches parameters by \(t\mapsto\epsilon t+s\), with
+\(\epsilon=\pm1,\ s\in\mathbb F_3\). Its multiplier must be
+\(\epsilon d'/d\), and the match holds precisely when
+\begin{equation}\label{geo:match}
+ (\epsilon d'-d)\alpha=dc'-\epsilon d'c+sdd'.
+\end{equation}
+This tracks the individual amplitude labels as well as the line orbit.
+For parallel lines the multipliers can only be \(1,-1\), and \(-P\)
+is disjoint from \(P\). For different directions, a match specifies
+\(\alpha=R(\beta)\) with numerator of degree at most two and
+denominator of degree at most one.
+
+Suppose there is such a match \(\alpha=R_0(\beta)\), and the degree
+of \(\beta\) over \(\mathbb F_3\) is at least four. Every further
+match is decided by cross multiplying \(R_0(\beta)=R(\beta)\).
+The resulting polynomial has degree at most three, so its vanishing
+is an identity over \(\mathbb F_3\). Replace \(\beta\) by a fixed
+element \(\theta\) of degree five, and \(\alpha\) by \(R_0(\theta)\).
+All denominators remain nonzero. The offset remains outside
+\(\langle1,\theta\rangle\), since equality with a degree-one
+polynomial would give an identity already at \(\beta\). The local
+matrix has exactly the same amplitude identifications in these two
+planes. If \(\beta\) has degree two or three, any match places
+\(\alpha\) in \(\mathbb F_3(\beta)\) by~\eqref{geo:match}, so the
+plane is already in \(\mathbb F_9\) or \(\mathbb F_{27}\).
+Two nonzero points of a subfield determine their multiplicative ratio
+in that subfield, even when the ambient field is larger.
+If there are no matches between distinct lines in the plane, the
+amplitudes of the twelve lines are independent variables.
+Any certified \(72\times72\) plane supplies a full-rank specialization
+of this unrestricted matrix.
+
+\emph{Planes containing zero.}
+Set \(\alpha=0\). Each retained line spans \(H\) linearly. A multiplier
+relating two such lines must preserve \(H\). The scalars \(a\) such
+that \(aH\subset H\) form a subfield, since each nonzero such scalar
+acts bijectively on \(H\). Its degree over \(\mathbb F_3\) divides two.
+If it has degree two, \(H\) is one-dimensional over it and contains
+one, so \(H=\mathbb F_9\). Otherwise the only multipliers are \(1,-1\);
+these give the same labeled identifications in the coordinate basis
+\(1,\beta\) for every \(\beta\) of degree greater than two.
+
+\emph{Finite certificates.}
+The preceding classification reduces all planes to the following checks.
+The first column is the degree of the reference field over
+\(\mathbb F_3\). Counts include repeated representatives of a plane.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Degree & Matrix size & Matrices tested & Certified rank\\
+\midrule
+2 & \(48\times40\) & 6 & 40\\
+3 & \(48\times40\) & 24 & 40\\
+3 & \(72\times72\) & 432 & 72\\
+5 & \(48\times40\) & 1 & 40\\
+5 & \(72\times72\) & 234 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+The defining polynomials are \(X^2+X+2,\ X^3+2X+1,\ X^5+2X+1\),
+in that order. The verifier checks that the residue class of \(X\)
+generates the multiplicative group in each field. It takes all
+\(\beta\notin\mathbb F_3\) in degrees two and three, and \(\beta=X\)
+in degree five. In each case the offsets are \(0\) and all
+\(\alpha\notin H\). On each line the verifier normalizes the three
+discrete logarithms by common translation to the lexicographically
+least sorted triple containing zero. This triple identifies the orbit,
+and the three normalized logarithms identify the corresponding point
+labels. Each distinct labeled amplitude is assigned a residue in
+\(\mathbb F_{251}\). With initial state \(z=1\) in each matrix, the
+verifier updates \(z\leftarrow48271z\bmod 2147483647\) on first
+encountering a label and assigns \(1+(z\bmod250)\). The file
+\texttt{ternary\_planes.py} specifies the traversal order and computes
+the nonzero full minors by modular elimination.
+
+Each certified minor is an integer polynomial in the labeled
+amplitudes, hence is nonzero in characteristic zero. For any fixed
+\(r\), each plane's labels are restrictions of the global orbit
+amplitudes. The classification accounts for all equalities among them,
+so each nonzero local minor remains a nonzero polynomial in the global
+variables. There are finitely many planes. The product of the minors is
+nonzero and admits a common real nonzero-amplitude specialization.
+Thus \(E\) has independent columns. Lemma~\ref{geo:three} gives the
+claimed count after adding the singleton. Keeping fewer full line orbits
+gives every smaller \(K\).
+\end{proof}
+Together, the two finite-geometry theorems and Theorem~\ref{thm:multiples} prove Theorem~\ref{thm:main}(ii), since the base lengths satisfy \(n\ge 2K\) throughout those ranges.
+
+\section{A uniform linear bound from four-point supports}
+\label{sec:linear}
+
+\begin{theorem}\label{thm:linear}
+For every \(K\geq 1\) and \(p\geq 744K\), the second and third raw
+moments give generic finite recovery with unknown positive mixing
+weights. There are explicit real templates at which the differential
+of these two moments has rank \(Kp+K-1\) for every positive normalized
+weight vector.
+\end{theorem}
+
+\begin{proof}
+Work in \(G=\mathbb Z/p\mathbb Z\). Put \(A=\{-5,-4,3,6\}\),
+\(T=22K\), and take
+\[
+ I=\{-\lfloor K/2\rfloor,\ldots,K-1-\lfloor K/2\rfloor\},\qquad
+ t_j=T+j,\qquad S_j=\{u t_j:u\in A\}\quad(j\in I).
+\]
+The \(j\)th template is the indicator of \(S_j\). The four positions
+are distinct because their integer differences have absolute values
+between \(t_j\) and \(11t_j<p\). We allow all weights \(\pi_j>0\) to
+vary independently throughout the kernel calculation.
+
+\smallskip\noindent\emph{Differences within the supports.}
+The sums of three elements of \(A\), allowing repetitions, distinguish
+all unordered triples. Indeed, translate \(A\) to \(\{0,1,8,11\}\).
+Grouping sums by the number of summands belonging to \(\{8,11\}\)
+gives the four disjoint lists
+\[
+ 0,1,2,3\ ;\quad 8,9,10,11,12,13\ ;\quad
+ 16,17,19,20,22,23\ ;\quad 24,27,30,33 .
+\]
+These account for all \(\binom{6}{3}=20\) triples. Appending a common
+summand gives uniqueness of two-term sums as well. In particular,
+each nonzero difference in \(D_A=(A-A)\setminus\{0\}\) specifies its
+ordered pair of labels.
+
+Write \(\Delta=\{dt_j:d\in D_A,\ j\in I\}\subset G\). A residue in
+\(\Delta\) also determines the component \(j\). To see this, suppose
+\(dt_j\equiv d't_h\pmod p\). The absolute difference is at most
+\(22(T+K/2)<p\), so equality holds in the integers. Hence
+\((d-d')T=d'h-dj\), whose right side has absolute value at most
+\(11K<T\). This forces \(d=d'\) and then \(j=h\).
+Consequently an ordered pair of distinct positions whose difference
+belongs to \(\Delta\) can be translated into exactly one support, by
+exactly one shift.
+
+\smallskip\noindent\emph{Locating the exterior variables.}
+Let \((H_j,\eta_j)_{j\in I}\) be in the kernel of the differential,
+where \(H_j\) varies the template and \(\eta_j\) varies its weight.
+Multiply each raw moment by \(p\) to remove the averaging
+denominator. Fix \(s\notin S_j\) and distinct \(u,v\in A\).
+In the third-moment row at \((s,ut_j,vt_j)\), differentiation at
+the first position contributes exactly \(\pi_j H_j(s)\), since the
+ordered pair \((ut_j,vt_j)\) determines component \(j\) and the zero
+shift. No weight derivative contributes, as the same shift puts
+\(s\) outside \(S_j\). Differentiation at the other positions can
+contribute only when one of \(s-ut_j,s-vt_j\) lies in \(\Delta\).
+Thus two labels \(u,v\) for which both differences lie outside
+\(\Delta\) suffice to force \(H_j(s)=0\).
+
+Call \(u\in A\) a bad label if \(s-ut_j\in\Delta\). Each bad label
+gives an integer representative of \(s\) of the form
+\[
+ u t_j+d t_h=(u+d)T+uj+dh,\qquad d\in D_A,\quad h\in I.
+\]
+Since \(-16\leq u+d\leq17\) and \(|uj+dh|\leq17K/2\), all such
+representatives lie in an interval of width \(33T+17K=743K<p\).
+They therefore give the same integer \(s_*\). Moreover \(17K<T\),
+so \(q=u+d\) is the same in all representations.
+
+If \(q\notin A\), write \(q=u+a-b\) with \(a,b\in A\), \(a\ne b\).
+We have \(b\ne u\). Another representation \(q=v+c-b'\) gives
+\(u+a+b'=v+c+b\). Uniqueness of three-term sums forces \(b=b'\),
+because \(b\) differs from \(u\) and \(a\). It then forces the
+unordered pairs \(\{u,a\}\) and \(\{v,c\}\) to agree, with
+multiplicities. There are at most two bad labels, and the other
+two suffice. If \(q\in A\), the exterior position instead has the form
+\[
+ s\equiv q t_j+e\pmod p,\qquad
+ e=s_*-q t_j=d(h-j),\qquad 0<|e|\leq11(K-1).
+\]
+Positions with no bad label have already been handled.
+
+\smallskip\noindent\emph{Eliminating the short offsets.}
+We prove \(H_j(qt_j+e)=0\) simultaneously for all \(j\in I\) and
+\(q\in A\) by induction on \(0<|e|\leq11(K-1)\). Such a position
+is outside \(S_j\), since \(t_j>|e|\) and \(11t_j+|e|<p\).
+If \(q\in\{-5,-4\}\), take \(u,v\) to be \(3,6\). If \(q\in\{3,6\}\),
+take \(u,v\) to be \(-5,-4\). In both cases
+\[
+       0<|v-u|<\min\{|q-u|,|q-v|\}.
+\]
+Use the row at \((qt_j+e,ut_j,vt_j)\). Suppose the first two
+positions form a translated internal pair. Then
+\((q-u)t_j+e\equiv d t_h\pmod p\) for some \(d\in D_A\). The
+absolute difference between the two sides is at most
+\(22(T+K/2)+11(K-1)<p\). The congruence is thus an integer equality.
+Since \(|(q-u)j+e-dh|\leq11K+11(K-1)<T\), we get
+\[
+             d=q-u,\qquad e=(q-u)(t_h-t_j).
+\]
+The ordered pair of source labels is \((q,u)\). The shift that sends
+\(ut_j\) back to \(ut_h\) sends the remaining position \(vt_j\) to
+\[
+ vt_h+e',\qquad e'=(v-u)(t_j-t_h).
+\]
+Here \(0<|e'|<|e|\). Thus the contribution
+\(\pi_h H_h(vt_h+e')\) vanishes by induction. At \(|e|=1\) such
+a pair cannot occur, since no nonzero integer \(e'\) satisfies this
+bound. Interchanging \(u\) and \(v\) handles the other possible
+pair. The only surviving term in the row is
+\(\pi_j H_j(qt_j+e)\), which therefore vanishes. This proves that
+all exterior variations are zero.
+
+\smallskip\noindent\emph{Recovering the interior variations and weights.}
+For three distinct \(a,b,c\in S_j\), a surviving term must translate
+all three positions into a support. The ordered pair \((a,b)\) alone
+forces component \(j\) and zero shift. Hence
+\[
+             \eta_j+\pi_j\bigl(H_j(a)+H_j(b)+H_j(c)\bigr)=0.
+\]
+Omitting each of the four points in turn shows that \(H_j\) is
+constant on \(S_j\), with value \(\tau_j\). The last equation gives
+\(\eta_j+3\pi_j\tau_j=0\). The second-moment row at two distinct
+points of \(S_j\) gives \(\eta_j+2\pi_j\tau_j=0\) by the same
+uniqueness of the internal pair. Thus \(\tau_j=\eta_j=0\).
+The differential is injective for free weights and remains injective
+on their sum-one hyperplane. A full-rank minor at this real point
+gives generic finite recovery by the argument in Section~\ref{sec:rank}.
+\end{proof}
+
+\section{What remains at the critical lengths}\label{sec:open}
+For \(K\ge17\), the results leave pairs in the band \(6K-5\le p<744K\)
+unresolved. At fixed \(p\ge25\), it suffices to attain full rank for
+\(\lfloor(p+5)/6\rfloor\) components. This reduction still leaves six
+residue classes of lengths.
+
+There is a concrete determinant problem at \(p=6m+1,\ K=m+1\).
+Peltesohn's construction provides a cyclic Steiner triple system at
+each such length \cite{peltesohn}. Choose the \(m\) base triples and
+adjoin a singleton. Quotient the exterior matrix of
+Section~\ref{geo:sec} by simultaneous cyclic translation:
+its columns are a base triple and a position outside it, and its rows
+are translation orbits of triples outside the design. All triple orbits
+have length \(p\) since \(3\nmid p\). Both counts are \(m(p-3)\), the row
+count being \(\binom{p}{3}/p-m\). Each row and column has three pair
+contributions, counted with multiplicity. Each contribution is the product
+of the two support amplitudes on its edge. It would suffice to find, for
+each \(m\), a design for which the determinant is a nonzero polynomial
+in the base amplitudes. Indeed, the first step of Lemma~\ref{geo:three} requires injectivity only on the shift-equivariant perturbations, precisely the columns of this quotient matrix. The binary family gives one such sequence.
+Even a solution along this critical line would leave the other five
+length classes to be covered. Generic uniqueness is a separate question.
+
+\clearpage
+\appendix
+\small
+\section{Reproducing the certificates}\label{sec:reproduce}
+All files below are supplied alongside the source. No signal data, network
+access, or external algebra system is needed for verification. The
+manuscript itself is a single \LaTeX{} file with an embedded bibliography.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}
+                    >{\raggedright\arraybackslash}p{0.52\linewidth}@{}}
+\toprule
+Files & What they certify\\
+\midrule
+\file{certificate.js}, \file{certificate.json}
+ & The normalized time-domain minor at \((16,91)\), including its row set
+ and matrix checksum.\\[2pt]
+\file{family_certificate.py}, \file{family_certificate.json}
+ & The reduced interval minor and the 98 cyclic augmented minors,
+ including ordered-row checksums.\\[2pt]
+\file{fano_certificate.py}
+ & The signed integer determinant of the binary incidence block.\\[2pt]
+\file{ternary_planes.py}
+ & The 697 finite-field local rank witnesses for ternary planes.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+From their directory run the following commands. The JavaScript verifier
+uses Node.js and its standard library. The two finite-geometry verifiers
+require Python 3.8 or later. The family verifier also requires NumPy;
+its reference implementation uses modular inverses via the three-argument
+\texttt{pow}. To typeset, use pdf\LaTeX{} twice with a standard TeX Live
+installation.
+\begin{verbatim}
+node certificate.js
+python family_certificate.py
+python fano_certificate.py
+python ternary_planes.py
+pdflatex manuscript.tex
+pdflatex manuscript.tex
+\end{verbatim}
+
+\paragraph{Exact arithmetic.}
+The time-domain verifier also checks a directional derivative of every
+row against evaluations of \eqref{eq:moments} on a line, where each
+coordinate is a polynomial of degree at most four. For the Fourier
+certificates the free weights are one. Generate template values in
+component-major order, with increasing frequency, starting at
+\(s=20261202\). For each entry, replace \(s\) by
+\((1664525s+1013904223)\bmod 2^{32}\) and use \(1+(s\bmod250)\).
+List multisets in degree and lexicographic order, starting at degree
+zero. Each component contributes its weight column followed by its
+frequency columns. For each Gaussian step, select the first available
+nonzero pivot in the current row order. The manifest gives the pivot-order
+determinant and the SHA-256 digest of the ordered row indices. The largest
+binary64 dot product in the blocked elimination is bounded by
+\(32\cdot250^2\), so every product and sum in that operation is exact.
+The recorded residues at \((16,91)\) are \(124\) for the normalized
+time-domain minor and \(71\) for the augmented Fourier minor. The binary
+script uses fraction-free integer elimination. Use
+\texttt{python ternary\_planes.py --details} to print the parameters,
+ordered pivot rows and nonzero determinant of each local ternary minor.
+
+\begin{thebibliography}{9}
+\bibitem{bandeira}
+A.~S. Bandeira, B. Blum-Smith, J. Kileel, J. Niles-Weed, A. Perry, and
+A.~S. Wein, \emph{Estimation under group actions: Recovering orbits from
+invariants}, Applied and Computational Harmonic Analysis \textbf{66}
+(2023), 236--319.
+\href{https://doi.org/10.1016/j.acha.2023.06.001}{doi:10.1016/j.acha.2023.06.001}.
+Numbering follows \href{https://arxiv.org/pdf/1712.10163}{arXiv:1712.10163v4}.
+
+\bibitem{bendory}
+T. Bendory, A. Jaffe, W. Leeb, N. Sharon, and A. Singer,
+\emph{Super-resolution multi-reference alignment},
+Information and Inference: A Journal of the IMA \textbf{11} (2022),
+533--555. \href{https://doi.org/10.1093/imaiai/iaab003}{doi:10.1093/imaiai/iaab003}.
+
+\bibitem{peltesohn}
+R. Peltesohn, \emph{Eine L\"osung der beiden Heffterschen
+Differenzenprobleme}, Compositio Mathematica \textbf{6} (1939),
+\href{https://www.numdam.org/item/CM_1939__6__251_0/}{251--257}.
+
+\bibitem{rowlinson}
+P. Rowlinson and I. Sciriha, \emph{Some properties of the Hoffman--Singleton
+graph}, Applicable Analysis and Discrete Mathematics \textbf{1} (2007),
+\href{https://pefmath.etf.bg.ac.rs/vol1num2/AADM-Vol1-No2-438-445.pdf}{438--445}.
+\end{thebibliography}
+\end{document}

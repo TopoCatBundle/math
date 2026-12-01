@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S^{d-1}}
+\newcommand{\SW}{\operatorname{SW}_2}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\B}{B_1}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\proj}{P_\theta}
+\title{\bfseries Sharp quadratic Wasserstein comparisons under bounds on projection densities}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+Let $\mu$ and $\nu$ be probability measures on the unit ball of $\R^d$,
+$d\ge3$. If the line projections of $\mu$ have densities uniformly bounded
+in $L^q$, $1<q\le\infty$, then $W_2(\mu,\nu)$ is bounded by a constant
+times $\SW(\mu,\nu)^{2/(d+1+1/q)}$. The power is sharp even if both measures
+satisfy the same projection bound. Our proof also recovers the unrestricted
+exponent $2/(d+2)$, which is $2/5$ in dimension three and remains sharp for
+equal-weight point clouds of unbounded size. We use a test function with
+Lipschitz gradient constructed from quadratic optimal transport. In the
+examples, the mass of a common radial component is chosen to control the
+projected $L^q$ norms while reducing the cost of an azimuthal oscillation.
+\end{abstract}
+
+\section{The comparison problem}
+Let $B_R$ denote the closed Euclidean ball of radius $R$ centred at the
+origin, let $\Pcal(B_R)$ be its Borel probability measures, and let
+$\sigma$ be uniform \emph{probability} measure on $\Sph$.
+For $\mu,\nu\in\Pcal(\B)$ write $\mu_\theta=(\proj)_\#\mu$,
+$\nu_\theta=(\proj)_\#\nu$, where $\proj x=\theta\cdot x$. We use
+\[
+ W_2(\mu,\nu)^2=\inf_{\pi\in\Pi(\mu,\nu)}\int |x-y|^2\dd\pi(x,y),
+ \qquad
+ \SW(\mu,\nu)^2=\int_{\Sph}W_2(\mu_\theta,\nu_\theta)^2\dd\sigma(\theta).
+\]
+Here $\Pi(\mu,\nu)$ denotes the set of couplings. The sliced distance
+is the root mean square over all directions. Its one-dimensional optimal
+plan may depend on $\theta$. Projecting a single ambient optimal plan
+and using $\int_{\Sph}|\theta\cdot v|^2\dd\sigma=|v|^2/d$ gives
+$\SW\le W_2/\sqrt d$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$ and $\beta=2/(d+2)$. For every $R>0$ and every
+$\mu,\nu\in\Pcal(B_R)$,
+\begin{equation}\label{eq:main}
+ W_2(\mu,\nu)\le C_d R^{1-\beta}\SW(\mu,\nu)^\beta .
+\end{equation}
+For $R=1$ there are smooth probability densities $\mu_n,\nu_n$ of compact
+support in the open ball such that
+\[
+ W_2(\mu_n,\nu_n)\asymp n^{-1},\qquad
+ \SW(\mu_n,\nu_n)\asymp n^{-(d+2)/2}.
+\]
+Consequently the set of admissible positive powers on the unit ball is
+$(0,2/(d+2)]$.
+\end{theorem}
+
+The power depends on how much mass a projection can put into a short
+interval. The following result quantifies this dependence. Throughout,
+$1/\infty=0$.
+
+\begin{theorem}\label{thm:class}
+Let $d\ge3$, $1<q\le\infty$, and $\mu,\nu\in\Pcal(\B)$. Suppose that
+$\mu_\theta$ has a density $\rho_\theta$ with
+$\norm{\rho_\theta}_{L^q(\R)}\le M$ for $\sigma$-almost every $\theta$.
+Set $\beta_q=2/(d+1+1/q)$. Then
+\begin{equation}\label{eq:class}
+ W_2(\mu,\nu)\le C_{d,q}\bigl(\sqrt M\,\SW(\mu,\nu)\bigr)^{\beta_q}.
+\end{equation}
+There is a finite $M_{d,q}$ and a sequence of smooth pairs for which
+\emph{both} measures satisfy this projection bound with the same $M_{d,q}$
+and $W_2\asymp n^{-1}$, $\SW\asymp n^{-1/\beta_q}$.
+\end{theorem}
+
+In dimension three, a uniform upper bound on the projection densities
+of one measure thus gives the endpoint $1/2$. For unrestricted measures
+the endpoint is $2/5$. The second measure in \eqref{eq:class} may have atoms.
+We use $q=1$, $M=1$ as a convention for the unrestricted case, allowing
+arbitrary probability marginals. In Theorem~\ref{thm:class}, any proposed
+larger exponent fails already at the single fixed bound $M=M_{d,q}$,
+even if the comparison constant may depend on that bound.
+
+\paragraph{Relation to earlier comparisons.}
+Bonnotte established quantitative comparisons on bounded sets
+\cite[Theorem 5.1.5]{bonnotte}. For the first-order distances, Carlier, Figalli, M\'erigot
+and Wang proved the sharp power $1/d$ for spherical averaging in $d\ge3$
+\cite[Theorem 2.1 and Section 2.5]{cfmw}. Bobkov and G\"otze obtained
+the power $2/(d+2)$ for the \emph{maximum} of the projected $W_1$
+distances \cite{bg}. Niles-Weed and Shkrob proved its sharpness and
+listed the higher-order comparison as open in their August 2026 preprint
+\cite[Theorem 1.1, formula (1.5) and footnote 2]{nws}. Hopper's shell examples give
+an obstruction of $1/2$ for the quadratic comparison
+\cite[Section 4.2]{hopper}. Letrouit and M\'erigot proved H\"older bounds
+on moment-constrained classes \cite[Theorem 1.8]{lm}.
+Park and Slep\v{c}ev related $\SW$ to $\dot H^{-(d+1)/2}$ under density
+and support conditions \cite[Theorem 5.2]{ps}. Terzioglu and Murray
+study Wasserstein stability for plane transforms and a max-sliced
+quadratic comparison under moment assumptions \cite{tm}.
+
+The unrestricted exponent in Theorem~\ref{thm:main} is also the $p=2$
+case of the November 29 preprint \cite[Theorem 1.1]{zhang}, which treats
+all $d\ge2$ and $1<p<\infty$. Its Theorem 1.2 compares transport of
+order $1+d/2$ with the sliced quadratic distance. Its examples also
+use planar oscillations and common radial backgrounds
+\cite[Sections 6--7]{zhang}. Here we keep the transport order fixed at
+two and determine how the sharp power changes with a one-sided bound
+on projection densities. The adjustable mass in \eqref{eq:pair} yields
+matching examples for each $q$ in Theorem~\ref{thm:class}.
+
+The upper bound below uses the relation between quadratic transport and
+tests with bounded Hessian. Bo\l botowski and Bouchitt\'e established the
+sharp multidimensional Rio inequality $W_2^2\le4 Z_2$ for measures of
+equal barycentre \cite[Theorem 3.1]{bb}. We give the localized test
+construction needed here. The sharpness proof uses two Fourier identities
+for projected cumulative discrepancies. The first gives their total
+energy. The second places that energy on the scale where a common radial
+component is most effective in the projected transport problem.
+
+\section{An upper bound valid for singular measures}
+\begin{lemma}\label{lem:test}
+For $\mu,\nu\in\Pcal(\B)$ there exists a real-valued
+$f\in C^{1,1}_c(\R^d)$ supported in $B_3$ with
+$\norm{f}_{H^2}+\Lip(\nabla f)\le C_d$ and
+\[
+ \tfrac14 W_2(\mu,\nu)^2\le\int f\dd(\nu-\mu).
+\]
+\end{lemma}
+\begin{proof}
+By the cyclical monotonicity characterization of quadratic optimal
+transport \cite[Theorem 2.12(i)]{villani}, an optimal coupling is concentrated
+on pairs with $y\in\partial u(x)$ for a proper lower semicontinuous
+convex $u$. Write
+$G=(u+|\cdot|^2/2)^*$ and $P=\nabla G$. Indeed $P(v)$ is the unique
+minimizer of $u(a)+|a-v|^2/2$, so $v-P(v)\in\partial u(P(v))$.
+Monotonicity gives
+$|P(v)-P(w)|^2\le(P(v)-P(w))\cdot(v-w)$.
+Thus $I-2P$ is $1$-Lipschitz. The function
+\[
+ F(z)=\tfrac12|z|^2-\tfrac12G(2z)
+ \quad\text{has}\quad \nabla F(z)=z-P(2z),\qquad \Lip(\nabla F)\le1.
+\]
+For a coupled pair, $P(x+y)=x$, so
+$\nabla F((x+y)/2)=(y-x)/2$. Integration along the segment gives
+\[
+ F(y)-F(x)\ge |y-x|^2
+ \left(\tfrac12-\int_0^1 |s-\tfrac12|\dd s\right)=\tfrac14 |y-x|^2.
+\]
+Fix one such midpoint $z_0$. Both $|z_0|$ and $|\nabla F(z_0)|$ are at
+most $1$. Subtract $F(z_0)$ and multiply by a fixed smooth cutoff equal
+to one on $\B$ and supported in $B_3$. These bounds and
+$\Lip(\nabla F)\le1$ give the claimed uniform estimates. Integrating
+the segment inequality proves the lemma.
+\end{proof}
+
+\subsection{A test on a single line}
+For $q>1$ write $q'=q/(q-1)$, with $q'=1$ at $q=\infty$.
+Let $\lambda=\rho\,\dd t$ and $\eta$ be probability measures on
+$[-1,1]$, with $\|\rho\|_q\le M$. Then every smooth test $k$ with bounded
+derivative satisfies
+\begin{equation}\label{eq:oned}
+ \left|\int k\dd(\eta-\lambda)\right|
+ \le 2\sqrt M\,W_2(\lambda,\eta)\,\|k'\|_{2q'} .
+\end{equation}
+To see this, take the monotone transport $T$ from $\lambda$ to $\eta$.
+For $s<1$, $A_s(t)=(1-s)t+sT(t)$ expands intervals between any two
+source points by at least $1-s$. Thus on the source set its pushforward
+of Lebesgue measure is bounded by $(1-s)^{-1}\dd t$. This follows
+first on target intervals from their inverse images, and then on Borel
+sets. H\"older's inequality therefore gives
+\[
+ \int |k'(A_s(t))|^2\rho(t)\dd t
+ \le M(1-s)^{-1/q'}\|k'\|_{2q'}^2.
+\]
+Integrate $k(T(t))-k(t)$ along $A_s(t)$, apply Cauchy--Schwarz in
+$\lambda$ at fixed $s$, and use
+$\int_0^1(1-s)^{-1/(2q')}\dd s\le2$. This proves \eqref{eq:oned}
+even when $\eta$ is singular. For $q=1$ put $q'=\infty$. In that
+case the elementary bound $W_1(\lambda,\eta)\|k'\|_\infty$ applies
+to any pair of probability measures.
+
+\subsection{Fourier inversion along lines}
+Use $\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\dd x$. Choose a real
+radial $C^\infty_c$ cutoff $\chi$ equal to one near zero and supported
+in $\B$. For $0<h\le1$ let
+$\widehat f_h(\xi)=\widehat f(\xi)\chi(h\xi)$.
+The convolution kernel is an even Schwartz function dilated by $h$,
+with integral one and zero first moments. Taylor's inequality for the
+test in Lemma~\ref{lem:test} yields
+\begin{equation}\label{eq:approx}
+ \|f-f_h\|_\infty\le C_d h^2.
+\end{equation}
+For a direction $\theta$ define a one-dimensional function by
+\[
+ \widehat k_{\theta,h}(r)=|r|^{d-1}\widehat f(r\theta)\chi(hr\theta).
+\]
+Polar coordinates in Fourier inversion give
+$f_h(x)=c_d\int_{\Sph}k_{\theta,h}(\theta\cdot x)\dd\sigma(\theta)$,
+where $c_d=|\Sph|/[2(2\pi)^{d-1}]$ and $|\Sph|$ is surface area.
+The derivative $k'_{\theta,h}$ has frequency support in $[-h^{-1},h^{-1}]$.
+One-dimensional Fourier inversion and Cauchy--Schwarz bound its supremum
+norm by $C h^{-1/2}\|k'_{\theta,h}\|_2$. Interpolating with $L^2$ gives
+\[
+ \|k'_{\theta,h}\|_{2q'}\le C h^{-1/(2q)}\|k'_{\theta,h}\|_2.
+\]
+Plancherel on each line and another integration in polar coordinates give
+\begin{align}
+ \int_{\Sph}\|k'_{\theta,h}\|_2^2\dd\sigma(\theta)
+ &= C_d \int_{\R^d}|\xi|^{d+1}|\widehat f(\xi)|^2|\chi(h\xi)|^2\dd\xi
+ \le C_d h^{-(d-3)}\|f\|_{H^2}^2 . \label{eq:energy}
+\end{align}
+The last step uses $d\ge3$. In particular, when $d=3$ the integral
+is controlled directly by the Hessian of $f$.
+
+Set $S=\SW(\mu,\nu)$. Apply \eqref{eq:oned} to the ridge functions
+and use Cauchy--Schwarz in $\theta$. Lemma~\ref{lem:test},
+\eqref{eq:approx}, and \eqref{eq:energy} imply
+\begin{equation}\label{eq:balance}
+ W_2(\mu,\nu)^2
+ \le C_d\left(h^2+\sqrt M\, S\, h^{-(d-3+1/q)/2}\right).
+\end{equation}
+If $0<\sqrt M\, S\le1$, take $h=(\sqrt M\, S)^{2/(d+1+1/q)}$.
+For $S=0$ let $h$ decrease to zero, and for $\sqrt M\,S>1$ use
+$W_2\le2$. This proves the upper bounds on the unit ball. Applying
+the unit-ball result to $x\mapsto x/R$ gives \eqref{eq:main}. In the
+unrestricted case the argument even permits replacing $S$ on the right
+by $(\int_{\Sph} W_1(\mu_\theta,\nu_\theta)^2\dd\sigma)^{1/2}$.
+
+\section{Examples attaining the exponent}
+The examples contain a common component whose projections are largest
+at levels $|t|\lesssim n^{-1}$. We first compute two moments of the
+projected discrepancy to see why this choice works.
+
+\subsection{Angular oscillation and its projected primitive}
+Use cylindrical coordinates $x=(\rho\cos\varphi,\rho\sin\varphi,z)$,
+$z\in\R^{d-2}$. Fix a nonnegative $a\in C^\infty_c(\R^d)$ invariant
+under rotations of the first two coordinates, supported where
+$|x|<1/4$ and $\rho>1/16$, with $\int a=1$. Write
+\[
+ f_n(x)=a(x)\cos(n\varphi),\qquad
+ H_{\theta,n}(t)=\int_{\theta\cdot x\le t}f_n(x)\dd x
+ \qquad(n=1,2,\ldots).
+\]
+Since $\int f_n=0$, $H_{\theta,n}$ vanishes outside $[-1/4,1/4]$.
+The product defining $f_n$ is extended by zero near the axis.
+
+\begin{lemma}\label{lem:mom}
+For all sufficiently large $n$,
+\begin{align}
+ \int_{\Sph}\int_\R |H_{\theta,n}(t)|^2\dd t\dd\sigma
+ &\le C_d n^{-(d+1)}, \label{eq:m0}\\
+ \int_{\Sph}\int_\R t^2 |H_{\theta,n}(t)|^2\dd t\dd\sigma
+ &\le C_d n^{-(d+3)} . \label{eq:m2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $E=x\cdot\nabla$. Projection and differentiation give
+$\widehat H_{\theta,n}(r)=\widehat f_n(r\theta)/(ir)$ for $r\ne0$.
+The identity $\xi\cdot\nabla\widehat f_n=-\widehat{(d+E)f_n}$ gives
+\[
+ \partial_r\!\left(\frac{\widehat f_n(r\theta)}{ir}\right)
+ =-\frac{\widehat g_n(r\theta)}{ir^2},
+ \qquad g_n=(d+1+E)f_n .
+\]
+Applying Plancherel in $t$ and changing to polar coordinates identifies
+the left sides of \eqref{eq:m0} and \eqref{eq:m2}, respectively, with
+dimensional constants times
+\begin{equation}\label{eq:negative}
+ \int |\widehat f_n(\xi)|^2|\xi|^{-(d+1)}\dd\xi,\qquad
+ \int |\widehat g_n(\xi)|^2|\xi|^{-(d+3)}\dd\xi .
+\end{equation}
+Here $E=\rho\,\partial_\rho+z\cdot\nabla_z$ preserves the angular
+factor. Thus $g_n=((d+1+E)a)\cos(n\varphi)$, and both sequences have
+uniformly bounded $L^1$ and $L^2$ norms. For either $b_n=f_n$ or
+$g_n$, and each polynomial $p$ of total degree $<n$, we have
+$\int p\, b_n=0$. Indeed at fixed $\rho,z$ its angular integral pairs
+$\cos(n\varphi)$ with a trigonometric polynomial of degree $<n$.
+
+Taylor expansion of the exponential to order $n-1$, using its integral
+remainder on the real line, now gives
+$|\widehat b_n(\xi)|\le C(|\xi|/4)^n/n!\le C(e|\xi|/(4n))^n$.
+Fix $c>0$ with $ec/4<1/2$. For $m=d+1,d+3$ the integral on
+$|\xi|<cn$ with weight $|\xi|^{-m}$ is bounded by
+\[
+ C\,(ec/4)^{2n}\frac{(cn)^{d-m}}{2n+d-m}\le C_m n^{-m}
+\]
+for all sufficiently large $n$. The part on $|\xi|\ge cn$ is bounded
+by $C_m n^{-m}\|b_n\|_2^2$ by Plancherel. This proves both assertions.
+\end{proof}
+
+The moment estimates give concentration relative to the total energy as
+well. Indeed, $\|f_n\|_2^2=\|a\|_2^2/2$ and $\|\nabla f_n\|_2\le Cn$.
+By Plancherel, for fixed sufficiently large $K$ a positive fraction
+of $\|\widehat f_n\|_2^2$ lies in $|\xi|\le Kn$. The first integral
+in \eqref{eq:negative} is therefore at least $c n^{-(d+1)}$.
+After normalization to total mass one, the measure
+$|H_{\theta,n}(t)|^2\dd t\dd\sigma(\theta)$ has second moment in $t$
+at most $C n^{-2}$.
+
+\subsection{A common radial density}
+Fix a smooth radial function $0\le\zeta\le1$, equal to one on
+$B_{3/4}$ and compactly supported in the open unit ball. For
+$0<h\le1/4$ let $b_h$ be the probability density
+\[
+ b_h(x)=Z_h^{-1}\zeta(x)\frac{h}{(h^2+|x|^2)^{(d+1)/2}} .
+\]
+Scaling $x=hy$ shows $0<c_d\le Z_h\le C_d$. All line projections of
+$b_h$ have the same density $p_h$. Integration on the transverse
+hyperplane gives
+\begin{equation}\label{eq:cauchy}
+ p_h(t)\le C_d\frac{h}{h^2+t^2}\quad(t\in\R),\qquad
+ p_h(t)\ge c_d\frac{h}{h^2+t^2}\quad(|t|\le1/4).
+\end{equation}
+For the upper estimate, integrate over the whole hyperplane after
+scaling its coordinates by $\sqrt{h^2+t^2}$. For the lower estimate
+restrict to the transverse ball of that radius, on which $\zeta=1$.
+It follows that $\|p_h\|_q\le C_{d,q} h^{-1+1/q}$ for all
+$1\le q\le\infty$.
+
+Now fix $q\in[1,\infty]$ and $n\ge4$, put $h=n^{-1}$, $\lambda_h=h^{1-1/q}$,
+and define the two measures by their densities
+\begin{equation}\label{eq:pair}
+ \frac{\dd\mu_n^\pm}{\dd x}
+ =\tfrac12 a(x)(1\pm\cos(n\varphi))
+  +\tfrac12\big[(1-\lambda_h)a(x)+\lambda_h b_h(x)\big].
+\end{equation}
+They are smooth nonnegative probabilities, since $\int f_n=0$.
+The projection of $a$ is bounded uniformly in $\theta$ by its supremum
+times the largest cross-sectional area of $B_{1/4}$. Since
+$0\le a(1\pm\cos(n\varphi))\le 2a$ and
+$\lambda_h\|p_h\|_q\le C_{d,q}$, both measures have projection
+densities bounded in $L^q$ uniformly in $n$ and $\theta$. In particular,
+at $q=\infty$ the radial mass is $\lambda_h=h$.
+
+The signed difference $\mu_n^+-\mu_n^-$ has density $f_n$. The test
+$f_n/(Cn)$ is $1$-Lipschitz, since the support of $a$ stays a fixed
+distance from the axis. The angular integral of $\cos^2(n\varphi)$ is
+$\pi$, so Kantorovich--Rubinstein duality yields
+\[
+ W_2(\mu_n^+,\mu_n^-)\ \ge\ W_1(\mu_n^+,\mu_n^-)
+ \ \ge\ \frac{1}{2Cn}\int a(x)^2\dd x .
+\]
+Rotation by $\pi/n$ in the first two coordinates takes $\mu_n^+$ to
+$\mu_n^-$, at displacement at most $\pi/n$. This proves $W_2\asymp n^{-1}$.
+
+Fix $\theta$ and denote the two projected densities by $u^\pm$. Along
+the linear path $u_s=(1-s)u^-+su^+$ the time-independent flux
+$j(t)=-H_{\theta,n}(t)$ satisfies $\partial_s u_s+\partial_t j=0$.
+On $|t|\le1/4$ we have $u_s\ge\lambda_h p_h/2$, and the flux vanishes
+elsewhere. The dynamical upper bound for the quadratic transport cost
+\cite[Proposition 1.1]{benamou} thus gives, with zero action where both density and flux vanish,
+\begin{align*}
+ W_2(u^-\dd t,u^+\dd t)^2
+ &\le\int_0^1\int_\R |j|^2/u_s\dd t\dd s\\
+ &\le \frac{C_d}{\lambda_h}
+ \int_\R (h+h^{-1}t^2)|H_{\theta,n}(t)|^2\dd t .
+\end{align*}
+On averaging and applying Lemma~\ref{lem:mom} we obtain
+\begin{equation}\label{eq:sharp}
+ \SW(\mu_n^+,\mu_n^-)^2
+ \le C_{d,q}\lambda_h^{-1}
+ \big(h n^{-(d+1)}+h^{-1}n^{-(d+3)}\big)
+ \le C_{d,q} n^{-(d+1+1/q)} .
+\end{equation}
+There is also a direct lower bound for the sliced distance of this pair.
+By \eqref{eq:cauchy}, both projected densities are bounded above by
+$U_h=C_d(1+\lambda_h/h)\le 2C_d h^{-1/q}$.
+In the $L^\infty$ case of \eqref{eq:oned} use the test
+$k(t)=\int_{-\infty}^t H_{\theta,n}(v)\dd v$. Integration by parts gives
+$|\int k(u^+-u^-)\dd t|=\|H_{\theta,n}\|_2^2$.
+Consequently $\|H_{\theta,n}\|_2\le2\sqrt{U_h}\,W_2(u^+\dd t,u^-\dd t)$.
+By the total energy lower bound following Lemma~\ref{lem:mom},
+\[
+ \SW(\mu_n^+,\mu_n^-)^2
+ \ge (4U_h)^{-1}\int_{\Sph}\|H_{\theta,n}\|_2^2\dd\sigma
+ \ge c_{d,q}n^{-(d+1+1/q)} .
+\]
+This matches \eqref{eq:sharp} without using the ambient upper comparison.
+Any larger power fails along
+\eqref{eq:pair}. Since $\SW$ is bounded on the unit ball, every
+smaller positive power is admissible. This finishes both theorems.
+
+\begin{corollary}[Finite point clouds]\label{cor:clouds}
+In Theorem~\ref{thm:main} the optimal power is unchanged if both
+measures must be empirical measures of equal size, with equal atom
+weights and with a constant independent of sample size.
+\end{corollary}
+\begin{proof}
+For each $n$, approximate the $q=1$ pair in $W_2$ to within
+$\varepsilon_n=o(n^{-(d+2)/2})$ by equal-weight measures with the same
+number of points in $\B$. Such approximations exist by partitioning the
+ball into sets of small diameter and approximating their masses with a
+common integer denominator. The triangle inequalities for $W_2$ and
+$\SW$, together with $\SW\le W_2/\sqrt d$, preserve the orders in
+Theorem~\ref{thm:main}. The upper inequality already holds for every
+empirical pair.
+\end{proof}
+
+\begin{thebibliography}{12}
+\raggedright
+\bibitem{benamou}
+J.-D. Benamou and Y. Brenier.
+\href{https://doi.org/10.1007/s002110050002}{A computational fluid mechanics solution to the Monge--Kantorovich mass transfer problem}.
+\emph{Numer. Math.} 84 (2000), 375--393.
+\bibitem{bg}
+S. G. Bobkov and F. G\"otze.
+\href{https://arxiv.org/abs/2412.10276v3}{Quantified Cram\'er--Wold continuity theorem for the Kantorovich transport distance}.
+arXiv:2412.10276v3 (2026).
+\bibitem{bb}
+K. Bo\l botowski and G. Bouchitt\'e.
+\href{https://doi.org/10.1007/s00440-026-01527-4}{Sharp inequalities between Zolotarev and Wasserstein distances in $\mathcal P_2(\R^d)$}.
+\emph{Probab. Theory Related Fields} 196 (2026), 3139--3155.
+\bibitem{bonnotte}
+N. Bonnotte. \href{https://cvgmt.sns.it/paper/2341/}{Unidimensional and evolution methods for optimal transportation}.
+Ph.D. thesis, Universit\'e Paris-Sud and Scuola Normale Superiore, 2013.
+\bibitem{cfmw}
+G. Carlier, A. Figalli, Q. M\'erigot and Y. Wang.
+\href{https://arxiv.org/abs/2510.16465}{Sharp comparisons between sliced and standard $1$-Wasserstein distances}.
+arXiv:2510.16465 (2025).
+\bibitem{hopper}
+J. S. Hopper.
+\href{https://arxiv.org/abs/2407.07219v2}{Sliced Wasserstein geodesics and equivalence of metrics}.
+arXiv:2407.07219v2 (2026).
+\bibitem{lm}
+C. Letrouit and Q. M\'erigot.
+\href{https://arxiv.org/abs/2610.12029}{Embedding large subsets of Wasserstein spaces into Banach spaces}.
+arXiv:2610.12029 (2026).
+\bibitem{nws}
+J. Niles-Weed and J. Shkrob.
+\href{https://arxiv.org/abs/2608.13374v1}{Nearly sharp comparison results for sliced and max-sliced Wasserstein distances}.
+arXiv:2608.13374v1 (2026).
+\bibitem{ps}
+S. Park and D. Slep\v{c}ev.
+\href{https://doi.org/10.1016/j.jfa.2025.110975}{Geometry and analytic properties of the sliced Wasserstein space}.
+\emph{J. Funct. Anal.} 289 (2025), 110975.
+\bibitem{tm}
+F. Terzioglu and R. Murray.
+\href{https://arxiv.org/abs/2605.00375v2}{Stability of the $k$-plane transform on measures and H\"older-type comparisons of Wasserstein metrics}.
+arXiv:2605.00375v2 (2026).
+\bibitem{villani}
+C. Villani. \emph{Topics in Optimal Transportation}.
+Graduate Studies in Mathematics 58, American Mathematical Society, 2003.
+\bibitem{zhang}
+\href{https://hexagonmath.org/pdf/2611.01367}{The sharp inverse H\"older exponent for the averaged sliced Wasserstein distance}.
+Hexagon preprint 2611.01367v1, contributed by Weiming Zhang,
+29 November 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,201 @@
+\section{A lower bound in terms of the input bandwidth}\label{sec:bw}
+
+We keep the Cartesian Gaussian--Riesz bank and the output scale $J=0$.
+For $R>0$, let $B(R)$ be the smallest constant in
+\[
+ \|S_0(L_\tau f)-S_0 f\|
+ \le B(R)(\|\tau\|_\infty+\|D\tau\|_\infty)\|f\|_2
+\]
+for real inputs supported in Fourier space in $\{|\xi|\le R\}$ and
+bounded Lipschitz displacements with $\|D\tau\|_\infty\le 1/2$.
+This constant is finite. Integrating the gradient of a bandlimited input
+along $x-t\tau(x)$ and using the $L^2$ pullback bound
+$(1-t\|D\tau\|_\infty)^{-1}\le2$ in dimension two gives
+$\|L_\tau f-f\|_2\le2R\|\tau\|_\infty\|f\|_2$.
+The scattering map is nonexpansive by the one-step Parseval identity
+and the modulus inequality applied to differences.
+
+\begin{theorem}\label{thm:bw}
+There exist $c>0$ and $R_0<\infty$ such that
+$B(R)\ge c\sqrt{\log R}$ for $R\ge R_0$.
+The lower bound holds on nonnegative Schwartz inputs and the single
+family of smooth localized rotations from the main theorem.
+\end{theorem}
+
+We quantify the ridge concentration needed for the angular separation
+to persist through $m$ layers. Write $w=b$ for the profile in
+\eqref{eq:filters} and put
+\[
+ v(\xi)=\big(\mathop{\rm sgn}(\xi)w(2^{-j}|\xi|)\big)_{j\in\mathbb Z}.
+\]
+In this section $T_j$ is the one-dimensional multiplier $v_j$.
+The telescoping identity gives $\|v(\xi)\|_{\ell^2}=1$ for $\xi\ne0$.
+Since $w(t)=O(t)$ at zero with bounded derivative, and both $w$ and
+$w'$ have Gaussian decay at infinity up to polynomial factors,
+$\sup_{t>0}\sum_j |2^{-j}t\,w'(2^{-j}t)|^2<\infty$.
+Thus $\|v'(\xi)\|_{\ell^2}\le C/|\xi|$ off zero. Integration for
+$|\xi-\zeta|\le|\zeta|/2$ and the unit norm bound otherwise yield
+\begin{equation}\label{eq:bw-difference}
+ \|v(\xi)-v(\zeta)\|_{\ell^2}
+ \le C\min\{1,|\xi-\zeta|/|\zeta|\},\qquad \zeta\ne0.
+\end{equation}
+
+\begin{lemma}\label{lem:bw-moment}
+If $0<s<1/2$, then every $g\in L^2(\mathbb R)$ with $|x|^s g\in L^2$
+satisfies
+\begin{equation}\label{eq:bw-moment}
+ \big\||\xi|^{-s}\widehat g\big\|_2^2+
+ \sum_{j\in\mathbb Z}\big\||x|^s T_jg\big\|_2^2
+ \le C_s\big\||x|^s g\big\|_2^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a Schwartz function the square of the first norm is, up to a
+positive numerical factor, the quadratic form with kernel
+$|x-y|^{2s-1}$. This follows by integrating the Gaussian kernels of
+$e^{-t\xi^2}$ against $t^{s-1}\,dt/\Gamma(s)$.
+After putting $|x|^s g$ in the two slots, the kernel is
+$H(x,y)=|x|^{-s}|x-y|^{2s-1}|y|^{-s}$.
+It is symmetric and
+$\int H(x,y)|y|^{-1/2}\,dy=C_s'|x|^{-1/2}$ for $x\ne0$.
+Indeed scaling reduces the integral to $x=\pm1$. The exponents
+at zero, at $y=x$, and at infinity are respectively
+$-s-1/2$, $2s-1$, and $s-3/2$. They give an integrable function
+when $0<s<1/2$. Schur's test proves the first bound.
+
+For the second bound the fractional difference formula gives
+\[
+ \big\||x|^s u\big\|_2^2
+ =c_s\iint_{\mathbb R^2}
+ \frac{|\widehat u(\xi)-\widehat u(\zeta)|^2}
+ {|\xi-\zeta|^{1+2s}}\,d\xi\,d\zeta .
+\]
+This identity follows from Plancherel and scaling of
+$\int |e^{ixt}-1|^2 |t|^{-1-2s}\,dt$. Apply it componentwise to
+$v\widehat g$. The difference of $\widehat g$ contributes at most
+$C\||x|^s g\|_2^2$. For the difference of $v$, use
+\eqref{eq:bw-difference} and integrate in $\xi$ to obtain
+\[
+ \int_{\mathbb R}\frac{\|v(\xi)-v(\zeta)\|_{\ell^2}^2}
+ {|\xi-\zeta|^{1+2s}}\,d\xi\le C_s|\zeta|^{-2s}.
+\]
+The first bound applies. Approximation in $L^2((1+|x|^{2s})\,dx)$
+extends both estimates from Schwartz functions to the stated domain.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bw}]
+Fix $s=1/4$ and nonnegative $h,a\in C_c^\infty((-1/4,1/4))$ of
+unit $L^2$ norm. For a unit vector $u=(u_1,u_2)$, choose
+$u^\perp=(-u_2,u_1)$ and set
+\[
+ f_{k,u}(x)=2^{k/2}h(2^k x\cdot u)a(x\cdot u^\perp).
+\]
+These ridges lie in the ball on which $F_\theta$ is a rotation.
+We compare the
+actual propagated states to those obtained from the scalar filters
+$T_j$. For a scale word $\mathbf j=(j_1,\ldots,j_n)$ put
+$h_{\varnothing}=h$ and $h_{(\mathbf j,j)}=|T_jh_{\mathbf j}|$.
+Modulus preserves the spatial weighted norm in \eqref{eq:bw-moment}.
+Consequently there is $D\ge2$, independent of $n,k,u$, such that
+\begin{equation}\label{eq:bw-tree}
+ \sum_{\mathbf j\in\mathbb Z^n}\big\||\xi|^{-s}
+       \widehat h_{\mathbf j}\big\|_2^2
+ \le C D^{2n}\big\||x|^s h\big\|_2^2 .
+\end{equation}
+Moreover $\sum_{\mathbf j}\|h_{\mathbf j}\|_2^2=1$ at each depth.
+
+Use the unitary change of variables $(2^kx\cdot u,x\cdot u^\perp)$
+and the coordinates $(\xi,\eta)$ dual to those two variables.
+Reindex a physical scale as $k+j$ and set all missing channels
+$j\le-k$ equal to zero. In these coordinates the vector of actual
+one-layer multipliers, indexed by $(j,b)\in\mathbb Z\times\{1,2\}$,
+has entries
+\[
+ {\bf1}_{j>-k}\, d_b\,w(2^{-j}r),
+ \qquad z=\xi u+2^{-k}\eta u^\perp,\quad r=|z|,\quad d=z/r.
+\]
+The value at $r=0$ may be set to zero. Its ideal counterpart is
+$u_b v_j(\xi)$. The pointwise $\ell^2$ norm of their difference is
+bounded, for $\xi\ne0$, by
+\begin{equation}\label{eq:bw-symbol}
+ C_s 2^{-sk}(1+|\eta|)^s|\xi|^{-s}.
+\end{equation}
+In fact, before omitting scales the direction changes by at most
+$C\min(1,2^{-k}|\eta|/|\xi|)$ from $\mathop{\rm sgn}(\xi)u$.
+The radial profile changes by at most the same quantity by
+\eqref{eq:bw-difference} on the positive half-line and
+$|r-|\xi||\le 2^{-k}|\eta|$. Restricting this comparison to retained
+scales can only decrease its norm. The missing ideal scales have squared
+norm $\sum_{j\le-k}w(2^{-j}|\xi|)^2=e^{-2^{2k}\xi^2}$.
+These bounds give \eqref{eq:bw-symbol}.
+
+For the ideal bank the state in the word
+$(\mathbf j,\mathbf b)$ of length $n$ equals
+\[
+ \left(\prod_{i=1}^n |u_{b_i}|\right) h_{\mathbf j}\otimes a.
+\]
+Let $e_n$ be the $\ell^2(L^2)$ distance between the actual and ideal
+depth-$n$ states in the unitary coordinates, with zero padding as above.
+The actual one-layer propagator is nonexpansive. By feeding the ideal
+depth-$n$ states to the difference of the two banks, using the
+modulus contraction, Plancherel, and \eqref{eq:bw-symbol}, we find
+\[
+ e_{n+1}\le e_n+
+ C_s2^{-sk}\|(1+|\eta|)^s\widehat a\|_2
+ \left(\sum_{\mathbf j\in\mathbb Z^n}
+      \big\||\xi|^{-s}\widehat h_{\mathbf j}\big\|_2^2\right)^{1/2}.
+\]
+Here summing the squared angular products over $\mathbf b$ gives one.
+Using \eqref{eq:bw-tree} and $e_0=0$ yields
+$e_m\le C D^m 2^{-sk}$. Fix integers $K,k_0>0$ such that
+$D2^{-sK}<1$ and $C2^{-sk_0}\le1/32$. Then $k=Km+k_0$ gives
+$e_m\le1/32$ uniformly in the direction.
+
+Consider the depth-$m$ prefixes containing at least one second
+orientation. Their ideal norm is zero for $u=(1,0)$ and
+$\sqrt{1-\cos^{2m}\theta}$ for $u=(\cos\theta,\sin\theta)$.
+Take $\theta=m^{-1/2}$. For $0\le t<\pi/2$ one has
+$\cos t\le e^{-t^2/2}$, so the latter norm is at least
+$\sqrt{1-e^{-1}}$. In the actual bank the two prefix norms differ
+by at least $c_0=\sqrt{1-e^{-1}}-1/16>0$.
+By energy conservation on every descendant subtree, these actual
+norms equal the norms of the complete feature vectors restricted to
+the same prefix condition. The reverse triangle inequality therefore
+gives a feature distance of at least $c_0$. On the support of the
+ridges $f_{k,e_1}\circ F_\theta=f_{k,(\cos\theta,\sin\theta)}$ by
+the construction in Theorem~\ref{th:main}.
+
+It remains to impose strict frequency support. Let $H$ be a
+nonnegative Schwartz probability density on $\mathbb R^2$ with
+$\operatorname{supp}\widehat H\subseteq\{|\xi|\le1\}$. For example,
+take a normalized squared modulus of the inverse Fourier transform
+of a nonzero smooth function supported in $\{|\xi|<1/2\}$.
+Write $H_R(x)=R^2H(Rx)$ and $f=f_{k,(1,0)}$. Translation in $H^1$
+gives
+\[
+ \|H_R*f-f\|_2\le R^{-1}\|\nabla f\|_2\int |x|H(x)\,dx
+ \le C 2^k/R.
+\]
+For a sufficiently large fixed $A_*>0$, every $R\ge A_*2^k$ gives a
+nonnegative Schwartz function $g=(H_R*f)/\|H_R*f\|_2$ with
+Fourier support in $\{|\xi|\le R\}$ and $\|g-f\|_2\le c_0/8$.
+The localized rotation preserves area. By nonexpansiveness of the
+scattering transform the feature distance for $g$ is at least
+$c_0-2\|g-f\|_2\ge 3c_0/4$. This comparison also accounts for
+the portion of $g$ outside the ball of rigid rotation.
+
+For a given large $R$ choose
+$m=\lfloor(\log_2(R/A_*)-k_0)/K\rfloor$.
+Then $R\ge A_*2^k$ and $m$ is comparable to $\log R$. The fixed family
+of twists has
+$\|\tau\|_\infty+\|D\tau\|_\infty\le C|\theta|=C/\sqrt m$.
+For large $m$ the required derivative constraint is satisfied,
+which proves the claim.
+\end{proof}
+
+In particular, a bound with the geometric factor in \eqref{eq:endpoint}
+at $J=0$ and the input norm
+$\|(\log(e+|D|))^\sigma f\|_2$ would require $\sigma\ge1/2$.
+Indeed on the frequency ball of radius $R$ this norm is at most
+$(\log(e+R))^{\max(\sigma,0)}\|f\|_2$.
+Whether the lower growth rate of Theorem~\ref{thm:bw} is optimal remains open.

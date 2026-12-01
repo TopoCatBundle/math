@@ -1,0 +1,893 @@
+[
+  {
+    "kind": "interval",
+    "K": 16,
+    "size": 61,
+    "rows": 1986,
+    "columns": 1968,
+    "determinant": 35,
+    "ordered_rows_sha256": "4409fd11bfcbd9ffb8113783301f4266639e5a9fd992bfc5394d6d659c125358"
+  },
+  {
+    "kind": "cyclic",
+    "K": 5,
+    "size": 25,
+    "rows": 132,
+    "columns": 130,
+    "determinant": 164,
+    "ordered_rows_sha256": "3002ec99cb6a0601f83463bc2dfc18a8256aa27bb798e94de9f3335a2564e473"
+  },
+  {
+    "kind": "cyclic",
+    "K": 5,
+    "size": 26,
+    "rows": 142,
+    "columns": 135,
+    "determinant": 184,
+    "ordered_rows_sha256": "f30d3021b4083776fcf31d278c1489faa9d9887483b62f8aeacee5124dfba9b1"
+  },
+  {
+    "kind": "cyclic",
+    "K": 5,
+    "size": 27,
+    "rows": 152,
+    "columns": 140,
+    "determinant": 92,
+    "ordered_rows_sha256": "6277acd4598ed02aa47409cd0c323856b04f14beeb20e5c3923ae41be311245d"
+  },
+  {
+    "kind": "cyclic",
+    "K": 5,
+    "size": 28,
+    "rows": 162,
+    "columns": 145,
+    "determinant": 24,
+    "ordered_rows_sha256": "63248ce60bff26a3b2f28166c3c2628b680f925f00ff0fe073023d99ee3b00eb"
+  },
+  {
+    "kind": "cyclic",
+    "K": 5,
+    "size": 29,
+    "rows": 172,
+    "columns": 150,
+    "determinant": 60,
+    "ordered_rows_sha256": "5b6aff101cf73b0c4ea9e7e95ced5fbc61c05b5b71fe4708aee80dc49f7001e3"
+  },
+  {
+    "kind": "cyclic",
+    "K": 5,
+    "size": 30,
+    "rows": 184,
+    "columns": 155,
+    "determinant": 229,
+    "ordered_rows_sha256": "caf5a7a6079ba452695db0b4073176108ec666023f3f832997bb7ba44b72e11f"
+  },
+  {
+    "kind": "cyclic",
+    "K": 6,
+    "size": 31,
+    "rows": 194,
+    "columns": 192,
+    "determinant": 113,
+    "ordered_rows_sha256": "3a354119f8d35ad50b1adacb58ce12eaa66d0dae23cd9189799a29ecac857545"
+  },
+  {
+    "kind": "cyclic",
+    "K": 6,
+    "size": 32,
+    "rows": 206,
+    "columns": 198,
+    "determinant": 236,
+    "ordered_rows_sha256": "8d0dc5d1a0a398701f357c94d0be603260403dc75c301b8f57c394bee4696d1f"
+  },
+  {
+    "kind": "cyclic",
+    "K": 6,
+    "size": 33,
+    "rows": 218,
+    "columns": 204,
+    "determinant": 154,
+    "ordered_rows_sha256": "e8a9fae0c15aa5d03d9870a0b414320d1f03cd117133094285e420902920b3da"
+  },
+  {
+    "kind": "cyclic",
+    "K": 6,
+    "size": 34,
+    "rows": 230,
+    "columns": 210,
+    "determinant": 115,
+    "ordered_rows_sha256": "756b8ae59140bbf8168f2432e6a0231580b5c30066a859bde634d13531319a44"
+  },
+  {
+    "kind": "cyclic",
+    "K": 6,
+    "size": 35,
+    "rows": 242,
+    "columns": 216,
+    "determinant": 196,
+    "ordered_rows_sha256": "998d18548be677319cc2fb6c893250b4bf7c69c9a310ac7782c096a8ede84083"
+  },
+  {
+    "kind": "cyclic",
+    "K": 6,
+    "size": 36,
+    "rows": 256,
+    "columns": 222,
+    "determinant": 35,
+    "ordered_rows_sha256": "d330be234a4c06671a0e90b92a21d12b06ff93baae8c1e7a6b1fcacca60a9a74"
+  },
+  {
+    "kind": "cyclic",
+    "K": 7,
+    "size": 37,
+    "rows": 268,
+    "columns": 266,
+    "determinant": 87,
+    "ordered_rows_sha256": "b997639a6669164c22d2177e4d47f78b8ffea9839f5416afde8ecd25077cfe0f"
+  },
+  {
+    "kind": "cyclic",
+    "K": 7,
+    "size": 38,
+    "rows": 282,
+    "columns": 273,
+    "determinant": 50,
+    "ordered_rows_sha256": "28b404a239e8e22d6199fcdfae2f6c760019acda71df89409aadbf9a2a594da2"
+  },
+  {
+    "kind": "cyclic",
+    "K": 7,
+    "size": 39,
+    "rows": 296,
+    "columns": 280,
+    "determinant": 229,
+    "ordered_rows_sha256": "96149055d7e7659e412c51c205bd7f02e2d69500254a90b1ee4cbc939dd5959c"
+  },
+  {
+    "kind": "cyclic",
+    "K": 7,
+    "size": 40,
+    "rows": 310,
+    "columns": 287,
+    "determinant": 154,
+    "ordered_rows_sha256": "fe0ff4bde19e0a6bff25bbe3226421cf8fc99f680cb813962648004692fd42b6"
+  },
+  {
+    "kind": "cyclic",
+    "K": 7,
+    "size": 41,
+    "rows": 324,
+    "columns": 294,
+    "determinant": 149,
+    "ordered_rows_sha256": "121a6719d65c29ebf1cc3b9495cc8496296e2b286d3802d37ac6679c4da51114"
+  },
+  {
+    "kind": "cyclic",
+    "K": 7,
+    "size": 42,
+    "rows": 340,
+    "columns": 301,
+    "determinant": 68,
+    "ordered_rows_sha256": "cbd01d96257352b2c37a0a6427f6d16e4f5e34a08e4399d54569a097dee9eb5a"
+  },
+  {
+    "kind": "cyclic",
+    "K": 8,
+    "size": 43,
+    "rows": 354,
+    "columns": 352,
+    "determinant": 105,
+    "ordered_rows_sha256": "148c4854853a2680c33d9b268773d0fb2678db117b2d5700bedf3160295e3410"
+  },
+  {
+    "kind": "cyclic",
+    "K": 8,
+    "size": 44,
+    "rows": 370,
+    "columns": 360,
+    "determinant": 187,
+    "ordered_rows_sha256": "1fa7a5cec0a7b3f0ddde30c3d26898dd4ea1edd17eeb47c587e61c4ec882b5b3"
+  },
+  {
+    "kind": "cyclic",
+    "K": 8,
+    "size": 45,
+    "rows": 386,
+    "columns": 368,
+    "determinant": 11,
+    "ordered_rows_sha256": "ccb4f80d3715de9aac5c2eb765c4813747bc274b93e06b7c89f14c1ae685d6e8"
+  },
+  {
+    "kind": "cyclic",
+    "K": 8,
+    "size": 46,
+    "rows": 402,
+    "columns": 376,
+    "determinant": 117,
+    "ordered_rows_sha256": "28ee615122313fcce27d49408eaad92f897e4c7b185879c1ec03278a0046f54b"
+  },
+  {
+    "kind": "cyclic",
+    "K": 8,
+    "size": 47,
+    "rows": 418,
+    "columns": 384,
+    "determinant": 1,
+    "ordered_rows_sha256": "8c1cddc9f17cf99ff7de1caf4819c6ea083bee317d88c8c0047d67a13359ad95"
+  },
+  {
+    "kind": "cyclic",
+    "K": 8,
+    "size": 48,
+    "rows": 436,
+    "columns": 392,
+    "determinant": 3,
+    "ordered_rows_sha256": "c06fa34db9c7ace91d32f4a7de874b6a3c1b018d63e02e27f0cecdeaca41e54f"
+  },
+  {
+    "kind": "cyclic",
+    "K": 9,
+    "size": 49,
+    "rows": 452,
+    "columns": 450,
+    "determinant": 223,
+    "ordered_rows_sha256": "612d3f11e9de824487f59b4b255bb1527a62cf9a26a8be8a69ca4e69c35fb657"
+  },
+  {
+    "kind": "cyclic",
+    "K": 9,
+    "size": 50,
+    "rows": 470,
+    "columns": 459,
+    "determinant": 238,
+    "ordered_rows_sha256": "55c0f046bce66412fa9558ab262c446770cf54162dc56a89a3594c6ba1f5e9b0"
+  },
+  {
+    "kind": "cyclic",
+    "K": 9,
+    "size": 51,
+    "rows": 488,
+    "columns": 468,
+    "determinant": 150,
+    "ordered_rows_sha256": "0e0117755fa7e4444b3698336e8a1c410576b61ac4b9353731c3ca83c1dd3498"
+  },
+  {
+    "kind": "cyclic",
+    "K": 9,
+    "size": 52,
+    "rows": 506,
+    "columns": 477,
+    "determinant": 208,
+    "ordered_rows_sha256": "f0cc5b8f2d05724492ff3f0f0b9c52addeceb73de3cd4e02a79b1eb570d4eada"
+  },
+  {
+    "kind": "cyclic",
+    "K": 9,
+    "size": 53,
+    "rows": 524,
+    "columns": 486,
+    "determinant": 178,
+    "ordered_rows_sha256": "7c96c319804e3032cc8cd6173673ae0848957288cd51198daf2f8f1be3533a90"
+  },
+  {
+    "kind": "cyclic",
+    "K": 9,
+    "size": 54,
+    "rows": 544,
+    "columns": 495,
+    "determinant": 45,
+    "ordered_rows_sha256": "8e6beef69754ca5633279c9f9aadd6331498ce28e2c6a76b49c80cd599193183"
+  },
+  {
+    "kind": "cyclic",
+    "K": 10,
+    "size": 55,
+    "rows": 562,
+    "columns": 560,
+    "determinant": 179,
+    "ordered_rows_sha256": "cf7c9f5fe1592a2099bf92a026b40041766a6a69f8f4a8db81a49ddbc80b375b"
+  },
+  {
+    "kind": "cyclic",
+    "K": 10,
+    "size": 56,
+    "rows": 582,
+    "columns": 570,
+    "determinant": 21,
+    "ordered_rows_sha256": "4067eda1112b644ea68d5f99e73a7587332fcd20c4a4fd745a641c0dba530af0"
+  },
+  {
+    "kind": "cyclic",
+    "K": 10,
+    "size": 57,
+    "rows": 602,
+    "columns": 580,
+    "determinant": 117,
+    "ordered_rows_sha256": "bcae769ec513b42cb2012a4ed43a8fe12e0529c53ab5c124fb7ecea2c93c9e28"
+  },
+  {
+    "kind": "cyclic",
+    "K": 10,
+    "size": 58,
+    "rows": 622,
+    "columns": 590,
+    "determinant": 246,
+    "ordered_rows_sha256": "e7c0a2fd96ee71e430bb4e0905ba6f0fe7773ae2509fb44df4c61eecf744441b"
+  },
+  {
+    "kind": "cyclic",
+    "K": 10,
+    "size": 59,
+    "rows": 642,
+    "columns": 600,
+    "determinant": 73,
+    "ordered_rows_sha256": "556e48ced87400d0f11a16c7cfb7a9eaaa32aa195152f3d0a0d07aae1b1ee469"
+  },
+  {
+    "kind": "cyclic",
+    "K": 10,
+    "size": 60,
+    "rows": 664,
+    "columns": 610,
+    "determinant": 7,
+    "ordered_rows_sha256": "3d06a34bf1f905fc76191a6495cadbec81450a897d4afe96a522b7bc93737a0e"
+  },
+  {
+    "kind": "cyclic",
+    "K": 11,
+    "size": 61,
+    "rows": 684,
+    "columns": 682,
+    "determinant": 219,
+    "ordered_rows_sha256": "929411d4884a702a57685224c6e364910b6feb8962e8066b2de2a0e2b9e69c9c"
+  },
+  {
+    "kind": "cyclic",
+    "K": 11,
+    "size": 62,
+    "rows": 706,
+    "columns": 693,
+    "determinant": 133,
+    "ordered_rows_sha256": "179a06bb5a0547416cded760720236ce25c5bb1334e20a77cf0cd8f3d7e1758b"
+  },
+  {
+    "kind": "cyclic",
+    "K": 11,
+    "size": 63,
+    "rows": 728,
+    "columns": 704,
+    "determinant": 147,
+    "ordered_rows_sha256": "b1f9427373c75c340fc49cfeaf6b2f72194b55f7eb72a26646b6293d4930f227"
+  },
+  {
+    "kind": "cyclic",
+    "K": 11,
+    "size": 64,
+    "rows": 750,
+    "columns": 715,
+    "determinant": 114,
+    "ordered_rows_sha256": "bdb3daa19cba28224a5ae0bfd6111a1c2aa4031e28dcb201f8894bd1e1d1d15b"
+  },
+  {
+    "kind": "cyclic",
+    "K": 11,
+    "size": 65,
+    "rows": 772,
+    "columns": 726,
+    "determinant": 95,
+    "ordered_rows_sha256": "ed36cf918669473dc8f46ef3c01075105f750bebdfe838053709a7d0e9ac80a9"
+  },
+  {
+    "kind": "cyclic",
+    "K": 11,
+    "size": 66,
+    "rows": 796,
+    "columns": 737,
+    "determinant": 233,
+    "ordered_rows_sha256": "7be664445051bf5e05ae3e017dd070dc25f92ec676fc4b1f3060394a3dfa78a6"
+  },
+  {
+    "kind": "cyclic",
+    "K": 12,
+    "size": 67,
+    "rows": 818,
+    "columns": 816,
+    "determinant": 115,
+    "ordered_rows_sha256": "8b3e7a6b7e447b9656b54849e6177e22123e38ee1ed4c56760ed86ae8049b822"
+  },
+  {
+    "kind": "cyclic",
+    "K": 12,
+    "size": 68,
+    "rows": 842,
+    "columns": 828,
+    "determinant": 92,
+    "ordered_rows_sha256": "980f22981333dde9506546e8fa97889439e46078154871246fbb2794fce31016"
+  },
+  {
+    "kind": "cyclic",
+    "K": 12,
+    "size": 69,
+    "rows": 866,
+    "columns": 840,
+    "determinant": 138,
+    "ordered_rows_sha256": "66ac7dd7bf84dde11ea0819c50d3360cce77c3cb1597eeb262f0675f8143cab7"
+  },
+  {
+    "kind": "cyclic",
+    "K": 12,
+    "size": 70,
+    "rows": 890,
+    "columns": 852,
+    "determinant": 235,
+    "ordered_rows_sha256": "61b26fef0d1cbb6f8aa2fbf38716519de218da4bfe3861fbef17a6a5c6f274ea"
+  },
+  {
+    "kind": "cyclic",
+    "K": 12,
+    "size": 71,
+    "rows": 914,
+    "columns": 864,
+    "determinant": 72,
+    "ordered_rows_sha256": "c5c993c1a722001f2336adb77765f24f61ab6ce228814279e2dd8c3bdb60b0d5"
+  },
+  {
+    "kind": "cyclic",
+    "K": 12,
+    "size": 72,
+    "rows": 940,
+    "columns": 876,
+    "determinant": 160,
+    "ordered_rows_sha256": "5ebe6b5f680c244f1e740e23bf8d661486581c58b03e4ed33ce01181c51d9bb6"
+  },
+  {
+    "kind": "cyclic",
+    "K": 13,
+    "size": 73,
+    "rows": 964,
+    "columns": 962,
+    "determinant": 230,
+    "ordered_rows_sha256": "dc4cb8c9b186d01c3a8b6c1b6cd8672bb84ec5dbda87b864915c9ab4220739cb"
+  },
+  {
+    "kind": "cyclic",
+    "K": 13,
+    "size": 74,
+    "rows": 990,
+    "columns": 975,
+    "determinant": 26,
+    "ordered_rows_sha256": "7de086b68f6b856a7d9dd197879b9b6360aaee2ee0c25b3d8a1d4e2084d27a04"
+  },
+  {
+    "kind": "cyclic",
+    "K": 13,
+    "size": 75,
+    "rows": 1016,
+    "columns": 988,
+    "determinant": 1,
+    "ordered_rows_sha256": "127c736fe14ede454fd056ea6dcf2e40d210ce5d0249deffc5884ec282b44e1c"
+  },
+  {
+    "kind": "cyclic",
+    "K": 13,
+    "size": 76,
+    "rows": 1042,
+    "columns": 1001,
+    "determinant": 69,
+    "ordered_rows_sha256": "1d82c467f8937c92385c22a8e37aa1afbfdd247b6bd9eb3d331601d39564ecb6"
+  },
+  {
+    "kind": "cyclic",
+    "K": 13,
+    "size": 77,
+    "rows": 1068,
+    "columns": 1014,
+    "determinant": 159,
+    "ordered_rows_sha256": "fe259582d753eb75db244576b620020c70f3192c0484e9aa36009f0607ef2813"
+  },
+  {
+    "kind": "cyclic",
+    "K": 13,
+    "size": 78,
+    "rows": 1096,
+    "columns": 1027,
+    "determinant": 139,
+    "ordered_rows_sha256": "63978554e34fd5b65d870824799cb446cea53d20c2ec493d65ed0d3c7c32aed4"
+  },
+  {
+    "kind": "cyclic",
+    "K": 14,
+    "size": 79,
+    "rows": 1122,
+    "columns": 1120,
+    "determinant": 222,
+    "ordered_rows_sha256": "f5b4b000079ef787f471ffb489b27c49da8713bc514a273a7302dd90c775e1c7"
+  },
+  {
+    "kind": "cyclic",
+    "K": 14,
+    "size": 80,
+    "rows": 1150,
+    "columns": 1134,
+    "determinant": 117,
+    "ordered_rows_sha256": "b6bd1d5dca07fa74095403805e7b529e9ba0426bcbeafab8ca23e2dae5cb44e2"
+  },
+  {
+    "kind": "cyclic",
+    "K": 14,
+    "size": 81,
+    "rows": 1178,
+    "columns": 1148,
+    "determinant": 195,
+    "ordered_rows_sha256": "9a2398beb05c940a721efe1e36aac1f94d519d3540e1ee1433516de17ef81eaa"
+  },
+  {
+    "kind": "cyclic",
+    "K": 14,
+    "size": 82,
+    "rows": 1206,
+    "columns": 1162,
+    "determinant": 152,
+    "ordered_rows_sha256": "edd99f9a17e7d49a6722e249e6507558f7e2c2ab6922a2475e6c0437d6274aa2"
+  },
+  {
+    "kind": "cyclic",
+    "K": 14,
+    "size": 83,
+    "rows": 1234,
+    "columns": 1176,
+    "determinant": 21,
+    "ordered_rows_sha256": "ff24d2971a2326cf745a28ff4b9969176815170ba7fd469656be526526660b66"
+  },
+  {
+    "kind": "cyclic",
+    "K": 14,
+    "size": 84,
+    "rows": 1264,
+    "columns": 1190,
+    "determinant": 230,
+    "ordered_rows_sha256": "5e5bfa109ca0b3c6acb9675f8d9895f118d255ba9a8da470c77d401cdbe1c641"
+  },
+  {
+    "kind": "cyclic",
+    "K": 15,
+    "size": 85,
+    "rows": 1292,
+    "columns": 1290,
+    "determinant": 46,
+    "ordered_rows_sha256": "b09ce2b42877d5136e334e10b6cd78e9ba6c6d12cc6eaffdc1d69a0df10dacff"
+  },
+  {
+    "kind": "cyclic",
+    "K": 15,
+    "size": 86,
+    "rows": 1322,
+    "columns": 1305,
+    "determinant": 176,
+    "ordered_rows_sha256": "76e257caf64437dd98961ea901e12a4f2a0f8d30dad1db6c94aec5fd74ff3bc7"
+  },
+  {
+    "kind": "cyclic",
+    "K": 15,
+    "size": 87,
+    "rows": 1352,
+    "columns": 1320,
+    "determinant": 44,
+    "ordered_rows_sha256": "5724647754a0f5ede9cc3392a3fb0edf558261f4f4d8246fd34a4c94d17a5107"
+  },
+  {
+    "kind": "cyclic",
+    "K": 15,
+    "size": 88,
+    "rows": 1382,
+    "columns": 1335,
+    "determinant": 17,
+    "ordered_rows_sha256": "d95b99f53f2bf45a17606f444d76391f4109c6bed7890ec959febdee2c6c7982"
+  },
+  {
+    "kind": "cyclic",
+    "K": 15,
+    "size": 89,
+    "rows": 1412,
+    "columns": 1350,
+    "determinant": 152,
+    "ordered_rows_sha256": "da8f5f3e117f1b0749e84a28d761f90589adddbe9e0ec45eb473dc3fccad41c6"
+  },
+  {
+    "kind": "cyclic",
+    "K": 15,
+    "size": 90,
+    "rows": 1444,
+    "columns": 1365,
+    "determinant": 151,
+    "ordered_rows_sha256": "7f55022cb5d292936dfe66c8ef60fdca0f569b4c7ce594edac9e9c26ab35df1c"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 91,
+    "rows": 1474,
+    "columns": 1472,
+    "determinant": 71,
+    "ordered_rows_sha256": "88248b3a6caab3d51f2404e792ee8e8487ef7d317b884aa1e21e1a04390580de"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 92,
+    "rows": 1506,
+    "columns": 1488,
+    "determinant": 124,
+    "ordered_rows_sha256": "27e290891fa77adc3bc1b3ff9244a0d6181786a0439b9f2a1ea4660e7bde2bb1"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 93,
+    "rows": 1538,
+    "columns": 1504,
+    "determinant": 248,
+    "ordered_rows_sha256": "bfc7f3c3225a2fa0e3c6ba814649200be90213cc844ef64839cc3f1196344f8a"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 94,
+    "rows": 1570,
+    "columns": 1520,
+    "determinant": 83,
+    "ordered_rows_sha256": "4de7b4b7e0125cac8d31936d6600574af9b5f27bbe8bde6db22d621ef5fde344"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 95,
+    "rows": 1602,
+    "columns": 1536,
+    "determinant": 99,
+    "ordered_rows_sha256": "b53706f773c92bdd355dcbd9babc43b24ef459e6aa727afd540181977b43b9fe"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 96,
+    "rows": 1636,
+    "columns": 1552,
+    "determinant": 141,
+    "ordered_rows_sha256": "83d35c9a8834608eaed0961318660e25988c1e8b805f9648d5f5d2ca4c74a93a"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 97,
+    "rows": 1668,
+    "columns": 1568,
+    "determinant": 115,
+    "ordered_rows_sha256": "3c54c2c11920d27a21bb20c12bf00a3b2169dfda099b1c38a3e2dfd46a645662"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 98,
+    "rows": 1702,
+    "columns": 1584,
+    "determinant": 35,
+    "ordered_rows_sha256": "11a5fde44bda45f018ab27bf063a13c72a31cd06d2fffe89753ea7311340d1ec"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 99,
+    "rows": 1736,
+    "columns": 1600,
+    "determinant": 124,
+    "ordered_rows_sha256": "b379a3afd271fbd4db94ac4cd09ade35dd6227837de28b5dc3a9b0fc628ff203"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 100,
+    "rows": 1770,
+    "columns": 1616,
+    "determinant": 12,
+    "ordered_rows_sha256": "cb3b3e3508c74350cae1d718b2ebbe0802800f12c699127466050d3b9c8a5fb5"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 101,
+    "rows": 1804,
+    "columns": 1632,
+    "determinant": 16,
+    "ordered_rows_sha256": "679f03aefcb9577514b08cd0cf783061a8d9bb18ee8c5a90a8ac3b6286541f5d"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 102,
+    "rows": 1840,
+    "columns": 1648,
+    "determinant": 139,
+    "ordered_rows_sha256": "6ac20a7ae1984ad0655f112c8d059a13565e2e49088af72889c6cd6165d5bbfd"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 103,
+    "rows": 1874,
+    "columns": 1664,
+    "determinant": 163,
+    "ordered_rows_sha256": "84933752967d6bb02577908c276f27b250e8779c69ccccba83374b7d03302d20"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 104,
+    "rows": 1910,
+    "columns": 1680,
+    "determinant": 1,
+    "ordered_rows_sha256": "3fc8f3e854d801c3295c26d8b2d401c89734bcd024521392fb496016f6def233"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 105,
+    "rows": 1946,
+    "columns": 1696,
+    "determinant": 238,
+    "ordered_rows_sha256": "37efba0ebb1c8ac8b58f9800de9926a4d61aa5aacb45833e2613d6205280fa78"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 106,
+    "rows": 1982,
+    "columns": 1712,
+    "determinant": 52,
+    "ordered_rows_sha256": "cc996f8ab73866699ff200d10fa462b4d4b4712f1c79e457ae2504f416060206"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 107,
+    "rows": 2018,
+    "columns": 1728,
+    "determinant": 126,
+    "ordered_rows_sha256": "8d8a183c9026b3b606ed993820999249f0b002de74fa326c122abcb4976fa75a"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 108,
+    "rows": 2056,
+    "columns": 1744,
+    "determinant": 236,
+    "ordered_rows_sha256": "b4d792b4149af59c6212732696286eefb316df33f430b55cea40ecd28ef5686f"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 109,
+    "rows": 2092,
+    "columns": 1760,
+    "determinant": 74,
+    "ordered_rows_sha256": "452ce13e61244118a4874e8461220945fd5fee2c855a77567fb1c0a118fce343"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 110,
+    "rows": 2130,
+    "columns": 1776,
+    "determinant": 111,
+    "ordered_rows_sha256": "eb2dba9fb2f0f93a4820544b7166682732723d51ebf001249520b5a16738abfb"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 111,
+    "rows": 2168,
+    "columns": 1792,
+    "determinant": 112,
+    "ordered_rows_sha256": "63e2173a52dd969b8568d5961c4d2ddd2df1dedcd8d924410a14061a79f693cd"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 112,
+    "rows": 2206,
+    "columns": 1808,
+    "determinant": 133,
+    "ordered_rows_sha256": "0fd4bd5c0ceaa7f0957cad67e2be4a37934b7859323741415b3f905727404395"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 113,
+    "rows": 2244,
+    "columns": 1824,
+    "determinant": 154,
+    "ordered_rows_sha256": "1479f3d03b423287ec6890f7b8a2e9e8d37e9b4930bf9f6fe9fa61d3fecde105"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 114,
+    "rows": 2284,
+    "columns": 1840,
+    "determinant": 121,
+    "ordered_rows_sha256": "cea9a2e50f21c24fde5965c7f93f1f24491039ba34f35dc9e46db297ab8291a8"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 115,
+    "rows": 2322,
+    "columns": 1856,
+    "determinant": 111,
+    "ordered_rows_sha256": "c5f4ac67786d5623ab90b6aed07de9b6e9599bf99d485a952c7913479da2929e"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 116,
+    "rows": 2362,
+    "columns": 1872,
+    "determinant": 174,
+    "ordered_rows_sha256": "d96009e9260f6f9d6dc8be6759eaff7455a9a00004bb1db0a0bf559c557502d3"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 117,
+    "rows": 2402,
+    "columns": 1888,
+    "determinant": 18,
+    "ordered_rows_sha256": "e53e50c2d48c3b90f8767c80b8032b97a356c2559c47f95f1ad64cc4507a1050"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 118,
+    "rows": 2442,
+    "columns": 1904,
+    "determinant": 203,
+    "ordered_rows_sha256": "93128e0a79518af487460fe4654a7f74c31a827b329aca064c9bb1512614a85a"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 119,
+    "rows": 2482,
+    "columns": 1920,
+    "determinant": 69,
+    "ordered_rows_sha256": "71688b3600f87621155491707fc87c3bd9a0922e7baf6e6276973a92a6fb21cf"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 120,
+    "rows": 2524,
+    "columns": 1936,
+    "determinant": 23,
+    "ordered_rows_sha256": "86b96274437c340a5b8e3926b81532336c8dee50ce91b2efc596fb690040b825"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 121,
+    "rows": 2564,
+    "columns": 1952,
+    "determinant": 195,
+    "ordered_rows_sha256": "55a648377c7c27f3d2fcbdac086a6aef95f7a91a4b963b1f3b4ba095f9ef30b1"
+  },
+  {
+    "kind": "cyclic",
+    "K": 16,
+    "size": 122,
+    "rows": 2606,
+    "columns": 1968,
+    "determinant": 89,
+    "ordered_rows_sha256": "a97b9524accb4dd5988e308ce9f7868c4b6ada6c57c7a6678c185365ef1d574b"
+  }
+]

@@ -1,0 +1,459 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Small rotations can maximally separate full wavelet scattering features},pdfsubject={Angular instability of the full planar wavelet scattering transform}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Rot}{\mathcal R}
+\DeclareMathOperator{\supp}{supp}
+\title{Small rotations can maximally separate\\full wavelet scattering features}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a planar dyadic wavelet scattering transform for which the
+uniform deformation estimate (1.6) in the 2022 preprint of Nicola and
+Trapasso fails under the filter hypotheses of that version.
+The bank consists of a Gaussian average and two Cartesian components of a
+first-order Riesz wavelet. For each sufficiently small nonzero angle, a
+smooth area-preserving map agrees with that rotation on a fixed ball and
+with the identity outside a larger ball. At averaging scale one the
+supremum of the scattering distance over nonnegative smooth unit inputs
+supported in the smaller ball is exactly $\sqrt{2}$. A single sequence of
+increasingly thin ridges attains this limit for every such fixed angle.
+In coordinates adapted to a ridge, the energy in the first $m$ direction
+labels approaches a product distribution. Directions with different
+label probabilities produce asymptotically orthogonal features. For inputs bandlimited
+to radius $R$ the uniform deformation constant is at least
+$c\sqrt{\log R}$. For a finite tree
+retaining its last unaveraged layer, we also compute the exact rotation
+error after spatial alignment. Its infinitesimal constant is $\sqrt m$.
+\end{abstract}
+
+\section{The uniform endpoint question}
+Let $\phi$ be a low-pass filter on $\R^2$ and let $\psi$ be a mother
+wavelet. At averaging scale $2^J$, the analysis uses
+$A_J f=f*\phi_J$, with $\phi_J(x)=2^{-2J}\phi(2^{-J}x)$, and
+wavelet convolutions $W_{j,r}$ at frequency scales $2^j$, $j>-J$,
+with orientation label $r$. Write $U_{j,r}f=|W_{j,r}f|$ and
+$U[p]f=U_{j_m,r_m}\cdots U_{j_1,r_1}f$ for a path
+$p=((j_1,r_1),\ldots,(j_m,r_m))$. The empty path acts by the identity.
+The feature map and its norm are
+\[
+ S_J f=(A_J U[p]f)_{p\in\Pp_J},\qquad
+ \norm{S_Jf}_{\HH_J}^2=\sum_{p\in\Pp_J}\norm{A_J U[p]f}_2^2 ,
+\]
+where $\Pp_J$ contains all finite paths, with repetitions allowed.
+The output keeps the original path labels and spatial coordinates.
+For a displacement field $\tau$ let $L_\tau f(x)=f(x-\tau(x))$.
+Nicola and Trapasso proposed the estimate \cite[eq.~(1.6)]{NTpre}
+\begin{equation}\label{eq:endpoint}
+ \norm{S_J L_\tau f-S_J f}_{\HH_J}
+ \le C\big(2^{-J}\norm{\tau}_\infty+\norm{D\tau}_\infty\big)\norm f_2 .
+\end{equation}
+For each fixed bank in the preprint \cite[Sec.~2.3]{NTpre}, the question asks for one
+$C<\infty$ valid for all $J\in\Z$, all real $f\in L^2(\R^2)$, and all
+bounded globally Lipschitz $\tau:\R^2\to\R^2$ with
+$\norm{D\tau}_\infty\le1/2$. The derivative norm is the essential
+supremum of the matrix operator norm. The output includes every finite depth.
+
+Our example uses the Fourier transform
+$\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\,dx$. Set
+\begin{equation}\label{eq:filters}
+ \widehat\phi(\xi)=e^{-|\xi|^2/2},\qquad
+ b(s)=\sqrt{e^{-s^2}-e^{-4s^2}},\qquad
+ m_r(\xi)=\frac{\xi_r}{|\xi|}b(|\xi|),\quad r\in\{1,2\} .
+\end{equation}
+We assign $m_r(0)=0$ and take $m_r(2^{-j}\xi)$ as the multiplier of
+$W_{j,r}$. These are polar-separable steerable filters of the type
+studied in \cite{UC}. We verify the scattering hypotheses in
+Section~\ref{sec:energy}. Unless otherwise stated we set $J=0$,
+$A=A_0$ and $S=S_0$.
+
+\begin{theorem}\label{th:main}
+For the fixed bank \eqref{eq:filters} there is a family of smooth
+area-preserving diffeomorphisms $F_\theta=I-\tau_\theta$ of $\R^2$,
+equal to a rotation through $-\theta$ on $B(0,1)$ and to the identity
+outside $B(0,2)$, with $\norm{\tau_\theta}_{C^q}\le C_q|\theta|$ for
+each integer $q\ge0$ and $|\theta|\le1$. For $0<|\theta|\le1$,
+\begin{equation}\label{eq:max}
+ \sup_{\substack{0\le f\in C_c^\infty(B(0,1))\\\norm f_2=1}}
+      \norm{S(f\circ F_\theta)-Sf}_{\HH_0}=\sqrt{2}.
+\end{equation}
+The same sequence $f_k$ of unit test functions gives the limit $\sqrt2$
+for every fixed $\theta$ in this range. For every fixed finite $M$, its
+scattering energy at depths $0,\ldots,M$ tends to zero for both inputs.
+\end{theorem}
+
+For all sufficiently small $|\theta|$, the $C^1$ bound gives
+$\norm{D\tau_\theta}_\infty\le1/2$. Taking the supremum over $f$ in
+\eqref{eq:endpoint} at $J=0$ would then give $\sqrt2\le C'|\theta|$
+for the single bank \eqref{eq:filters}. Thus the estimate fails under
+the filter assumptions of \cite[Sec.~2.3]{NTpre}. More generally the
+right side cannot have a factor tending to zero with
+$\norm{\tau}_\infty+\norm{D\tau}_\infty$ on the full unit ball. For a
+fixed $f$, ordinary continuity along this family follows from
+nonexpansiveness and strong continuity of the pullbacks on $L^2$.
+
+The published definition \cite[Sec.~2.3, p.~130]{NT} adds the condition
+$\widehat\psi(\xi)=0$ whenever $\xi_1\le|\xi|/2$.
+Our mother multiplier satisfies $m_1(-e_1)=-b(1)\ne0$.
+The counterexample therefore concerns the filter class in the preprint.
+
+Mallat's deformation theorem \cite[Thm.~2.12]{Mallat} and the
+$C^{1+\varepsilon}$ estimate of \cite[Thm.~1.2]{NT} involve a sum of
+propagated norms over depth. The one-dimensional instability theorem
+in \cite[Thm.~1.1]{NT} concerns a deformation measured below Lipschitz
+regularity. F\"uhr and Getter \cite{FG} established that wavelet
+scattering energy can propagate arbitrarily slowly and discussed the
+consequences for the mixed norm in stability estimates. Slow escape of
+energy alone gives no lower bound on the distance between two outputs.
+Our proof compares the directions taken by that energy. The
+wave-packet obstruction in \cite{GT} uses frequency tiles with finer
+transverse resolution than wavelets and already occurs at depth one.
+Here the angular profiles are fixed at every scale. The separation
+uses paths whose length grows without bound.
+
+Theorem~\ref{th:depth} gives an exact finite-depth formula for spatially
+aligned rigid rotations when the tree retains its final propagated fields.
+Theorem~\ref{thm:bw} gives the quantitative bandwidth obstruction for
+the original complete output. The latter result complements the
+conditional bandlimited upper estimate in \cite[Thm.~1.3]{NT}.
+
+\section{Filter identities and energy below a path}\label{sec:energy}
+The rotation group generated by a quarter turn contains $-I$ and has
+two representatives modulo $\{\pm I\}$. The multipliers $m_1,m_2$ in
+\eqref{eq:filters} are the corresponding rotations of one real-valued
+Fourier multiplier. They are Schwartz functions. Indeed
+\[
+ m_r(\xi)=\xi_r e^{-|\xi|^2/2}
+      \left(\frac{1-e^{-3|\xi|^2}}{|\xi|^2}\right)^{1/2}.
+\]
+The last factor is smooth at zero and its derivatives have polynomial
+bounds at infinity. The spatial wavelets have zero mean and satisfy the
+decay conditions of \cite[Sec.~2.3]{NTpre} together with all derivatives.
+The low-pass kernel is a nonnegative Gaussian of integral one.
+Since $\sum_r|m_r(\xi)|^2=b(|\xi|)^2$, telescoping gives, for every $J$,
+\begin{equation}\label{eq:parseval}
+ |\widehat\phi(2^J\xi)|^2+
+    \sum_{j>-J}\sum_{r=1}^2 |m_r(2^{-j}\xi)|^2=1 .
+\end{equation}
+Each squared multiplier is even, so the symmetrized real-input identity
+in \cite[eq.~(2.5)]{NTpre} gives exactly \eqref{eq:parseval}. The spatial
+wavelets are imaginary-valued, which is allowed for these complex
+wavelet channels.
+
+\begin{lemma}\label{lem:energy}
+For this bank, $\norm{S_Jg}_{\HH_J}=\norm g_2$ for every real
+$g\in L^2$. In particular, the sum of squared output norms over
+the subtree with prefix $p$, including the output at $p$, is
+$\norm{U[p]g}_2^2$.
+\end{lemma}
+\begin{proof}
+We include the short Gaussian proof. For each $n\ge0$ put
+$E_n=\sum_{|p|=n}\norm{U[p]g}_2^2$. Equation \eqref{eq:parseval} gives
+\begin{equation}\label{eq:telescope}
+ E_n-E_{n+1}=\sum_{|p|=n}\norm{A_J U[p]g}_2^2 .
+\end{equation}
+For $g\in H^1$, the pointwise Sobolev inequality
+$|\nabla|v||\le|\nabla v|$ and \eqref{eq:parseval} applied to
+derivatives give $\sum_{|p|=n}\norm{\nabla U[p]g}_2^2\le\norm{\nabla g}_2^2$.
+If $E_n\downarrow e>0$, choose $R$ so large that
+$R^{-2}\norm{\nabla g}_2^2<e/2$. Plancherel then puts at least $e/2$
+units of layer energy in the ball $|\xi|\le R$ for every $n$.
+The right side of \eqref{eq:telescope} is bounded below by
+$e^{-2^{2J}R^2}e/2$ at every depth, contradicting $E_0<\infty$.
+Thus $E_n\to0$. For general $g$, approximate in $L^2$ by real $H^1$
+inputs. At each depth the map $g\mapsto(U[p]g)_{|p|=n}$ is nonexpansive
+by \eqref{eq:parseval} and the modulus inequality, uniformly in $n$.
+This extends $E_n\to0$ to $L^2$. Summing \eqref{eq:telescope} proves
+the norm identity. Applying it to $U[p]g$ gives the subtree claim.
+\end{proof}
+Universal norm preservation under much broader assumptions is proved
+in \cite{Getter}. We only require the instance above.
+
+\section{Thin ridges and direction labels}\label{sec:ridges}
+Fix nonnegative $g,h\in C_c^\infty((-1/4,1/4))$ with
+$\norm g_2=\norm h_2=1$. For a unit vector $u$, let $v$ be its positive
+quarter turn. For each integer $k\ge0$ define an $L^2$ isometry by
+\[
+ D_{k,u}H(x)=2^{k/2}H(2^ku\cdot x,v\cdot x),\qquad
+ f_{k,u}=D_{k,u}(g\otimes h).
+\]
+All these inputs are supported in $B(0,1)$. The one-dimensional
+homogeneous analysis on the short coordinate has multipliers
+\[
+ a_\ell(t)=\operatorname{sgn}(t)b(2^{-\ell}|t|),\qquad \ell\in\Z .
+\]
+Let $V_\ell q=|a_\ell(D)q|$ and $V[\boldsymbol\ell]=
+ V_{\ell_m}\cdots V_{\ell_1}$. Since
+$\sum_{\ell\in\Z}|a_\ell(t)|^2=1$ for $t\ne0$, iterating Plancherel
+and preservation of the norm under modulus gives, at every $m$,
+\begin{equation}\label{eq:line}
+       \sum_{\boldsymbol\ell\in\Z^m}\norm{V[\boldsymbol\ell]g}_2^2=1 .
+\end{equation}
+This identity includes all scales in the line model. The planar bank
+continues to use only $j>0$.
+
+\begin{lemma}\label{lem:limit}
+For a fixed scale word $\boldsymbol\ell\in\Z^m$ and direction word
+$\boldsymbol r\in\{1,2\}^m$, write $p_k=((k+\ell_i,r_i))_{i=1}^m$.
+For all sufficiently large $k$ this is a path of $S$. In $L^2(\R^2)$,
+\begin{equation}\label{eq:limit}
+ D_{k,u}^{-1}U[p_k] f_{k,u}
+  \ \longrightarrow\
+ d_{\boldsymbol r}(u)\,(V[\boldsymbol\ell]g)\otimes h,\qquad
+ d_{\boldsymbol r}(u)=\prod_{i=1}^m |u_{r_i}| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the coordinates of $D_{k,u}$ the multiplier of $W_{k+\ell,r}$ is
+\[
+  m_r\big(2^{-\ell}(tu+2^{-k}sv)\big)
+    \longrightarrow u_r a_\ell(t)
+\]
+at almost every $(t,s)$. It is bounded by one. Dominated convergence
+in Plancherel's formula yields strong operator convergence on $L^2$.
+The same bound allows a convergent sequence of inputs to replace a fixed
+input at the next layer. The isometry $D_{k,u}$ commutes with taking
+absolute values and $h\ge0$. Taking a modulus at each step therefore
+gives \eqref{eq:limit} by induction.
+\end{proof}
+
+We record the resulting estimate for two ridge normals $u,w$. Put
+\[
+ \rho(u,w)=|u_1w_1|+|u_2w_2|\le1 .
+\]
+For a unit input, the squared scattering coefficients define a probability
+measure on the countable set of paths via $p\mapsto\norm{AU[p]f}_2^2$.
+The mass of all continuations of a prefix is its propagated energy by
+Lemma~\ref{lem:energy}. The following proof only sums a finite selection
+of prefixes before taking $k\to\infty$.
+
+\begin{proposition}\label{prop:orth}
+For each fixed $m\ge1$ and any unit vectors $u,w$,
+\begin{equation}\label{eq:affinity}
+ \limsup_{k\to\infty}
+   \big|\ip{Sf_{k,u}}{Sf_{k,w}}_{\HH_0}\big|
+       \le \rho(u,w)^m .
+\end{equation}
+The same inequality holds if a spatial linear $L^2$ isometry is applied to
+every component of one feature vector. The total mass of paths of length
+less than $m$ tends to zero for each ridge family.
+\end{proposition}
+\begin{proof}
+Fix $\eta>0$. By \eqref{eq:line} there is a finite $B\subset\Z^m$ with
+$s_B=\sum_{\boldsymbol\ell\in B}\norm{V[\boldsymbol\ell]g}_2^2>1-\eta$.
+Choose all depth-$m$ prefixes $p_k$ with $\boldsymbol\ell\in B$ and
+all $2^m$ direction words. Their subtrees are disjoint. Their total
+energy for either input tends to $s_B$ by Lemmas~\ref{lem:energy} and
+\ref{lem:limit}, since $\sum_{\boldsymbol r}d_{\boldsymbol r}(u)^2=1$.
+In particular, the limsup of the mass outside these subtrees, including
+all outputs at depths less than $m$, is at most $1-s_B$.
+
+On each selected subtree, Cauchy--Schwarz bounds the absolute inner
+product by the product of its two propagated norms. Summing and passing
+to the limit gives at most
+\[
+ \sum_{\boldsymbol\ell\in B}\norm{V[\boldsymbol\ell]g}_2^2
+     \sum_{\boldsymbol r}d_{\boldsymbol r}(u)d_{\boldsymbol r}(w)
+      =s_B\,\rho(u,w)^m .
+\]
+The complement contributes at most $1-s_B$ in the limsup by the same
+inequality. Let $\eta\downarrow0$ to obtain both assertions. Applying a
+spatial isometry preserves every subtree norm used in the argument.
+\end{proof}
+
+\noindent
+In particular, fix a direction word $\boldsymbol r$ and sum over all
+scales and all continuations. The same finite-set estimate, with the
+unselected mass bounded by $1-s_B$, gives the limiting mass
+$d_{\boldsymbol r}(u)^2$. When $u=R_\theta e_1$, the first $m$
+direction labels therefore have the law of $m$ independent draws with
+probabilities $\cos^2\theta,\sin^2\theta$ in the thin-ridge limit.
+The limiting mass of paths that have used the second direction by depth
+$m$ is $1-\cos^{2m}\theta$ (Figure~\ref{fig:depth}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+  width=.87\linewidth,height=4.8cm,
+  xmin=1,xmax=10000,ymin=0,ymax=1.03,
+  xlabel={Prefix length $m$},ylabel={Path energy fraction},
+  xtick={1,10,100,1000,10000},
+  xticklabels={$1$,$10$,$10^2$,$10^3$,$10^4$},
+  ytick={0,0.25,0.5,0.75,1},tick label style={font=\footnotesize},
+  label style={font=\small},axis line style={black!65},
+  grid=major,grid style={black!12},
+  legend pos=south east,legend columns=3,legend style={draw=none,font=\footnotesize},
+  domain=0:4,samples=80,no markers]
+  \addplot[blue!65!black,thick] ({10^x},{1-exp(2*10^x*ln(cos(2)))});
+  \addlegendentry{$2^\circ$}
+  \addplot[black,dashed,thick] ({10^x},{1-exp(2*10^x*ln(cos(5)))});
+  \addlegendentry{$5^\circ$}
+  \addplot[red!65!black,densely dotted,very thick] ({10^x},{1-exp(2*10^x*ln(cos(10)))});
+  \addlegendentry{$10^\circ$}
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Thin-ridge limit of the energy in paths that use the second
+direction at least once within the first $m$ labels. The curves show
+the formula $1-\cos^{2m}\theta$ for three rotation angles.}
+\label{fig:depth}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $R_\alpha$ denote rotation through $\alpha$ and choose a smooth radial
+cutoff $\chi(|x|)$ equal to one for $|x|\le1$ and zero for $|x|\ge2$.
+Set $F_\theta(x)=R_{-\theta\chi(|x|)}x$. In polar coordinates the map is
+$(r,\alpha)\mapsto(r,\alpha-\theta\chi(r))$, which preserves area
+and has inverse $F_{-\theta}$. Smooth dependence on $\theta$ on the fixed
+support of $I-F_\theta$ gives the stated bounds. Radius preservation and
+the supports of the ridges yield
+\[
+ f_{k,e_1}\circ F_\theta=f_{k,R_\theta e_1}.
+\]
+In \eqref{eq:affinity} take $u=e_1$, $w=R_\theta e_1$, so
+$\rho(u,w)=|\cos\theta|<1$. As the bound holds for every $m$, the full
+inner products tend to zero. Both outputs have norm one. Their distance
+therefore tends to $\sqrt2$. For every nonnegative unit input both
+feature vectors have nonnegative components since $\phi\ge0$. Their
+inner product is nonnegative and area preservation gives the upper bound
+$\sqrt2$ in \eqref{eq:max}. The final assertion of the theorem follows
+from Proposition~\ref{prop:orth} with $m=M+1$.
+\end{proof}
+
+The order of limits matters. For a prescribed small nonzero angle and
+tolerance, first take $m$ so that $|\cos\theta|^m$ is small, then
+select $B$ by \eqref{eq:line}, and finally take the ridge thin enough
+for the finite family in Lemma~\ref{lem:limit}. In particular one can
+choose $\theta_n\to0$ and $k_n\to\infty$ with feature distances tending
+to $\sqrt2$. Each fixed layer norm tends to one, so along the same ridge
+sequence $\sum_{n\ge0}(\sum_{|p|=n}\norm{U[p]f_{k,u}}_2^2)^{1/2}\to\infty$.
+This explains the role of the
+input-dependent factor in the positive theorems of \cite{Mallat,NT}.
+
+\section{The exact rotation error at a prescribed depth}\label{sec:finite}
+Consider the finite tree which records the low-pass outputs before level
+$m$ and retains the entire unaveraged last layer,
+\[
+ \T_m f=\big((AU[p]f)_{|p|<m},(U[p]f)_{|p|=m}\big).
+\]
+Its direct-sum norm equals $\norm f_2$ by \eqref{eq:telescope}.
+Let $\Rot_\theta f(x)=f(R_{-\theta}x)$, acting on fields componentwise
+and leaving the direction labels fixed. Aligning the spatial arguments
+in the comparison removes the effect of rotating the final feature maps.
+
+\begin{theorem}\label{th:depth}
+For the bank \eqref{eq:filters}, $m\ge1$ and $|\theta|\le\pi/2$,
+\begin{equation}\label{eq:exact}
+ \sup_{\substack{f\in L^2(\R^2;\R)\\\norm f_2=1}}
+ \norm{\Rot_{-\theta}\T_m(\Rot_\theta f)-\T_m f}
+       =\sqrt{2(1-(\cos\theta)^m)} .
+\end{equation}
+The normalized compactly supported nonnegative ridges $f_{k,e_1}$
+asymptotically attain the supremum. In particular the infinitesimal
+constant at zero angle is $\sqrt m$.
+\end{theorem}
+\begin{proof}
+Conjugation by $\Rot_\theta$ leaves $A$ unchanged and replaces the
+vector $W_j=(W_{j,1},W_{j,2})^T$ by $O W_j$, with $O=R_\theta$,
+since the vector multiplier is evaluated at $R_\theta\xi$.
+Put $c=\cos\theta$. At each frequency
+$v=(m_1(2^{-j}\xi),m_2(2^{-j}\xi))^T$ is real and $v^TOv=c|v|^2$.
+For any two real parent fields $a,b$, Plancherel, \eqref{eq:parseval}
+and $|z||z'|\ge\operatorname{Re}(z\overline{z'})$ imply
+\[
+ \sum_{j>0,r}\ip{|W_{j,r}a|}{|(OW_j)_r b|}
+ \ \ge\ c\big(\ip a b-\ip{Aa}{Ab}\big).
+\]
+Let $Z_n$ denote the sum of inner products of the paired fields at
+depth $n$ in the two trees on the same input $f$. Write $B_n$ for the
+corresponding sum after low-pass filtering. Then $Z_0=1$,
+$B_0=\norm{Af}_2^2\ge0$ and $B_n\ge0$ for $n\ge1$ by positivity.
+The last inequality gives $Z_{n+1}\ge c(Z_n-B_n)$. Iteration, using
+$0\le c\le1$, shows that the inner product of the two augmented trees is
+\[
+ \sum_{n<m}B_n+Z_m
+ \ \ge\ c^m+\sum_{n<m}(1-c^{m-n})B_n \ \ge\ c^m .
+\]
+Both trees have norm one, proving the upper bound.
+
+For sharpness use the finite prefixes in Proposition~\ref{prop:orth}
+with $u=e_1$, $w=R_\theta e_1$. At a selected prefix the augmented tree
+contains its final, unaveraged field. Its norm is exactly the subtree
+norm used in that proof. The complement has the same total energy by
+\eqref{eq:telescope}. The finite-prefix argument therefore bounds the
+limsup of the aligned inner products by $\rho(u,w)^m=c^m$. Expanding
+the squared distance proves equality. Finally
+$2(1-(\cos\theta)^m)=m\theta^2+O_m(\theta^4)$.
+\end{proof}
+
+Projection onto the recorded low-pass outputs inherits the upper bound
+in \eqref{eq:exact}. The equality uses the retained final layer. By
+Theorem~\ref{th:main}, the low-pass outputs alone carry vanishing energy
+at each fixed depth along the extremizing sequence.
+
+\input{bandwidth}
+\section{Scope}
+The counterexample concerns the ordinary Euclidean scattering transform
+with all finite paths and fixed direction labels. Its one-dimensional
+limit comes from squeezing an input inside a fixed two-dimensional bank.
+The resulting angular factors repeat at successive depths. The angular separation argument
+also applies to a polar-separable bank with bounded continuous
+multipliers off the origin whose
+line multipliers take the form $d_r(u)a_\ell(t)$ with
+$\sum_r|d_r(u)|^2=1$, provided the line decomposition is homogeneous
+Parseval and the planar scattering preserves the norm. In that case the
+factor in \eqref{eq:affinity} is $\sum_r|d_r(u)d_r(w)|$.
+The proof gives separation for pairs of directions where this number
+is strictly smaller than one. Stability for a specified bank with a
+different angular structure, and the one-dimensional version of the
+uniform endpoint problem, require separate analysis.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FG} H. F\"uhr and M. Getter,
+Energy propagation in scattering convolution networks can be arbitrarily slow,
+\emph{Appl. Comput. Harmon. Anal.} \textbf{79} (2025), 101790.
+\href{https://doi.org/10.1016/j.acha.2025.101790}{doi:10.1016/j.acha.2025.101790}.
+\bibitem{Getter} M. Getter, Universal admissibility for scattering
+transforms, preprint (2026).
+\href{https://arxiv.org/abs/2608.18064}{arXiv:2608.18064}.
+\bibitem{GT} M. Getter and S.~I. Trapasso,
+The stability landscape in wave-packet scattering: geometric rigidity and
+sharp Sobolev thresholds, preprint (2026), version 2.
+\href{https://arxiv.org/abs/2607.21578v2}{arXiv:2607.21578v2}.
+\bibitem{Mallat} S. Mallat, Group invariant scattering,
+\emph{Comm. Pure Appl. Math.} \textbf{65} (2012), 1331--1398.
+\href{https://doi.org/10.1002/cpa.21413}{doi:10.1002/cpa.21413}.
+\bibitem{NTpre} F. Nicola and S.~I. Trapasso,
+Stability of the scattering transform for deformations with minimal regularity,
+preprint (2022), version 1.
+\href{https://arxiv.org/abs/2205.11142v1}{arXiv:2205.11142v1}.
+\bibitem{NT} F. Nicola and S.~I. Trapasso,
+Stability of the scattering transform for deformations with minimal regularity,
+\emph{J. Math. Pures Appl.} \textbf{180} (2023), 122--150.
+\href{https://doi.org/10.1016/j.matpur.2023.10.008}{doi:10.1016/j.matpur.2023.10.008}.
+\bibitem{UC} M. Unser and N. Chenouard,
+A unifying parametric framework for 2D steerable wavelet transforms,
+\emph{SIAM J. Imaging Sci.} \textbf{6} (2013), 102--135.
+\href{https://doi.org/10.1137/120866014}{doi:10.1137/120866014}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "K": 16,
+  "p": 91,
+  "prime": 251,
+  "dimensions": [1473, 1471],
+  "templateEntry": "uint32_be(sha256(utf8('mra-raw-v1/' + j + '/' + i))[0:4]) mod 251, decimal 0-based j,i",
+  "rationalWeights": "(j+1)/136, j=0,...,15; independent weights are j=0,...,14",
+  "matrixSha256RowMajorUint8": "69025fc892d71e39f582c5e69dcc4d3812e81edbe847c7434d8dc2dc5148acc8",
+  "omittedRowsZeroBased": [1471, 1472],
+  "omittedMomentIndices": [[0, 29, 61], [0, 30, 60]],
+  "determinantSortedRows": 124
+}

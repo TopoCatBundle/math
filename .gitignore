@@ -1,0 +1,15 @@
+# Local TeX output
+build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python bytecode
+__pycache__/
+*.pyc

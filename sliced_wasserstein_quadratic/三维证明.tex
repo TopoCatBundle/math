@@ -1,0 +1,230 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\SW}{\mathrm{SW}_2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{定理}
+\ctexset{section={beforeskip=1.1em,afterskip=.65em},
+  subsection={beforeskip=.85em,afterskip=.4em}}
+\linespread{1.15}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\pagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 三维二阶切片 Wasserstein 距离的最优指数}
+\end{center}
+\medskip
+
+设 $B$ 为 $\R^3$ 的闭单位球，$\mu,\nu$ 为 $B$ 上的 Borel 概率测度。
+对 $\theta\in\Sph$，用 $\mu_\theta,\nu_\theta$ 表示两测度在直线上的投影。
+取 $P_\theta(x)=\theta\cdot x$，令 $\sigma$ 为满足 $\sigma(\Sph)=1$ 的均匀球面测度。
+各方向独立计算一维 $W_2$，再取均方根，即
+\[
+  \SW(\mu,\nu)^2=\int_{\Sph}W_2(\mu_\theta,\nu_\theta)^2\dd\sigma(\theta).
+\]
+
+\begin{theorem}\label{thm:main}
+存在绝对常数 $C$，使所有 $\mu,\nu\in\mathcal P(B)$ 都满足
+\[
+                  W_2(\mu,\nu)\le C\,\SW(\mu,\nu)^{2/5}.
+\]
+对每个 $\alpha>2/5$，即使把 $\mu,\nu$ 限定为球内的光滑紧支撑概率密度，
+$W_2/\SW^\alpha$ 仍无一致上界。因而可行正指数恰为 $(0,2/5]$。
+\end{theorem}
+
+Niles-Weed 与 Shkrob 在 2026 年 8 月预印本的公式 (1.5) 和定理 1.1 后的脚注中将
+$p>1$ 的一般指数列为开放问题 \cite{nws}。在三维，Carlier、Figalli、Mérigot 与 Wang
+的一阶锐界结合 $W_2^2\le 2W_1$ 给出可行指数 $1/6$ \cite{cfmw}。
+Hopper 的球壳例子满足 $\SW\asymp t$、$W_2\asymp\sqrt t$，给出
+$\alpha_*\le1/2$，见其式 (18)--(19) \cite{hopper}。
+11 月 29 日公开的预印本 \cite[定理 1.1]{zhang} 给出了各阶数 $1<p<\infty$、
+$d\ge2$ 时的无密度假设指数，包含此处的 $2/5$。下文给出三维二次情形的直接证明。
+配套英文稿还证明，若一方几乎所有方向的投影密度满足统一的 $L^q$ 界，
+$1<q\le\infty$，则三维最优指数提高到 $2/(4+1/q)$。
+
+\section{端点不等式}
+
+\subsection{二次输运的中点势}
+设 $\gamma$ 是 $\mu,\nu$ 的二次代价最优耦合。由循环单调性，存在真下半连续凸函数
+$u$，使得 $y\in\partial u(x)$ 对 $\gamma$ 几乎处处的 $(x,y)$ 成立。
+令 $G(x)=u(x)+|x|^2/2$，$P=\nabla G^*$，其中星号表示凸共轭。
+换言之，$a=P(w)$ 是满足 $w-a\in\partial u(a)$ 的唯一解。次微分的单调性给出
+\[
+ |P(w)-P(w')|^2\le (P(w)-P(w'))\cdot(w-w').
+\]
+展开平方可知 $w\mapsto w-2P(w)$ 是 $1$-Lipschitz 映射。因而函数
+\[
+  U(z)=\tfrac12|z|^2-\tfrac12G^*(2z),
+  \qquad \nabla U(z)=z-P(2z)
+\]
+满足 $\Lip(\nabla U)\le1$。对上述 $(x,y)$，令 $z=(x+y)/2$、$v=(y-x)/2$。
+由于 $P(2z)=x$，便有 $\nabla U(z)=v$。在 $z$ 点分别对 $z+v$ 和 $z-v$
+作一阶 Taylor 展开，两项余量的绝对值各至多为 $|v|^2/2$，故
+\[
+ U(y)-U(x)\ge 2\nabla U(z)\cdot v-|v|^2
+             =\tfrac14|y-x|^2 .
+\]
+选取一个满足上述条件的中点 $z_0$，减去常数 $U(z_0)$。由于
+$|z_0|\le1$、$|\nabla U(z_0)|\le1$，调整后的 $U$ 及其梯度在 $B_2$ 上一致有界。
+乘以在 $B$ 上等于 $1$ 且支撑于 $B_2$ 的固定光滑截断函数，得到
+$\phi\in C^{1,1}_c(\R^3)$，满足
+\begin{equation}\label{eq:cert}
+ \tfrac14 W_2^2(\mu,\nu)\le\int\phi\dd(\nu-\mu),\qquad
+ \Lip(\nabla\phi)+\|D^2\phi\|_{L^2}\le C .
+\end{equation}
+同重心时该估计与 Bołbotowski 和 Bouchitté 的二阶 Zolotarev 距离下界有关
+\cite{bb}。固定中点后，\eqref{eq:cert} 对不同重心也适用。
+
+\subsection{用投影特征函数控制低频}
+记 $\eta=\nu-\mu$、$S=\SW(\mu,\nu)$，取傅里叶变换
+$\widehat\eta(\xi)=\int e^{-i\xi\cdot x}\dd\eta(x)$。
+对任一方向的一维最优耦合，用 $|e^{ia}-e^{ib}|\le|a-b|$ 以及
+Cauchy--Schwarz 不等式可得
+\[
+ |\widehat\eta(r\theta)|\le |r|\,W_2(\mu_\theta,\nu_\theta).
+\]
+取实偶 Schwartz 函数 $K$，使 $\int K=1$ 且 $\supp\widehat K\subset B$。
+对 $R\ge1$，令 $K_R(x)=R^3K(Rx)$，$\phi_R=\phi*K_R$。偶性消去一次项，故
+$\|\phi_R-\phi\|_\infty\le C R^{-2}$。由傅里叶反演、Cauchy--Schwarz
+不等式和极坐标公式，
+\begin{align*}
+ \left|\int\phi_R\dd\eta\right|
+ &\le C\big\||\xi|^2\widehat\phi\big\|_2
+       \left(\int_{|\xi|\le R}\frac{|\widehat\eta(\xi)|^2}{|\xi|^4}
+                    \dd\xi\right)^{1/2}\\
+ &\le C\|D^2\phi\|_2
+       \left(\int_{\Sph}\int_0^R W_2^2(\mu_\theta,\nu_\theta)
+                           \dd r\dd\sigma(\theta)\right)^{1/2}
+ \le C \sqrt R\, S .
+\end{align*}
+代入 \eqref{eq:cert} 得到 $W_2^2\le C(R^{-2}+\sqrt R\, S)$。
+当 $0<S\le1$ 时取 $R=S^{-2/5}$，即得所需估计。
+$S=0$ 时令 $R\to\infty$，$S>1$ 时用 $W_2\le2$。由于 $S\le2$，
+各个较小正指数也可行。
+
+\section{达到临界量级的测度对}
+
+\subsection{角向振荡与公共背景}
+在柱坐标 $(\rho,\varphi,z)$ 下，固定轴对称、非负的 $C^\infty_c$ 密度 $a$，
+满足 $\int a=1$、$\supp a\subset B_{1/8}$，且支撑与 $z$ 轴有正距离。
+令 $f_n(x)=a(x)\cos(n\varphi)$，其中 $n\ge8$ 为整数。另取固定的非负径向
+截断 $\chi\in C^\infty_c(B)$，在 $B_{1/2}$ 上恒等于 $1$。令 $h=1/n$，
+定义公共背景密度
+\[
+ b_h(x)=Z_h^{-1}\chi(x)\frac{h}{(h^2+|x|^2)^2},
+ \qquad Z_h=\int_{\R^3}\chi(x)\frac{h}{(h^2+|x|^2)^2}\dd x .
+\]
+变量代换 $x=hu$ 表明 $Z_h$ 上下均有独立于 $h$ 的正界。定义
+\[
+ \mu_n^\pm=\tfrac12 \big[b_h+a(1\pm\cos(n\varphi))\big]\dd x .
+\]
+角向积分为零保证二者总质量都是 $1$。二者之差为 $f_n\dd x$。
+由于 $\|\nabla f_n\|_\infty\le Cn$，函数 $f_n/(Cn)$ 可用作
+Kantorovich--Rubinstein 对偶中的测试函数，所以
+\begin{equation}\label{eq:ordinary}
+ W_2(\mu_n^+,\mu_n^-)\ge W_1(\mu_n^+,\mu_n^-)
+ \ge \frac{1}{Cn}\int f_n^2\dd x
+ =\frac{\|a\|_2^2}{2Cn}.
+\end{equation}
+绕 $z$ 轴旋转 $\pi/n$ 将 $\mu_n^+$ 送至 $\mu_n^-$，每个点的位移至多为
+$\pi/n$，故 $W_2(\mu_n^+,\mu_n^-)\asymp n^{-1}$。
+
+记 $q_h$ 为 $b_h$ 的投影密度，径向对称性使其与方向无关。对 $|t|\le1/8$，
+在截面 $t\theta+\theta^\perp$ 上取半径 $\sqrt{h^2+t^2}$ 的圆盘。
+该圆盘位于 $B_{1/2}$，面积为 $\pi(h^2+t^2)$，圆盘上有
+$h^2+|x|^2\le 2(h^2+t^2)$。因此
+\begin{equation}\label{eq:mask}
+                  q_h(t)\ge c\,\frac{h}{h^2+t^2}.
+\end{equation}
+
+\subsection{投影累积分布差的两个矩估计}
+对 $\theta\in\Sph$ 定义
+$F_\theta(t)=\int_{\theta\cdot x\le t}f_n(x)\dd x$。
+由零质量与紧支撑，$F_\theta$ 支撑在 $[-1/8,1/8]$。
+记 $E_x=x\cdot\nabla_x$，定义 $g_n=-(4+E_x)f_n$。
+径向微分满足 $E_x\cos(n\varphi)=0$，于是 $f_n,g_n$ 的 $L^1$ 和 $L^2$
+范数均一致有界。两者的所有次数小于 $n$ 的多项式矩均为零，因为这类多项式
+在每个固定 $\rho,z$ 的圆周上都是次数小于 $n$ 的三角多项式。
+
+对 $H=f_n$ 或 $g_n$，将 $e^{-i\xi\cdot x}$ 展开到 $n-1$ 阶，再用实变量
+Taylor 积分余项，得到
+$|\widehat H(\xi)|\le C(|\xi|/8)^n/n!$。由此以及 Plancherel 等式，
+对 $k=2,3$ 有
+\begin{equation}\label{eq:neg}
+             \int_{\R^3}|\widehat H(\xi)|^2|\xi|^{-2k}\dd\xi
+             \le C n^{-2k}.
+\end{equation}
+事实上，$|\xi|\ge n$ 的部分直接由 $L^2$ 界控制。其余部分利用
+$n!\ge(n/e)^n$ 作径向积分，上界为
+$C(e/8)^{2n}n^{3-2k}/(2n+3-2k)$，满足 \eqref{eq:neg}。
+
+傅里叶切片公式给出 $is\,\widehat F_\theta(s)=\widehat f_n(s\theta)$。
+再对 $s$ 求导，并使用
+$\widehat g_n=(\xi\cdot\nabla_\xi-1)\widehat f_n$，有
+\[
+ \partial_s\widehat F_\theta(s)=\frac{\widehat g_n(s\theta)}{is^2}
+ \qquad(s\ne0).
+\]
+对 $s$ 用一维 Plancherel 等式，再对 $\theta$ 积分转为三维极坐标。
+由 \eqref{eq:neg} 得
+\begin{align}
+ \int_{\Sph}\int_{\R}|F_\theta(t)|^2\dd t\dd\sigma(\theta)
+   &= C\int_{\R^3}|\widehat f_n(\xi)|^2|\xi|^{-4}\dd\xi \le C n^{-4},
+       \label{eq:moment0}\\
+ \int_{\Sph}\int_{\R} t^2|F_\theta(t)|^2\dd t\dd\sigma(\theta)
+   &= C\int_{\R^3}|\widehat g_n(\xi)|^2|\xi|^{-6}\dd\xi \le C n^{-6}.
+       \label{eq:moment2}
+\end{align}
+
+\subsection{一维输运代价与最优性}
+设 $p_\theta^\pm$ 是 $\mu_n^\pm$ 的投影密度。以
+$p_s=(1-s)p_\theta^-+sp_\theta^+$、$j_s=-F_\theta$ 在 $s\in[0,1]$
+上连接两者。因 $F_\theta'=p_\theta^+-p_\theta^-$，有
+$\partial_s p_s+\partial_t j_s=0$。又有 $p_s\ge q_h/2$，故由
+Benamou--Brenier 动态公式 \cite{benamou} 与 \eqref{eq:mask}，
+\[
+ W_2^2(p_\theta^-\dd t,p_\theta^+\dd t)
+ \le \int_0^1\!\int_{\{p_s>0\}}\frac{|j_s|^2}{p_s}\dd t\dd s
+ \le C\int_{\R}(h+h^{-1}t^2)|F_\theta(t)|^2\dd t .
+\]
+对方向积分，再由 \eqref{eq:moment0}--\eqref{eq:moment2} 和 $h=n^{-1}$ 得
+\[
+                  \SW(\mu_n^+,\mu_n^-)^2
+            \le C(h n^{-4}+h^{-1}n^{-6})\le C n^{-5}.
+\]
+由已证的端点不等式和 \eqref{eq:ordinary} 又得 $\SW\ge c n^{-5/2}$。
+因此 $\SW\asymp n^{-5/2}$，且每个 $\alpha>2/5$ 都满足
+$W_2(\mu_n^+,\mu_n^-)/\SW(\mu_n^+,\mu_n^-)^\alpha
+\ge c_\alpha n^{5\alpha/2-1}\to\infty$。至此定理得证。
+对原题中的点云，对每个 $n$ 用两个均含 $N_n$ 个点的等权经验测度逼近 $\mu_n^\pm$，
+使两项 $W_2$ 误差均不超过 $n^{-3}$。紧支撑概率测度的等权经验逼近可以达到任意精度，
+而 $\SW\le W_2/\sqrt3$，故三角不等式将上述两个量级保留到点云上。
+这里 $N_n$ 可随精度增长，比较常数须对所有点数统一。
+
+\small
+\begin{thebibliography}{9}
+\bibitem{nws} J. Niles-Weed and J. Shkrob,
+\emph{Nearly sharp comparison results for sliced and max-sliced Wasserstein distances}.
+\href{https://arxiv.org/html/2608.13374v1}{arXiv:2608.13374v1}, 2026.
+\bibitem{cfmw} G. Carlier, A. Figalli, Q. Mérigot, and Y. Wang,
+\emph{Sharp comparisons between sliced and standard 1-Wasserstein distances}.
+\href{https://arxiv.org/abs/2510.16465}{arXiv:2510.16465}.
+\bibitem{hopper} J. S. Hopper, \emph{Sliced Wasserstein geodesics and equivalence of metrics}.
+\href{https://arxiv.org/html/2407.07219v2}{arXiv:2407.07219v2}, 2026.
+\bibitem{bb} K. Bołbotowski and G. Bouchitté,
+\emph{Sharp inequalities between Zolotarev and Wasserstein distances in
+$\mathcal P_2(\mathbb R^d)$}. \href{https://doi.org/10.1007/s00440-026-01527-4}{Probab. Theory Relat. Fields}, 2026.
+\bibitem{zhang} \emph{The sharp inverse Hölder exponent for the averaged sliced Wasserstein distance}.
+\href{https://hexagonmath.org/pdf/2611.01367}{Hexagon 2611.01367v1},
+contributed by Weiming Zhang, 29 November 2026.
+\bibitem{benamou} J.-D. Benamou and Y. Brenier,
+\emph{A computational fluid mechanics solution to the Monge--Kantorovich mass transfer problem}.
+\href{https://doi.org/10.1007/s002110050002}{Numer. Math.} 84 (2000), 375--393.
+\end{thebibliography}
+\end{document}
