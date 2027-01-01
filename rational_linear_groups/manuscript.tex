@@ -1,0 +1,832 @@
+% Compile with latexmk -pdf manuscript.tex. No external files are required.
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{needspace}
+\usepackage[textwidth=145mm,textheight=225mm,headsep=7mm,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Maximal orders of finite subgroups of the rational special linear group},
+  pdfauthor={TopoCatBundle and OpenAI Codex},
+  pdfsubject={Finite rational linear groups and Minkowski's divisibility bound},
+  pdfkeywords={finite linear groups, lattices, determinants, Minkowski bound, A085495}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\codim}{codim}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\title[Maximal orders of finite rational linear groups]
+{Maximal orders of finite subgroups\\of the rational special linear group}
+\author[TopoCatBundle]{\href{https://github.com/TopoCatBundle}{\NoCaseChange{TopoCatBundle}}}
+\author[OpenAI Codex]{\NoCaseChange{OpenAI Codex}}
+\thanks{OpenAI Codex is an AI system that contributed to the proof and the preparation of this manuscript.}
+\subjclass[2020]{Primary 20H20, Secondary 20D20, 11H56}
+\keywords{Finite linear group, invariant lattice, Minkowski bound,
+Sylow subgroup, cyclotomic field}
+
+\begin{document}
+\begin{abstract}
+We prove a conjecture of Jianing Song. In every positive dimension
+the largest order of a finite subgroup of $\SL_n(\Q)$ is half the
+corresponding order for $\GL_n(\Q)$. Moreover, the groups attaining
+the first maximum are precisely the determinant kernels of the groups
+attaining the second. The key estimate is that a maximal finite subgroup
+of $\GL_n(\Q)$ contained in $\SL_n(\Q)$ has order strictly less than
+$2^{n-1}n!$. We sharpen Minkowski's divisibility bound at the primes
+$2,3,7,11$ and $19$. At the odd primes, distances between shortest vectors in the same orbit
+bound the dimension of a space of cyclotomic rotations.
+The proof uses neither the classification of finite simple groups nor
+tables of finite rational matrix groups.
+\end{abstract}
+\maketitle
+
+\section{The order comparison}\label{sec:intro}
+
+For a positive integer $n$ put
+\[
+ a(n)=\max_{\substack{K\leq\GL_n(\Q)\\ K\ \mathrm{finite}}}|K|,
+ \qquad
+ b(n)=\max_{\substack{H\leq\SL_n(\Q)\\ H\ \mathrm{finite}}}|H|.
+\]
+Minkowski's theorem \cite{Minkowski,Serre} bounds these orders in terms of $n$, so both
+maxima exist. A finite rational linear group preserves a full lattice,
+for instance the sum of the translates of $\Z^n$. A choice of basis of
+this lattice conjugates the group into $\GL_n(\Z)$ without changing
+determinants. Thus both maxima are unchanged on replacing $\Q$ by $\Z$.
+
+For a finite $K\leq\GL_n(\Q)$ write $K^+=K\cap\SL_n(\Q)$. The only
+roots of unity in $\Q$ are $\pm1$, so $[K:K^+]\leq2$. This gives
+$a(n)\leq2b(n)$. In odd dimension adjoining $-I$ to any finite
+subgroup of $\SL_n(\Q)$ doubles its order, as Song observed in
+\cite{Song}. In even dimension $-I$ already has determinant one.
+The question is whether the same factor of two persists at the maximum.
+
+\begin{theorem}\label{thm:song}
+For every $n\geq1$ one has $a(n)=2b(n)$. More precisely,
+\[
+ \{H\leq\SL_n(\Q): |H|=b(n)\}
+   =\{K^+: K\leq\GL_n(\Q),\ |K|=a(n)\}.
+\]
+\end{theorem}
+
+The equality of orders was conjectured by Jianing Song in the entry
+for A085495 in the \emph{On-Line Encyclopedia of Integer Sequences}
+\cite{Song}. The problem of computing $a(n)$ itself has a long history.
+Feit \cite{Feit} announced a description of the groups of largest order
+in $\GL_n(\Q)$. Friedland \cite{Friedland} proved that $a(n)=2^n n!$
+for all sufficiently large $n$. For the relation of these results to
+Jordan bounds and the classification of finite simple groups, see
+Guralnick and Lorenz \cite[\S6.1]{GLor}.
+
+Our comparison uses only the elementary lower bound $a(n)\geq2^n n!$,
+realized by the group $W_n=\{\pm1\}^n\rtimes\mathfrak S_n$ of signed
+permutation matrices. We say that $G$ is \emph{maximal finite} in
+$\GL_n(\Q)$ if it is maximal by inclusion among the finite subgroups
+of $\GL_n(\Q)$. This condition allows us to recover $G$ as the full
+isometry group of any invariant lattice equipped with an invariant
+positive definite form.
+
+\begin{theorem}\label{thm:gap}
+If $G$ is maximal finite in $\GL_n(\Q)$ and $G\leq\SL_n(\Q)$, then
+\[
+                    |G|<2^{n-1}n!.
+\]
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:song} from Theorem~\ref{thm:gap}]
+Choose $H$ of order $b(n)$ and a maximal finite overgroup $K$ of $H$
+in $\GL_n(\Q)$. Such an overgroup exists by the bound on finite
+subgroup orders. Since $W_n$ contains a reflection,
+\[
+                 |K|\geq |H|\geq |W_n^+|=2^{n-1}n!.
+\]
+Theorem~\ref{thm:gap} forces $[K:K^+]=2$. Since $H\leq K^+$,
+maximality of its order gives $H=K^+$. Hence $a(n)\geq 2b(n)$, which
+gives equality and $|K|=a(n)$. Conversely, if $|K|=a(n)$, then
+$|K^+|\geq a(n)/2=b(n)$, so $K^+$ attains the other maximum.
+\end{proof}
+
+\subsection{Reduction to irreducible groups}
+It suffices to prove Theorem~\ref{thm:gap} in the irreducible case
+over $\Q$. Indeed, write $V=\Q^n$ as a direct sum of irreducible
+$G$-modules $V_i$ and denote by $G_i$ the image on $V_i$. Maximality
+forces $G=\prod_i G_i$ in these coordinates. Enlarging any factor would
+enlarge $G$, so each $G_i$ is maximal finite in $\GL(V_i)$. Since the
+factors act independently, each has determinant one. Writing
+$n_i=\dim V_i$, the irreducible bound gives
+\[
+ |G|=\prod_i |G_i|<\prod_i 2^{n_i-1}n_i!\leq 2^{n-1}n!.
+\]
+Furthermore $-I\in G$ by maximality, so the dimension in the
+irreducible case is even.
+
+\subsection{The divisibility bound}
+For each prime $p$ let $v_p$ denote the usual valuation and set
+\begin{equation}\label{eq:M}
+ m_p=\left\lfloor\frac{n}{p-1}\right\rfloor,\qquad
+ \mu_p(n)=m_p+v_p(m_p!),\qquad M(n)=\prod_p p^{\mu_p(n)}.
+\end{equation}
+Only primes $p\leq n+1$ contribute. Minkowski's theorem
+\cite[Theorem~1]{Serre} asserts that the order of every finite
+subgroup of $\GL_n(\Q)$ divides $M(n)$. Our main refinement is the
+following.
+
+\begin{theorem}\label{thm:div}
+Suppose that $G$ is irreducible and maximal finite in $\GL_n(\Q)$,
+and that $G\leq\SL_n(\Q)$. Then $D(n)|G|$ divides $M(n)$, where
+\begin{equation}\label{eq:D}
+ D(n)=2^{\lfloor n/2\rfloor}3^{\lceil m_3/6\rceil}
+          \prod_{p\in\{7,11,19\}}p^{\lceil m_p/4\rceil}.
+\end{equation}
+\end{theorem}
+
+For example, in dimension four this reduces the divisor from $5760$
+to $480$. The desired bound is $192$. A further restriction comes
+from the determinant of an invariant form. We shall see that the
+presence of an element of order three would force this determinant
+to be a square, whereas an element of order five would force it to be
+five times a square. Hence $|G|\leq480/3=160$.
+
+The proof at $2$ uses a pair of subgroups to make induction compatible
+with taking direct summands. At the four odd primes we first exclude
+elements of order $p$ moving just $p-1$ dimensions. We then use shortest
+vectors to turn this exclusion into a loss in the $p$-valuation that
+grows linearly with $n$. Finally we compare $M(n)/D(n)$ with the order
+of $W_n^+$. Seven dimensions require the determinant argument illustrated
+above.
+
+Throughout the proof $V$ is a rational vector space of dimension $n$.
+For a finite group $G\leq\GL(V)$ we may choose a $G$-stable full lattice
+$L$ and a $G$-invariant positive definite symmetric bilinear form $h$
+over $\Q$, the latter by averaging. Write $\|x\|^2=h(x,x)$ and
+$\Aut(L,h)$ for the group of linear isometries preserving $L$. It is
+finite since the images of a lattice basis have prescribed lengths.
+Thus $G=\Aut(L,h)$ whenever $G$ is maximal finite.
+
+\section{The dyadic estimate}\label{sec:dyadic}
+
+An involution acting as $-1$ on a plane and fixing a complement is
+compatible with determinant one. The presence of a quarter-turn on the
+same plane puts a further constraint on the invariant lattice.
+
+\begin{lemma}\label{lem:quarter-turn}
+Let $G\leq\SL(V)$ be maximal among finite subgroups of $\GL(V)$.
+There do not exist an involution $z\in G$ and an element $t\in G$ such
+that, with $W=\ker(z+1)$,
+\begin{equation}\label{eq:quarter-turn}
+  \dim W=2,\qquad tW=W,\qquad t^2|_W=-1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $L$ be a $G$-stable full lattice and $h$ a $G$-invariant positive
+definite symmetric form. Suppose that \eqref{eq:quarter-turn} holds.
+Choose a shortest nonzero vector $x$ of $L\cap W$. The vectors $x,tx$
+are orthogonal and have equal length, since
+$h(x,tx)=h(tx,-x)$. They form a $\Z$-basis of $L\cap W$. Indeed, by
+rounding the two coefficients of any vector in this lattice to the
+nearest integers we obtain a remainder of squared length at most
+$h(x,x)/2$, which must vanish.
+
+For $y\in L$ we have $(1-z)y\in L\cap W$. Its coefficient at $x$ is
+\[
+  \frac{h(x,(1-z)y)}{h(x,x)}
+    =\frac{2h(x,y)}{h(x,x)}\in\Z.
+\]
+Thus the reflection $y\mapsto y-2h(x,y)x/h(x,x)$ preserves $L$.
+The group of linear isometries of $L$ is finite and contains $G$.
+By maximality the reflection belongs to $G$, contradicting the determinant-one condition.
+\end{proof}
+
+The obstruction in Lemma~\ref{lem:quarter-turn} need not survive
+projection onto an invariant summand. To pass to a summand, we estimate
+the product of the orders of two subgroups, projecting one and taking
+the kernel on the complementary summand for the other. Put
+\[
+  d(n)=n+v_2\bigl(\lfloor n/2\rfloor!\bigr).
+\]
+
+\begin{lemma}\label{lem:paired}
+Let $P\leq\GL(V)$ be a finite $2$-group, where $\dim_{\Q} V=n\geq 1$,
+and let $A,B\leq P$. Suppose that no involution $z\in[A,B]$ and
+element $t\in P$ satisfy \eqref{eq:quarter-turn} for $W=\ker(z+1)$.
+Then
+\[
+  |A|\,|B|\leq 2^{2d(n)}.
+\]
+\end{lemma}
+
+\begin{proof}
+We use induction on $n$. In degree one, $|P|\leq 2$. In degree two,
+choose an invariant inner product over $\R$. The rotation subgroup of
+$P$ is cyclic of order at most four, since an element of order eight
+would have minimal polynomial divisible by $\Phi_8$ over $\Q$.
+If $|P|\leq 4$ the bound follows at once. Otherwise $P$ is dihedral
+of order eight. Its derived subgroup is $\{1,-1\}$ and $P$ contains
+a quarter-turn. Hence $[A,B]=1$.
+If one of $A,B$ is $P$, the other lies in its center of order two.
+Otherwise both have order at most four. In every case the product is
+at most $16=2^{2d(2)}$.
+
+For $n\geq 3$, first consider any subgroup $H\leq P$ preserving a
+decomposition $V=U\oplus U'$ into nonzero summands of dimensions
+$r,s$. Write $A_0=A\cap H$, $B_0=B\cap H$, and let $f,g$ be the
+restriction maps on $H$ to $U,U'$, respectively. The two pairs
+\[
+  \bigl(f(A_0),f(B_0\cap\ker g)\bigr),\qquad
+  \bigl(g(A_0\cap\ker f),g(B_0)\bigr)
+\]
+satisfy the hypothesis in $f(H)$ and $g(H)$, respectively. Indeed,
+each element of the first commutator subgroup lifts to an element
+of $[A_0,B_0\cap\ker g]\leq [A,B]\cap\ker g$. A lifted involution
+therefore acts trivially on $U'$ and has the same $(-1)$-eigenspace
+as on $U$. Any element of $f(H)$ acting on that plane lifts to $H$
+with the same action there. The second pair works by symmetry.
+As $\ker f\cap\ker g=1$, induction gives
+\begin{align*}
+  |A_0|\,|B_0|
+  &= |f(A_0)|\,|f(B_0\cap\ker g)|\,
+     |g(A_0\cap\ker f)|\,|g(B_0)|\\
+  &\leq 2^{2(d(r)+d(s))}.
+\end{align*}
+For reducible $P$ take $H=P$ and an invariant decomposition.
+The result follows from $d(r)+d(s)\leq d(r+s)$ by factorial
+divisibility.
+
+Now suppose $P$ acts irreducibly. Choose a maximal abelian normal
+subgroup $C$ of $P$. The rational $C$-isotypic components of $V$ are
+permuted transitively by $P$, since the sum over each orbit is
+$P$-invariant. If there is more than one component, choose a maximal
+subgroup $H<P$ containing the stabilizer of one of them. Then
+$[P:H]=2$, so $H$ is normal, and the two $H$-orbits give two $H$-invariant summands
+of equal dimension $r=n/2\geq 2$. By the preceding estimate,
+\[
+  |A|\,|B|\leq 4|A_0|\,|B_0|
+    \leq 2^{2(1+2d(r))}\leq 2^{2d(2r)}.
+\]
+For the last inequality put $m=\lfloor r/2\rfloor\geq 1$ and use
+$2(m!)^2\mid r!$, since $\binom{2m}{m}=2\binom{2m-1}{m-1}$.
+
+Finally, suppose $V$ is isotypic for $C$. We have $C_P(C)=C$.
+Otherwise $C_P(C)/C$, a nontrivial normal subgroup of the $2$-group
+$P/C$, meets its center nontrivially. A central subgroup of order
+two in this intersection lifts to a larger abelian normal subgroup
+of $P$. On a simple constituent of $V|_C$ the action of $C$ is
+faithful by isotypy. The image of $\Q[C]$ on this constituent is a
+field, since it is a finite-dimensional commutative algebra acting
+faithfully and irreducibly. Its finite multiplicative subgroup $C$
+is cyclic, so the field is $\Q(\zeta_{|C|})$. The constituent has
+dimension one over this field, whence $\varphi(|C|)\mid n$.
+Conjugation gives an embedding of $P/C$ in $\Aut(C)$, so
+\[
+  |P|\leq |C|\,|\Aut(C)|\leq 2\varphi(|C|)^2.
+\]
+If $n=3$, then $\varphi(|C|)=1$. For $n\geq 4$ we have
+$2n^2\leq 2^{n+1}\leq 2^{d(n)}$. In both cases $|P|\leq 2^{d(n)}$,
+which completes the induction.
+\end{proof}
+
+\begin{proposition}\label{prop:dyadic}
+If $G\leq\SL(V)$ is maximal among finite subgroups of $\GL(V)$, then
+\[
+  v_2(|G|)\leq n+v_2\bigl(\lfloor n/2\rfloor!\bigr)
+       =\mu_2(n)-\lfloor n/2\rfloor .
+\]
+\end{proposition}
+
+\begin{proof}
+Take $A=B=P$ for a Sylow $2$-subgroup $P$ of $G$ in
+Lemma~\ref{lem:paired}, using Lemma~\ref{lem:quarter-turn}.
+The identity follows by counting the even factors of $n!$.
+\end{proof}
+
+\section{Reversing a single cyclotomic block}\label{sec:cyclotomic}
+
+Suppose that an element of prime order $p$ acts nontrivially on just
+one copy of $\Q(\zeta_p)$.  Complex conjugation reverses its action on
+this summand.  To extend the reversal to a lattice isometry, we choose
+coordinates using the \emph{projection} of the lattice onto the
+summand.
+
+\begin{lemma}\label{lem:reversal}
+Let $L$ be a full lattice in a rational positive definite quadratic
+space $(V,h)$, and let $g$ be a linear isometry of odd prime order
+$p$ with $gL=L$.  Suppose that $\rk(g-1)=p-1$ and that
+$\Z[\zeta_p]$ is a principal ideal domain. There is an isometric
+involution $s$ preserving $L$ such that
+\[
+ s|_{V^g}=1,\qquad sgs^{-1}=g^{-1},\qquad
+ \det s=(-1)^{(p-1)/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $V=V^g\perp W$, where $W=(g-1)V$, and let $\pi$ be the
+projection onto $W$ along $V^g$.  Since the only nontrivial irreducible
+rational representation of a cyclic group of order $p$ has dimension
+$p-1$, we can identify $W$ with $K=\Q(\zeta_p)$ so that $g$ acts by
+multiplication by $\zeta_p$.  The image $I=\pi L$ is a full lattice in
+$W$ since $\pi$ is rational.  As $\pi$ commutes with $g$, this is a
+fractional ideal of $\mathcal O=\Z[\zeta_p]$.  Write $I=b\mathcal O$.
+
+Define $s$ to be the identity on $V^g$ and put $s(bx)=b\bar x$ for
+$x\in K$.  Then $s^2=1$ and $sgs^{-1}=g^{-1}$.  On the spanning
+set $\{g^i b:0\leq i<p\}$ of $W$, invariance and symmetry of $h$ give
+\[
+ h(g^{-i}b,g^{-j}b)=h(g^jb,g^ib)=h(g^ib,g^jb).
+\]
+Thus $s$ is an isometry.  Its two eigenspaces on $W$ have equal
+dimension, since multiplication by $\zeta_p-\zeta_p^{-1}$
+interchanges them.  This gives the asserted determinant.
+
+It remains to account for the possibility that $L$ does not split
+along $V^g\perp W$.  Conjugation acts trivially on
+$\mathcal O/(\zeta_p-1)\mathcal O$, so
+\[
+ (s-1)L=(s-1)I\ \subseteq\ (\zeta_p-1)I=(g-1)L\ \subseteq\ L.
+\]
+Hence $sL\subseteq L$, and the involution property gives equality.
+\end{proof}
+
+\begin{proposition}\label{prop:no-single}
+Let $G$ be maximal among finite subgroups of $\GL(V)$, where $V$ is
+a finite-dimensional rational vector space.  If $G\leq\SL(V)$ and
+$g\in G$ has order $p\in\{3,7,11,19\}$, then
+\[
+ \rk(g-1)\geq 2(p-1).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $L$ and $h$ as in Section~\ref{sec:intro}, so $G=\Aut(L,h)$.
+For each of the four primes, $\Z[\zeta_p]$ is the ring of integers
+of a field of class number one \cite[Main Theorem]{MM}, and
+$p\equiv3\pmod4$.  If $\rk(g-1)=p-1$, Lemma~\ref{lem:reversal}
+would therefore give an element of $G$ of determinant $-1$.
+The rank is a positive multiple of $p-1$, which proves the claim.
+\end{proof}
+
+\section{Shortest vectors and odd prime divisors}\label{sec:odd}
+
+In this section $p$ is any odd prime and $m=m_p$. We call an element
+$g$ of order $p$ with $\rk(g-1)=p-1$ a \emph{single rotation}.
+We use the following form of the rational Sylow theorem.
+
+\begin{lemma}\label{lem:sylow}
+Let $P$ be a finite $p$-subgroup of $\GL(V)$. There is a rational
+decomposition
+\[
+ V=V_1\oplus\cdots\oplus V_m\oplus V_0,\qquad
+ V_i\simeq\Q(\zeta_p)\quad(1\leq i\leq m),
+\]
+in which $P$ is contained in $E\rtimes P_m$. Here $E=\F_p^m$ acts
+by multiplication by $\zeta_p^{t_i}$ on $V_i$ for $t=(t_i)\in E$,
+and $P_m$ is a Sylow $p$-subgroup of $\mathfrak S_m$ permuting the
+first $m$ summands. Both groups fix $V_0$ pointwise.
+\end{lemma}
+
+\begin{proof}
+In such a decomposition $E\rtimes P_m$ has order
+$p^{m+v_p(m!)}=p^{\mu_p(n)}$. Serre's conjugacy theorem
+\cite[\S\S1.4--1.5, Theorem~$1'$]{Serre} puts $P$ inside a rational
+conjugate of this group.
+\end{proof}
+
+The displayed decomposition need not be orthogonal for a given
+$P$-invariant form. To measure how far an element moves a lattice
+vector, we isolate summands on which orthogonality follows from
+the diagonal action itself.
+
+\begin{proposition}\label{prop:short}
+Let $G=\Aut(L,h)$ and suppose that the images of the shortest nonzero
+vectors of $L$ span $L/pL$ over $\F_p$. Choose a Sylow $p$-subgroup
+$P$ of $G$ and coordinates as in Lemma~\ref{lem:sylow}. Put
+$T=P\cap E$, and let $J$ consist of the indices $i$ for which the
+standard basis vector $e_i$ of $E$ does not belong to $T$. Then
+\begin{equation}\label{eq:short}
+ |J|\leq \kappa_p\codim_E T \leq \kappa_p\bigl(\mu_p(n)-v_p(|G|)\bigr),
+ \qquad
+ \kappa_p=\left\lfloor\frac{4p}{p-1}\right\rfloor.
+\end{equation}
+In particular, if $G$ contains no single rotation, then
+\[
+ v_p(|G|)\leq \mu_p(n)-\left\lceil m/\kappa_p\right\rceil.
+\]
+\end{proposition}
+
+\begin{proof}
+Projection onto $P_m$ gives $v_p(|G|)\leq\dim T+v_p(m!)$.
+Also $G\cap(E\rtimes P_m)=P$ by the Sylow property. Thus the rotation
+$r_i$ represented by $e_i$ lies outside $G$ whenever $i\in J$.
+
+For $S\subseteq J$ define
+\[
+ T_S=\{t\in T:\supp(t)\subseteq S\},\qquad
+ \delta(S)=|S|-\dim T_S,
+\]
+where $\supp(t)=\{i:t_i\ne0\}$. Since $T$ contains the coordinate
+space on the complement of $J$, we have $\delta(J)=\codim_E T$.
+We prove $|S|\leq \kappa_p\delta(S)$ by induction on $|S|$.
+For $U\subseteq S$ let $C$ be the image of $T_S$ under projection
+onto $\F_p^U$. The kernel is $T_{S\setminus U}$, so
+\begin{equation}\label{eq:delete}
+ \delta(S)-\delta(S\setminus U)=|U|-\dim C.
+\end{equation}
+Thus for nonempty $S$ we need only find a nonempty $U$ for which
+$|U|\leq \kappa_p(|U|-\dim C)$. A zero coordinate functional on $T_S$ or
+two proportional ones give such a set of size one or two. We may
+therefore assume that all coordinate functionals indexed by $S$ are
+nonzero and pairwise nonproportional on $T_S$.
+
+\smallskip
+\noindent\emph{Detecting a missing rotation.}
+Fix $i\in S$, put $K_i=\{t\in T_S:t_i=0\}$, and choose $u\in T_S$
+with $u_i=1$. We use the same letter for a vector in $E$ and its
+action on $V$. The average over $K_i$ annihilates $V_j$ for
+$j\in S\setminus\{i\}$, since the $j$th coordinate is surjective
+on $K_i$. It fixes $V_i$ and every summand outside $S$. Hence
+\begin{equation}\label{eq:average}
+ r_i=1+(u-1)\frac{1}{|K_i|}\sum_{t\in K_i} t .
+\end{equation}
+The average is an orthogonal projection, so $V_i$ is orthogonal to
+the other summands indexed by $S$. Averaging over $T_S$ shows that
+the sum of the $V_j$ for $j\in S$ is orthogonal to its displayed
+complement. This applies to every $i\in S$. In particular $r_i$
+is an isometry, since it acts as $u$ on $V_i$ and fixes the
+orthogonal complement.
+
+Let $L_0$ be generated by the shortest vectors of $L$.
+Our spanning assumption gives a finite index $q=[L:L_0]$ prime to $p$,
+as one sees by choosing $n$ such vectors independent modulo $p$.
+Equation~\eqref{eq:average} gives $|K_i|r_iL\subseteq L$. If
+$r_iL_0\subseteq L$, then $qr_iL\subseteq L$ as well. Coprimality
+would imply $r_iL\subseteq L$ and hence $r_iL=L$ since $r_i^p=1$.
+This contradicts $i\in J$. There is therefore a shortest vector $x$
+of $L$ with $r_ix\notin L$.
+
+\smallskip
+\noindent\emph{The cost of moving a shortest vector.}
+Write $x_j$ for the component of $x$ in $V_j$ and take
+$U=\{j\in S:x_j\ne0\}$. We have $i\in U$. The projected space
+$C\subseteq\F_p^U$ cannot contain the $i$th unit vector, since any
+lift $t\in T_S$ of this vector would satisfy $tx=r_ix$. Put
+$s=|U|$ and $a=s-\dim C\geq1$. By orthogonality the weights
+\[
+ w_j=\frac{\|x_j\|^2}{\|x\|^2}\quad(j\in U)
+ \qquad\text{satisfy}\qquad \sum_{j\in U}w_j\leq1 .
+\]
+Take $0\ne z\in C$ and lift it to $t\in T_S$. Each $x-t^kx$ for
+$1\leq k<p$ is a nonzero lattice vector. On every summand moved by
+$t$ the sum $1+t+\cdots+t^{p-1}$ vanishes. Expanding the squared
+norms and summing over the orbit gives
+\begin{equation}\label{eq:cost}
+ (p-1)\|x\|^2\leq\sum_{k=1}^{p-1}\|x-t^kx\|^2
+        =2p\sum_{j\in\supp(z)}\|x_j\|^2 .
+\end{equation}
+Thus the support of each nonzero vector in $C$ has weight at least
+$\alpha=(p-1)/(2p)$.
+
+\smallskip
+\noindent\emph{Counting coordinates.}
+If $a=s$ then $s\leq \kappa_p a$ holds trivially. Otherwise the coordinate
+space on the $a+1$ lightest positions intersects $C$ nontrivially by
+dimension. Those positions have total weight at most $(a+1)/s$.
+It follows that $\alpha s\leq a+1$. When $a=1$ this gives
+$s\leq\lfloor2/\alpha\rfloor=\kappa_p$. When $a\geq2$ it gives
+\[
+ \frac{s}{a}\leq\frac{3}{2\alpha}\leq\frac{2}{\alpha}-1\leq \kappa_p .
+\]
+We have found the required $U$. Equation~\eqref{eq:delete} and the
+induction hypothesis prove the result, with the empty set as base case.
+If there are no single rotations, $|J|=m$, proving the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:div}]
+Choose a $G$-stable lattice and an invariant form $h$. The shortest
+nonzero vectors of the lattice span $V$ over $\Q$ by irreducibility.
+Replace the lattice by their integral span $L$. Its minimum is unchanged
+and its shortest vectors now generate $L$. Maximality gives
+$G=\Aut(L,h)$.
+
+Proposition~\ref{prop:no-single} excludes single rotations for
+$p=3,7,11,19$. For these primes $\kappa_p$ is respectively $6,4,4,4$.
+Proposition~\ref{prop:short} gives the four odd factors of
+\eqref{eq:D}. Proposition~\ref{prop:dyadic} gives the factor at $2$,
+and Minkowski's theorem supplies all remaining valuations.
+\end{proof}
+
+\section{A discriminant obstruction}\label{sec:disc}
+
+Put $B(n)=M(n)/D(n)$. Theorem~\ref{thm:div} gives $|G|\mid B(n)$
+under its hypotheses. The bounds at different primes are linked by the determinant of a
+single invariant form.  For $a\in\Q^\times$ write $[a]$ for its class
+in $\Q^\times/(\Q^\times)^2$.  We recall the prime-order case of
+the determinant formula in \cite[Prop.~5.1]{Bayer}.
+
+\begin{lemma}\label{lem:disc}
+Let $H$ be the Gram matrix of a nonsingular symmetric bilinear form
+over $\Q$.  If an isometry $s$ of odd prime order $p$ has no nonzero
+fixed vector, then the dimension is $k(p-1)$ and
+$[\det H]=[p^k]$.
+\end{lemma}
+
+\begin{proof}
+The characteristic polynomial of $s$ is a power $\Phi_p^k$ of the
+$p$th cyclotomic polynomial.  Since $s^{\mathsf T}H=Hs^{-1}$,
+the matrix $H(s-s^{-1})$ is skew-symmetric.  Its determinant is
+a square, being the square of its Pfaffian.  Now $\det s=1$ and
+$s^2$ has the same characteristic polynomial as $s$.  Thus
+\[
+  \det(s-s^{-1})
+  =\det(s^2-I)=\det(I-s^2)=\Phi_p(1)^k=p^k,
+\]
+which gives the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:disc}
+Let $G$ be an irreducible maximal finite subgroup of $\GL_n(\Q)$
+contained in $\SL_n(\Q)$.  In the dimensions listed in
+Table~\ref{tab:disc} one has $B(n)/|G|\ge c_n$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Prime powers that force the indicated determinant classes.
+The classes are given in the same order as the prime powers.}
+\label{tab:disc}
+\begin{tabular}{rllr}
+\toprule
+$n$ & Prime powers & Square classes & $c_n$\\
+\midrule
+  4 & $3,\ 5$             & $[1],\ [5]$        & 3\\
+ 12 & $5^3,\ 13$          & $[5],\ [13]$       & 5\\
+ 48 & $13^4,\ 17^3$       & $[1],\ [17]$       & 13\\
+ 60 & $31^2,\ 61$         & $[1],\ [61]$       & 31\\
+ 72 & $13^6,\ 37^2,\ 73$  & $[1],\ [1],\ [73]$ & 73\\
+ 84 & $29^3,\ 43^2$       & $[29],\ [1]$       & 29\\
+180 & $61^3,\ 181$        & $[61],\ [181]$     & 61\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Fix a positive definite rational form $H$ invariant under $G$, obtained
+by averaging.  Each entry $p^a$ in the second column is the exact
+$p$-part of $B(n)$.  Except for $3$ in dimension four, we have
+$n=a(p-1)$, $a<p$ and $p\nmid D(n)$, so that $\mu_p(n)=a$.
+If $p^a$ divides $|G|$, Lemma~\ref{lem:sylow} therefore gives
+independent rotations on all $a$ cyclotomic summands.
+Their product has order $p$ and no nonzero fixed vector.
+In dimension four, if $3\mid |G|$, take an element of order three.
+Proposition~\ref{prop:no-single} excludes a single cyclotomic
+summand, so this element too has no nonzero fixed vector.
+Lemma~\ref{lem:disc} now gives the indicated class of $\det H$
+whenever the corresponding prime power divides $|G|$.
+
+In each row with two entries the classes differ.  At least one
+prime power $p^a$ is therefore missing from $|G|$, and its prime
+$p$ divides the integer $B(n)/|G|$.  This gives the smaller of the
+two primes as a lower bound.  In dimension $72$, either $73$ is
+missing or both $13^6$ and $37^2$ are missing.  The quotient is
+then divisible by $73$ or by $13\cdot37$, as required.
+\end{proof}
+
+\section{Comparison with the signed permutation group}\label{sec:compare}
+
+Let $c_n$ have the value in Table~\ref{tab:disc} for each of the seven
+listed dimensions, and put $c_n=1$ otherwise. By Theorem~\ref{thm:div} and
+Proposition~\ref{prop:disc} it suffices in even dimensions $n\geq4$
+to prove
+\begin{equation}\label{eq:target}
+                 2M(n)<c_n D(n)\,2^n n!.
+\end{equation}
+For an odd prime $p$ put $e_p(n)=\mu_p(n)-v_p(n!)$. Since
+$\mu_2(n)=n+v_2(n!)$, we have
+\begin{align}
+ E(n)&:=\frac{M(n)}{2^n n!}=\prod_{p>2}p^{e_p(n)},\label{eq:E}\\
+ e_p(n)&=\sum_{j\geq0}
+ \left(\left\lfloor\frac{n}{p^j(p-1)}\right\rfloor
+            -\left\lfloor\frac{n}{p^{j+1}}\right\rfloor\right).
+ \label{eq:layers}
+\end{align}
+The second identity follows from Legendre's formula. We estimate the
+product in \eqref{eq:E} by treating the large primes together. This
+avoids accumulating a separate rounding error for each such prime.
+
+\begin{lemma}\label{lem:tail}
+For every integer $n\geq1$ one has
+\[
+                  \prod_{p>126}p^{e_p(n)}\leq 2^{9n/125}.
+\]
+\end{lemma}
+
+\begin{proof}
+At a fixed level $j$ of \eqref{eq:layers}, the exponent contributed
+by $p$ counts the positive integers $k$ in
+\[
+                 \frac{n}{p^{j+1}}< k\leq \frac{n}{p^j(p-1)}.
+\]
+These intervals are disjoint as $p$ varies. Indeed, for $q>p$ one
+has $q^j(q-1)\geq p^{j+1}$. Write $y=n/126^{j+1}$. For $p>126$ each
+such $k$ satisfies
+\[
+               k\leq y,\qquad kp\leq n/p^j+k\leq127y.
+\]
+Each $k$ thus contributes at most $\log(127y/k)$ to the logarithm of
+the product at this level. The sum of these contributions is bounded by
+\[
+ \sum_{1\leq k\leq y}\log\frac{127y}{k}
+ \ \leq\ \int_0^y\log\frac{127y}{x}\,dx
+ = y\log(127\mathrm e)<9y\log 2.
+\]
+Here the integrand is positive and decreasing. Summing over $j$ gives
+the assertion since $\sum_{j\geq0}n/126^{j+1}=n/125$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:large}
+For every even $n\geq8192$ one has $2E(n)<D(n)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal P$ be the set of the $29$ odd primes up to $126$. For
+$p\in\mathcal P$ let $t$ be the number of indices $j\geq0$ with
+$p^j(p-1)\leq n$. Bounding each difference of floors in
+\eqref{eq:layers} by the difference of the arguments plus one gives
+\[
+ e_p(n)\leq\sum_{j\geq0}\frac{n}{p^{j+1}(p-1)}+t
+           =\frac{n}{(p-1)^2}+t,\qquad p^t\leq 2n .
+\]
+The two constants needed for the exponential terms are
+\begin{equation}\label{eq:slopes}
+ \prod_{p\in\mathcal P}p^{1/(p-1)^2}<2^{19/25},\qquad
+ 2^{1/2}3^{1/12}7^{1/24}11^{1/40}19^{1/72}>2^{89/100}.
+\end{equation}
+For exact checks, the integers
+\[
+ \prod_{p\in\mathcal P}p^{\lceil 100000/(p-1)^2\rceil},
+ \qquad 2^{1800}3^{300}7^{150}11^{90}19^{50}
+\]
+have binary lengths $75926$ and $3221$, respectively. Compare them
+with $2^{76000}$ and $2^{3204}$, and take the $100000$th and
+$3600$th roots, respectively.
+
+By Lemma~\ref{lem:tail} and the first inequality in \eqref{eq:slopes},
+\[
+ E(n)\leq (2n)^{29}2^{(19/25+9/125)n}.
+\]
+Since $n$ is even, $m_3=n/2$. For each $p\in\{7,11,19\}$ we have
+$\lceil m_p/4\rceil\geq n/(4(p-1))-1/4$. The second inequality
+in \eqref{eq:slopes} therefore gives
+\[
+ D(n)>\frac{2^{89n/100}}{(7\cdot11\cdot19)^{1/4}}
+          >2^{89n/100-3}.
+\]
+Now $2n\leq2^{n/512}$ for $n\geq8192$, since
+$\log(2n)/n$ is decreasing there and the inequality holds at $8192$.
+Consequently
+\[
+ \log_2\frac{D(n)}{2E(n)}
+   > \left(\frac{89}{100}-\frac{19}{25}-\frac9{125}
+                        -\frac{29}{512}\right)n-4
+   =\frac{87n}{64000}-4>0 .\qedhere
+\]
+\end{proof}
+
+\subsection{The finite calculation}\label{sec:finite}
+For completeness we give the entire integer calculation in the
+remaining range. One pass over the even integers $4\leq n<8192$
+records the dimensions for which the uncorrected divisor fails, and
+the largest corrected ratio. In the following algorithm the primes up
+to $8191$ may be listed by trial division. All ratios are compared by
+cross multiplication.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\toprule
+$\mathcal X\gets\varnothing$, \quad $R\gets0$\\
+\textbf{for} $n=4,6,\ldots,8190$ \textbf{do}\\
+\quad $u\gets1$\\
+\quad \textbf{for each} odd prime $p\leq n+1$ \textbf{do}\\
+\qquad $t\gets n$\\
+\qquad \textbf{while} $t\geq p-1$ \textbf{do}\\
+\qquad\quad $u\gets u\cdot p^{\lfloor t/(p-1)\rfloor-\lfloor t/p\rfloor}$,
+\quad $t\gets\lfloor t/p\rfloor$\\
+\quad \textbf{if} $2u\geq D(n)$ \textbf{then} $\mathcal X\gets\mathcal X\cup\{n\}$\\
+\quad $R\gets\max\{R,\,2u/(c_nD(n))\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+By \eqref{eq:layers}, $u=E(n)$ at the end of the prime loop.
+The $4094$ comparisons give
+\[
+ \mathcal X=\{4,12,48,60,72,84,180\},\qquad
+ R=\frac{2520804530659608984375}{2582796371898469974016}<1 .
+\]
+The maximum occurs at $n=112$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:gap}]
+By the reduction in Section~\ref{sec:intro} we may assume that $G$ is
+irreducible and $n$ is even. For $n\geq4$, Lemma~\ref{lem:large}
+and the finite calculation give \eqref{eq:target}. Hence
+\[
+             |G|\leq \frac{M(n)}{c_nD(n)}<2^{n-1}n!.
+\]
+For $n=2$, Theorem~\ref{thm:div} gives $|G|\mid4$. A finite group of
+orientation-preserving isometries of a Euclidean plane fixing the origin
+is cyclic. If $|G|=4$, a generator $t$ satisfies $t^2=-I$.
+Taking $z=-I$ in Lemma~\ref{lem:quarter-turn} rules this out. Thus
+$|G|\leq2<4$ in dimension two as well.
+\end{proof}
+
+\section*{Relation to the formal proof}
+The Lean development \cite{Lean} proves $a(n)=2b(n)$ by establishing
+the non-strict bound $2|G|\leq 2^n n!$ in the irreducible case of
+Theorem~\ref{thm:gap}. We use the same five primes and the same seven
+exceptional dimensions. The class number theorem of Masley and
+Montgomery gives a uniform proof of Proposition~\ref{prop:no-single},
+and the dimension argument in Proposition~\ref{prop:short} replaces a
+count over cyclic intervals. The strict bound proved here also yields
+the description of all groups attaining $b(n)$ in Theorem~\ref{thm:song}.
+
+Dugongue contributed the formal statement. The proof in \cite{Lean}
+credits notswizz and MartinFoxy for the determinant and parity
+reductions, and kumagi, Hilbert-1205, nixhound and thatoneguy006
+for contributions to the group comparisons.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bayer}
+E.~Bayer-Fluckiger,
+\href{https://doi.org/10.4171/JEMS/541}{\emph{Isometries of quadratic spaces}},
+J. Eur. Math. Soc. (JEMS) \textbf{17} (2015), no.~7, 1629--1656.
+
+\bibitem{Feit}
+W.~Feit, \emph{Orders of finite linear groups},
+in \emph{Proceedings of the First Jamaican Conference on Group Theory
+and its Applications} (Kingston, 1996), Univ. West Indies, Kingston,
+1996, 9--11.
+
+\bibitem{Friedland}
+S.~Friedland,
+\href{https://doi.org/10.1090/S0002-9939-97-04283-4}{\emph{The maximal
+orders of finite subgroups in $\GL_n(\Q)$}},
+Proc. Amer. Math. Soc. \textbf{125} (1997), no.~12, 3519--3526.
+
+\bibitem{GLor}
+R.~M.~Guralnick and M.~Lorenz,
+\href{https://doi.org/10.1090/conm/420/07974}{\emph{Orders of finite groups
+of matrices}}, in \emph{Groups, Rings and Algebras}, Contemp. Math.,
+vol.~420, Amer. Math. Soc., Providence, RI, 2006, 141--161.
+
+\bibitem{MM}
+J.~M.~Masley and H.~L.~Montgomery,
+\href{https://doi.org/10.1515/crll.1976.286-287.248}{\emph{Cyclotomic fields
+with unique factorization}}, J. Reine Angew. Math. \textbf{286/287}
+(1976), 248--256.
+
+\bibitem{Minkowski}
+H.~Minkowski, \emph{Zur Theorie der positiven quadratischen Formen},
+J. Reine Angew. Math. \textbf{101} (1887), 196--202.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\href{https://arxiv.org/abs/1011.0346}{\emph{Bounds for the orders of the
+finite subgroups of $G(k)$}}, in \emph{Group Representation Theory}
+(M.~Geck, D.~Testerman and J.~Th\'evenaz, eds.), EPFL Press, Lausanne,
+2007, 405--450.
+
+\bibitem{Song}
+J.~Song, Comment of May 6, 2021, on
+\href{https://oeis.org/A085495}{\emph{A085495, Maximal order of a finite
+subgroup of the group $\GL(n,\Q)$}}, The On-Line Encyclopedia of Integer
+Sequences, OEIS Foundation Inc.
+
+\bibitem{Lean}
+TopoCatBundle, \emph{Song's conjecture on maximal finite subgroups over
+the rationals}, Lean formalization, Open Math Agents,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/428033}{contribution
+\#428033}, January 1, 2027.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/dca96835d295570f8f86d3f6da8098eebcc2795c/proofs/oeis-a085495.lean}{\texttt{proofs/oeis-a085495.lean}},
+revision \texttt{dca96835d295}.
+
+\end{thebibliography}
+\end{document}
